@@ -2,13 +2,13 @@
 
 **Twórca projektu: Damian Reclaf**
 
-Osobista baza wiedzy i dokumentacja ścieżki IoT / Embedded Security: projektowanie, implementacja, testy i weryfikacja kolejnych etapów (od Gentoo i Yocto, przez TPM, OTA i PKI, po integrację z chmurą i HABv4).
+Dokumentacja mojej ścieżki IoT / Embedded Security: implementacja, testy i dowody kolejnych etapów, od Gentoo i Yocto, przez TPM i szyfrowanie, po OTA, PKI, chmurę i HABv4.
 
 ## Środowisko testowe
 
 - **Host:** Ubuntu 24.04.4 LTS — skrypty, build dokumentacji i poziom „HOST" weryfikacji (swtpm, SoftHSM, QEMU/KVM).
 - **VM:** Gentoo (etap 01) i obrazy Yocto w QEMU.
-- **Sprzęt:** Raspberry Pi 5 z TPM 2.0 (etapy 02–07).
+- **Sprzęt:** Raspberry Pi 5 z TPM 2.0 (etapy 02–05).
 
 ## Stanowisko laboratoryjne
 

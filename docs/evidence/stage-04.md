@@ -30,7 +30,7 @@
 
 --8<-- "evidence/stage-04/CRITERIA-rpi5.md:5:11"
 
-Kryteria C1, C4 i C5 nie są sprawdzane na poziomie RPi5. Ich dowody to QEMU ARMv8 (C1, C4: logi OP-TEE poniżej) i [notatka 04](../engineering-notes/stage-04.md) (C5).
+Kryteria C1, C4 i C5 nie są sprawdzane na poziomie RPi5. C4 potwierdzają logi OP-TEE z QEMU ARMv8 (poniżej), a C5 [notatka 04](../engineering-notes/stage-04.md). Dla C1 nie ma jeszcze logu powtarzalnego builda ani startu obrazu w QEMU ARM64 (`verify.sh host` / `vm`).
 
 ## Logi
 

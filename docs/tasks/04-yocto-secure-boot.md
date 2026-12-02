@@ -44,6 +44,7 @@ Co wyszło w praktyce:
 Procedura: [Weryfikacja etapu 04](../verification/stage-04.md).
 
 - [x] Warstwy są rozdzielone (`meta-rpi5-bsp` / `-distro` / `-apps`); obraz działa na RPi5 i w QEMU ARMv8 (profil `qemu-optee`).
+    Brakuje jeszcze logu powtarzalnego builda (porównanie manifestów) i startu obrazu `qemu-tpm` w QEMU ARM64 (`verify.sh host` i `vm` dla etapu 04).
 - [x] Measured boot rejestruje PCR 0–7: S04-R6 … R9 PASS, powtarzalność w 3 zimnych startach ([pcr-snapshots.txt](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-04/pcr-snapshots.txt)).
 - [x] tpm2-tools i tpm2-pkcs11 generują klucz i podpisują: S04-R11 PASS ([pkcs11-tpm.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-04/pkcs11-tpm.log)).
 - [x] OP-TEE w QEMU ARMv8: `xtest` 0 błędów ([xtest.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-04/xtest.log)), PKCS#11 TA przez OpenSC ([pkcs11-optee.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-04/pkcs11-optee.log)).
