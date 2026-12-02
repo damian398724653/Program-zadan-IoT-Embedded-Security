@@ -1,0 +1,8 @@
+# Środowisko: OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024), SoftHSM2, 2026-11-25. Weryfikacja przez 'openssl cms -verify' (NIE przez swupdate)
+Engine "pkcs11" set.
+podpisano sw-description -> sw-description.sig
+PASS: poprawny podpis zaakceptowany
+PASS: zmieniony sw-description odrzucony
+PASS: podpis obcym kluczem odrzucony
+PASS: brak podpisu odrzucony
+OK

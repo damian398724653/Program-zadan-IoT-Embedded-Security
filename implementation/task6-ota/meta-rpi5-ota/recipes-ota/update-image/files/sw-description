@@ -1,0 +1,51 @@
+software =
+{
+    version = "@@OTA_VERSION@@";
+    description = "RPi5 OTA - A/B + rescue";
+    hardware-compatibility: [ "1.0" ];
+
+    rpi5 = {
+        stable = {
+            /* ota-apply wybiera: aktywny A => copy2 (rootB), aktywny B => copy1 (rootA) */
+            copy1 = {
+                images: ( {
+                    filename = "core-image-ota-@@MACHINE@@.rootfs.ext4.gz";
+                    type = "raw"; compressed = "zlib";
+                    device = "/dev/disk/by-label/rootA";
+                    sha256 = "$swupdate_get_sha256(core-image-ota-@@MACHINE@@.rootfs.ext4.gz)";
+                    installed-directly = true;
+                } );
+                scripts: ( {
+                    filename = "ota-check-rollback"; type = "preinstall";
+                    data = "@@OTA_ROLLBACK_COUNTER@@";
+                    sha256 = "$swupdate_get_sha256(ota-check-rollback)";
+                } );
+                /* ustawiane dopiero PO udanym zapisie obrazu */
+                bootenv: (
+                    { name = "active";            value = "A"; },
+                    { name = "bootcount";         value = "0"; },
+                    { name = "upgrade_available"; value = "1"; }
+                );
+            };
+            copy2 = {
+                images: ( {
+                    filename = "core-image-ota-@@MACHINE@@.rootfs.ext4.gz";
+                    type = "raw"; compressed = "zlib";
+                    device = "/dev/disk/by-label/rootB";
+                    sha256 = "$swupdate_get_sha256(core-image-ota-@@MACHINE@@.rootfs.ext4.gz)";
+                    installed-directly = true;
+                } );
+                scripts: ( {
+                    filename = "ota-check-rollback"; type = "preinstall";
+                    data = "@@OTA_ROLLBACK_COUNTER@@";
+                    sha256 = "$swupdate_get_sha256(ota-check-rollback)";
+                } );
+                bootenv: (
+                    { name = "active";            value = "B"; },
+                    { name = "bootcount";         value = "0"; },
+                    { name = "upgrade_available"; value = "1"; }
+                );
+            };
+        };
+    };
+}

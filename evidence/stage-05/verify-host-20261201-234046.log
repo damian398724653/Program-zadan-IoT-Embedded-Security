@@ -1,0 +1,44 @@
+# Środowisko: kontener Ubuntu 24.04.5 LTS (porządkowanie repozytorium, 2026-12-01); poziom HOST — swtpm / SoftHSM, NIE fizyczny TPM. Polecenie: bash verification/stage-05/verify.sh host --no-export
+STAGE 05 · poziom: HOST
+Data (UTC): 2026-12-01T23:40:46Z
+UWAGA: wymuszono poziom HOST, a to środowisko wygląda na VM. Wynik NIE jest dowodem dla poziomu HOST.
+Przejrzyj log przed commitem (adresy IP, nazwy hostów).
+
+== Przygotowanie: swtpm + skrypty wycięte z Yocto.sh ==
+PASS   S05-H1   swtpm startuje czysto: PCR 0-7 = 0 (tak wygląda start bez żadnych pomiarów)
+
+== Stan zaufany: pomiar, sealing, auto-unlock ==
+PASS   S05-H2   measured-boot zapisał ≥7 zdarzeń w events.log
+PASS   S05-H2b  measured-boot rozszerzył PCR 0,1,4,5,7 (różne od zera)
+PASS   S05-H3   seal: klucz zapieczętowany pod polityką PCR 0,1,4,5,7
+PASS   S05-H4   auto-unlock w stanie zaufanym: odpieczętowany klucz == oryginał
+
+== Powtarzalność ==
+PASS   S05-H5   ten sam stan po ponownym starcie => identyczne PCR
+PASS   S05-H6   ten sam stan po ponownym starcie => unseal działa
+
+== Odmowa po manipulacji (sedno etapu 05) ==
+PASS   S05-H7   zmiana cmdline.txt => PCR5 inny => odmowa unseal
+PASS   S05-H8   zmiana kernela => PCR4 inny => odmowa unseal
+PASS   S05-H9   zmiana config.txt/overlay => PCR1 inny => odmowa unseal
+PASS   S05-H10  powrót do stanu zaufanego => auto-unlock znów działa
+
+== Aktualizacja: przewidywanie PCR + re-sealing 'next' PRZED rebootem ==
+PASS   S05-H11  luks-tpm-update prepare tworzy next.{pub,priv,sel}
+PASS   S05-H12  start z NOWYM kernelem: stara polityka (current) odmawia
+PASS   S05-H13  start z NOWYM kernelem: nowa polityka (next) odblokowuje ten SAM klucz
+PASS   S05-H14  przewidziane PCR == żywe PCR (luks-tpm-update status: ZGODNE)
+PASS   S05-H15  rollback kernela: current nadal działa, bez ponownego sealingu
+
+== Znane ograniczenie (świadomie pokazane) ==
+WARN   S05-H16  pomiar w userspace NIE jest odporny na kod z uprawnieniami roota (pełny measured boot = firmware/UEFI, etap 04)
+   Obejmuje: logikę PCR/sealing/update. Nie obejmuje: LUKS (passphrase recovery), RPi5, fWARN   S05-H16  pomiar w userspace
+== PODSUMOWANIE · etap 05 · HOST ==
+PASS=16  FAIL=0  WARN=1  MANUAL=0  SKIP=0
+
+WYNIK: AUTOMATY OK, ale są kroki ręczne/ostrzeżenia - to NIE jest zaliczenie etapu.
+Log: evidence/stage-05/verify-host-20261201-234046.log
+   stan wszystkich etapów: bash verification/status.sh
+apu.
+Log: evidence/stage-05/verify-host-20261201-234046.log
+   stan wszystkich etapów: bash verification/status.sh

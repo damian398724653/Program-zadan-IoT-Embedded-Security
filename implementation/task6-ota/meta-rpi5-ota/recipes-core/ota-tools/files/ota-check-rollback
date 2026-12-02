@@ -1,0 +1,11 @@
+#!/bin/sh
+# swupdate preinstall: odrzuca artefakt, którego licznik anty-rollback < licznika w TPM.
+# $1 = "preinst" (swupdate), $2... = parametry z sw-description (data = "<N>")
+set -eu
+case "${1:-}" in preinst) shift;; esac
+NEW="${1:-}"; [ -n "$NEW" ] || { echo "brak licznika w sw-description" >&2; exit 1; }
+CUR=0; [ -c /dev/tpmrm0 ] && CUR=$(ota-counter read)
+if [ "$NEW" -lt "$CUR" ]; then
+    echo "ANTI-ROLLBACK: artefakt ma licznik $NEW < $CUR (TPM) - odrzucony" >&2; logger -t ota "anti-rollback reject $NEW<$CUR"; exit 1
+fi
+echo "anti-rollback OK ($NEW >= $CUR)"

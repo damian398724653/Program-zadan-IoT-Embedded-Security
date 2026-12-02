@@ -1,0 +1,144 @@
+site_name: IoT / Embedded Security Lab
+site_description: Engineering knowledge base for IoT and Embedded Security
+site_url: https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/
+repo_url: https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security
+repo_name: GitHub
+edit_uri: edit/main/docs/
+site_author: Damian Reclaf
+copyright: "© 2026 Damian Reclaf — twórca projektu"
+
+theme:
+  name: material
+  language: pl
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.indexes
+    - navigation.prune
+    - navigation.path
+    - navigation.tracking
+    - content.tooltips
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - content.action.edit
+    - search.suggest
+    - search.highlight
+    - toc.follow
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Przełącz na jasny motyw
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Przełącz na ciemny motyw
+  font:
+    text: Rajdhani
+    code: Share Tech Mono
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search
+
+hooks:
+  - hooks/stages.py
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tabbed:
+      alternate_style: true
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/lab.js
+
+nav:
+  - "Start":
+      - "Dashboard": index.md
+      - "Mapa ścieżki": roadmap/index.md
+      - "Architektura": architecture.md
+      - "O projekcie": about.md
+  - "Etapy":
+      - "Fundament · 01–03":
+          - "01 · Gentoo VM": tasks/01-gentoo-vm.md
+          - "02 · Gentoo RPi": tasks/02-gentoo-raspberry-pi.md
+          - "03 · Peripherals": tasks/03-peripherals.md
+      - "Rdzeń · 04–08":
+          - "04 · Yocto & Secure Boot": tasks/04-yocto-secure-boot.md
+          - "05 · LUKS & TPM": tasks/05-luks-tpm.md
+          - "06 · Signed OTA": tasks/06-signed-ota.md
+          - "07 · Device Identity & PKI": tasks/07-device-identity-pki.md
+          - "08 · OP-TEE & TA": tasks/08-optee-trusted-app.md
+      - "Produkcja · 09–12":
+          - "09 · AWS IoT Core": tasks/09-aws-iot-core.md
+          - "10 · Network Hardening": tasks/10-network-hardening.md
+          - "11 · SBOM & CVE": tasks/11-sbom-vulnerability.md
+          - "12 · CI/CD": tasks/12-cicd.md
+      - "Sprzęt · 13":
+          - "13 · NXP i.MX8M & HABv4": tasks/13-imx8m-habv4.md
+  - "Weryfikacja":
+      - "Przegląd i zasady": verification/index.md
+      - "Fundament · 01–03":
+          - "01 · Gentoo VM": verification/stage-01.md
+          - "02 · Gentoo RPi": verification/stage-02.md
+          - "03 · Peripherals": verification/stage-03.md
+      - "Rdzeń · 04–07":
+          - "04 · Yocto & Secure Boot": verification/stage-04.md
+          - "05 · LUKS & TPM": verification/stage-05.md
+          - "06 · Signed OTA": verification/stage-06.md
+          - "07 · Device Identity & PKI": verification/stage-07.md
+  - "Dowody":
+      - evidence/index.md
+      - "01 · Gentoo VM": evidence/stage-01.md
+      - "04 · Yocto & Secure Boot": evidence/stage-04.md
+      - "05 · LUKS & TPM": evidence/stage-05.md
+      - "06 · Signed OTA": evidence/stage-06.md
+      - "07 · Device Identity & PKI": evidence/stage-07.md
+  - "Notatki":
+      - engineering-notes/index.md
+      - "01 · Gentoo VM": engineering-notes/stage-01.md
+      - "02 · Gentoo RPi": engineering-notes/stage-02.md
+      - "03 · Peripherals": engineering-notes/stage-03.md
+      - "04 · Yocto & Secure Boot": engineering-notes/stage-04.md
+      - "05 · LUKS & TPM": engineering-notes/stage-05.md
+      - "06 · Signed OTA": engineering-notes/stage-06.md
+      - "07 · Device Identity & PKI": engineering-notes/stage-07.md
+  - "Skrypty": scripts/index.md

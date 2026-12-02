@@ -1,0 +1,2 @@
+luks-tpm: odblokowano passphrase; zamontowano /data
+luks-tpm: Jesli zmiana lancucha bootu jest ZAMIERZONA i zweryfikowana: luks-tpm-reseal --now

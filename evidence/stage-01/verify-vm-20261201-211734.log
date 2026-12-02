@@ -1,0 +1,56 @@
+STAGE 01 · poziom: VM
+Data (UTC): 2026-12-01T21:17:34Z
+Przejrzyj log przed commitem (adresy IP, nazwy hostów).
+sed: can't read /home/lab/scripts/gentoo-vm.sh: No such file or directory
+   Adres SSH gościa Gentoo (np. lab@192.168.122.50) - do dowodu uruchomienia własnego kernela (Enter = pomiń): 
+== VM (wewnątrz Gentoo): własny kernel, profil, USE, system ==
+PASS   S01-V1   /etc/gentoo-release istnieje
+PASS   S01-V2   profil dokładnie default/linux/amd64/23.0
+PASS   S01-V3   kernel z sufiksem -gentoo-lab (własna konfiguracja LOCALVERSION)
+           | Linux gentoo-vm 6.18.63-gentoo-gentoo-lab #1 SMP PREEMPT_DYNAMIC Fri Nov 13 20:08:22 CET 2026 x86_64 11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz GenuineIntel GNU/Linux
+PASS   S01-V4   start przez UEFI (/sys/firmware/efi)
+PASS   S01-V5   firmware uruchamia NASZ kernel: BOOTX64.EFI == /boot/vmlinuz-$(uname -r)
+PASS   S01-V6   źródła i moduły zbudowane lokalnie (/usr/src/linux/.config, /lib/modules/$(uname -r))
+PASS   S01-V7   opcje kernela =y: EFI_STUB, VIRTIO_PCI/BLK/NET, EXT4_FS, DEVTMPFS, IKCONFIG_PROC
+PASS   S01-V8   USE zadeklarowane w make.conf (do uzasadnienia na demo)
+           | COMMON_FLAGS="-O2 -pipe -march=native"
+           | MAKEOPTS="-j4"
+           | USE="-X -wayland -gtk -gtk3 -qt5 -qt6 -kde -gnome -cups -bluetooth -pulseaudio -pipewire -alsa -sound -dvd -cdr"
+PASS   S01-V9   USE ma komentarz uzasadniający (≥3 linie # przy USE)
+PASS   S01-V10  USE efektywne: bez stosu graficznego (flaga X nieaktywna)
+PASS   S01-V11  @world spójny z USE/profilem (brak zaległych przebudów -N)
+PASS   S01-V12  root = ext4, ESP = vfat
+PASS   S01-V13  OpenRC: sshd i dhcpcd uruchomione
+PASS   S01-V14  sieć: ping 1.1.1.1
+
+GUIDED S01-V15  zrzut konsoli po starcie + wynik uname -a/eselect profile show; odpowiedz na pytania 'dlaczego' z docs
+   Zbieram snapshot stanu gościa (uname, profil, release, USE, kernel, mounty) do snapshot-vm.log.
+   Pytania 'dlaczego' (profil, USE, kernel) omawiasz ustnie - patrz notatka etapu.
+   Zebrać snapshot? [t/N] Linux gentoo-vm 6.18.63-gentoo-gentoo-lab #1 SMP PREEMPT_DYNAMIC Fri Nov 13 20:08:22 CET 2026 x86_64 11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz GenuineIntel GNU/Linux
+Gentoo Base System release 2.18
+Current /etc/portage/make.profile symlink:
+  default/linux/amd64/23.0
+COMMON_FLAGS="-O2 -pipe -march=native"
+MAKEOPTS="-j4"
+USE="-X -wayland -gtk -gtk3 -qt5 -qt6 -kde -gnome -cups -bluetooth -pulseaudio -pipewire -alsa -sound -dvd -cdr"
+UEFI=tak
+   Snapshot zapisany. Krok zostaje MANUAL do czasu ustnego uzasadnienia (kryterium: 'umie uzasadnić').
+MANUAL S01-V15  zrzut konsoli po starcie + wynik uname -a/eselect profile show; odpowiedz na pytania 'dlaczego' z docs
+           -> dowód: evidence/stage-01/
+
+== PODSUMOWANIE · etap 01 · VM ==
+PASS=14  FAIL=0  WARN=0  MANUAL=1  SKIP=0
+
+Do wykonania ręcznie (etap NIE jest zamknięty, dopóki nie zapiszesz dowodów):
+  - S01-V15 zrzut konsoli po starcie + wynik uname -a/eselect profile show; odpowiedz na pytania 'dlaczego' z docs
+
+WYNIK: AUTOMATY OK, ale są kroki ręczne/ostrzeżenia - to NIE jest zaliczenie etapu.
+Log: evidence/stage-01/verify-vm-20261201-211734.log
+   dowody wg kryteriów: evidence/stage-01/CRITERIA-vm.md
+   stan wszystkich etapów: bash verification/status.sh
+
+(Dla Developerów) Zgrać dowody z /home/lab/evidence/stage-01 na PC przez scp?
+   Zgrać teraz? [t/N]    Adres PC (użytkownik@ip, np. jan@192.168.50.10):    Katalog docelowy na PC (ścieżka względem katalogu domowego albo bezwzględna) [evidence-rpi5]:    Wyślę: /home/lab/evidence/stage-01  ->  <user>@192.168.50.1:/home/<user>/Documents/Github/iot-embedded-security-lab/evidence/stage-01/
+   Potwierdzasz? [t/N] Warning: Permanently added '192.168.50.1' (ED25519) to the list of known hosts.
+Permission denied, please try again.
+Permission denied, please try again.

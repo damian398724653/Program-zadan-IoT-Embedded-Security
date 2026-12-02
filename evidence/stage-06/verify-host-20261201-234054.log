@@ -1,0 +1,39 @@
+# Środowisko: kontener Ubuntu 24.04.5 LTS (porządkowanie repozytorium, 2026-12-01); poziom HOST — swtpm / SoftHSM, NIE fizyczny TPM. Polecenie: bash verification/stage-06/verify.sh host --no-export
+STAGE 06 · poziom: HOST
+Data (UTC): 2026-12-01T23:40:54Z
+UWAGA: wymuszono poziom HOST, a to środowisko wygląda na VM. Wynik NIE jest dowodem dla poziomu HOST.
+Przejrzyj log przed commitem (adresy IP, nazwy hostów).
+
+== HOST: logika, podpisy, układ obrazu ==
+PASS   S06-H1   model logiki A/B + bootcount + rollback (Python) - wszystkie scenariusze
+PASS   S06-H2   podpisy: poprawny OK; zmieniony / obcy klucz / niepodpisany ODRZUCONE (OpenSSL CMS + SoftHSM)
+           | Engine "pkcs11" set.
+           | podpisano sw-description -> sw-description.sig
+           | PASS: poprawny podpis zaakceptowany
+           | PASS: zmieniony sw-description odrzucony
+           | PASS: podpis obcym kluczem odrzucony
+           | PASS: brak podpisu odrzucony
+           | OK
+PASS   S06-H3   anti-rollback: licznik artefaktu NIŻSZY niż w TPM -> odmowa (rc=1)
+PASS   S06-H4   anti-rollback: licznik RÓWNY -> przyjęty
+PASS   S06-H5   anti-rollback: licznik WYŻSZY -> przyjęty
+PASS   S06-H6   układ dysku: boot, rootA, rootB, rescue, data (data poza obrazem rootfs)
+PASS   S06-H7   U-Boot: bootlimit + saveenv PRZED startem + watchdog (wdt start)
+PASS   S06-H8   sw-description wymaga podpisu i sprawdza licznik anty-rollback
+PASS   S06-H9   shellcheck narzędzi OTA
+PASS   S06-H10  notatka 06: model zagrożeń (3 zdania), alternatywy (SWUpdate vs Mender), anti-rollback
+MANUAL S06-H11  demo: pokaż model + test-signing na żywo i opisz granicę (SWUpdate/U-Boot/power-loss testujesz na VM i RPi5)
+           -> dowód: evidence/stage-06/
+
+== PODSUMOWANIE · etap 06 · HOST ==
+PASS=10  FAIL=0  WARN=0  MANUAL=1  SKIP=0
+
+Do wykonania ręcznie (etap NIE jest zamknięty, dopóki nie zapiszesz dowodów):
+  - S06-H11 demo: pokaż model + test-signing na żywo i opisz granicę (SWUpdate/U-Boot/power-loss testujesz na VM i RPi5)
+
+Wskazówka: dodaj --guided - skrypt sam przeprowadzi kroki ręczne (pytania t/N, zapis dowodów).
+
+WYNIK: AUTOMATY OK, ale są kroki ręczne/ostrzeżenia - to NIE jest zaliczenie etapu.
+Log: evidence/stage-06/verify-host-20261201-234054.log
+   dowody wg kryteriów: evidence/stage-06/CRITERIA-host.md
+   stan wszystkich etapów: bash verification/status.sh

@@ -1,0 +1,5 @@
+  lockoutAuthSet:            0
+  inLockout:                 0
+TPM2_PT_LOCKOUT_COUNTER: 0x0
+TPM2_PT_LOCKOUT_INTERVAL: 0x1C20
+TPM2_PT_LOCKOUT_RECOVERY: 0x15180

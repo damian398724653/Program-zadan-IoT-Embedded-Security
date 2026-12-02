@@ -1,0 +1,40 @@
+# A/B + rescue z licznikiem prób (bootcount) w uboot.env na partycji FAT.
+# Zmienne: active (A|B), bootcount, bootlimit, upgrade_available.
+# Linux (ota-confirm.service) zeruje bootcount i upgrade_available po udanym starcie.
+# Watchdog sprzętowy w Linuxie (systemd RuntimeWatchdogSec) resetuje zawieszony system => kolejny boot zwiększa bootcount.
+if test -z "${active}"; then setenv active A; fi
+if test -z "${bootcount}"; then setenv bootcount 0; fi
+if test -z "${upgrade_available}"; then setenv upgrade_available 0; fi
+if test -z "${bootlimit}"; then setenv bootlimit 3; fi
+
+setexpr bootcount ${bootcount} + 1
+if test ${bootcount} -gt ${bootlimit}; then
+    if test "${upgrade_available}" = "1"; then
+        echo "OTA: boot limit exceeded after update -> ROLLBACK"
+        if test "${active}" = "A"; then setenv active B; else setenv active A; fi
+        setenv upgrade_available 0
+        setenv bootcount 1
+        setenv slot ${active}
+    else
+        echo "OTA: boot limit exceeded, no update pending -> RESCUE"
+        setenv slot R
+    fi
+else
+    setenv slot ${active}
+fi
+# saveenv PRZED ustawieniem root: stan (bootcount) musi przeżyć nagłe odcięcie zasilania
+saveenv
+
+if test "${slot}" = "A"; then setenv rootpart 2; fi
+if test "${slot}" = "B"; then setenv rootpart 3; fi
+if test "${slot}" = "R"; then setenv rootpart 4; fi
+echo "OTA: slot=${slot} root=/dev/mmcblk0p${rootpart} bootcount=${bootcount}/${bootlimit} upgrade_available=${upgrade_available}"
+
+# watchdog U-Boota (jeśli sterownik jest w buildzie; błąd komendy nie przerywa skryptu)
+wdt start 60000
+
+fdt addr ${fdt_addr} && fdt get value bootargs /chosen bootargs
+# ostatnie root= wygrywa nad tym z cmdline.txt (dopisujemy na końcu)
+setenv bootargs "${bootargs} root=/dev/mmcblk0p${rootpart} rootwait ota.slot=${slot}"
+fatload mmc 0:1 ${kernel_addr_r} @@KERNEL_IMAGETYPE@@
+@@KERNEL_BOOTCMD@@ ${kernel_addr_r} - ${fdt_addr}

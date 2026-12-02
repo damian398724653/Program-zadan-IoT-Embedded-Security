@@ -1,0 +1,38 @@
+# Środowisko: kontener Ubuntu 24.04.5 LTS (porządkowanie repozytorium, 2026-12-01); poziom HOST — swtpm / SoftHSM, NIE fizyczny TPM. Polecenie: bash verification/stage-07/verify.sh host --no-export
+STAGE 07 · poziom: HOST
+Data (UTC): 2026-12-01T23:40:54Z
+UWAGA: wymuszono poziom HOST, a to środowisko wygląda na VM. Wynik NIE jest dowodem dla poziomu HOST.
+Przejrzyj log przed commitem (adresy IP, nazwy hostów).
+
+== HOST: pełny przepływ na SoftHSM (to NIE jest dowód dla fizycznego TPM) ==
+PASS   S07-H1   CA + CSR z urządzenia: cert zweryfikowany przez CA
+PASS   S07-H2   klucz CKA_SENSITIVE
+PASS   S07-H3   klucz CKA_NEVER_EXTRACTABLE
+PASS   S07-H4   odczyt wartości klucza (CKA_VALUE) odrzucony
+PASS   S07-H5   podpis z tokena weryfikuje się kluczem z certyfikatu
+PASS   S07-H6   mTLS do REST: klient z kluczem w PKCS#11 uwierzytelniony
+PASS   S07-H7   REST: połączenie bez certyfikatu klienta odrzucone
+PASS   S07-H8   mTLS do MQTT (mosquitto): publish na własny temat
+PASS   S07-H9   ACL MQTT: własny temat dozwolony
+PASS   S07-H10  ACL MQTT: cudzy temat odrzucony (RC:135)
+PASS   S07-H11  rotacja certyfikatu: przełączenie bez przestoju (0 nieudanych żądań)
+PASS   S07-H12  nowy certyfikat po rotacji działa
+PASS   S07-H13  rewokacja: REST odrzuca odwołany certyfikat
+PASS   S07-H14  rewokacja: MQTT odrzuca odwołany certyfikat
+PASS   S07-H15  cały local-test.sh zakończył się OK
+PASS   S07-H16  notatka 07: dowód 'klucz nie opuszcza TPM', rotacja, rewokacja, threat model
+MANUAL S07-H17  demo: local-test.sh na żywo + pokaż certyfikat (openssl x509 -text): EKU clientAuth, ważność, ścieżka do CA
+           -> dowód: evidence/stage-07/
+
+== PODSUMOWANIE · etap 07 · HOST ==
+PASS=16  FAIL=0  WARN=0  MANUAL=1  SKIP=0
+
+Do wykonania ręcznie (etap NIE jest zamknięty, dopóki nie zapiszesz dowodów):
+  - S07-H17 demo: local-test.sh na żywo + pokaż certyfikat (openssl x509 -text): EKU clientAuth, ważność, ścieżka do CA
+
+Wskazówka: dodaj --guided - skrypt sam przeprowadzi kroki ręczne (pytania t/N, zapis dowodów).
+
+WYNIK: AUTOMATY OK, ale są kroki ręczne/ostrzeżenia - to NIE jest zaliczenie etapu.
+Log: evidence/stage-07/verify-host-20261201-234054.log
+   dowody wg kryteriów: evidence/stage-07/CRITERIA-host.md
+   stan wszystkich etapów: bash verification/status.sh

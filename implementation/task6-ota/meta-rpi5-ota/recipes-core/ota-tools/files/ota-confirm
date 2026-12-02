@@ -1,0 +1,24 @@
+#!/bin/sh
+# Wołane przez ota-confirm.service po udanym starcie (healthcheck OK).
+# 1) kasuje bootcount i upgrade_available w uboot.env  => aktualizacja "zatwierdzona"
+# 2) podnosi sprzętowy licznik anty-rollback w TPM (NV counter) do wersji uruchomionego obrazu
+set -eu
+. /etc/ota-release
+. /etc/ota-tools.conf
+fail() { logger -t ota-confirm "$*"; exit 1; }
+
+# healthcheck: system musi mieć działające usługi krytyczne (rozszerz wg potrzeb)
+for u in $OTA_HEALTH_UNITS; do systemctl is-active --quiet "$u" || fail "healthcheck: $u nieaktywna - NIE zatwierdzam"; done
+mountpoint -q /data || fail "healthcheck: /data niezamontowane"
+
+[ "$(fw_printenv -n bootcount 2>/dev/null || echo 0)" = 0 ] || fw_setenv bootcount 0
+[ "$(fw_printenv -n upgrade_available 2>/dev/null || echo 0)" = 0 ] || fw_setenv upgrade_available 0
+
+# licznik anty-rollback: NV counter w TPM (monotoniczny, nie da się go zmniejszyć)
+if [ -c /dev/tpmrm0 ]; then
+    cur=$(ota-counter read)
+    if [ "$OTA_ROLLBACK_COUNTER" -gt "$cur" ]; then
+        ota-counter set "$OTA_ROLLBACK_COUNTER" || fail "nie udało się podnieść licznika TPM"
+    fi
+fi
+logger -t ota-confirm "zatwierdzono wersję $OTA_VERSION (counter $OTA_ROLLBACK_COUNTER)"

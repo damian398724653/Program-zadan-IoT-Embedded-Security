@@ -1,0 +1,8 @@
+WARNING:esys:/usr/src/debug/tpm2-tss/4.0.2/src/tss2-esys/api/Esys_Unseal.c:295:Esys_Unseal_Finish() Received TPM Error 
+ERROR:esys:/usr/src/debug/tpm2-tss/4.0.2/src/tss2-esys/api/Esys_Unseal.c:98:Esys_Unseal() Esys Finish ErrorCode (0x0000099d) 
+ERROR: Esys_Unseal(0x99D) - tpm:session(1):a policy check failed
+ERROR: Unable to run tpm2_unseal
+BLAD: biezacy stan NIE spelnia polityki - nie aktualizuj; najpierw luks-tpm-recover + luks-tpm-reseal --now
+current: jest (selekcja: sha256:0,1,4,5,7)
+next: brak
+prev: brak

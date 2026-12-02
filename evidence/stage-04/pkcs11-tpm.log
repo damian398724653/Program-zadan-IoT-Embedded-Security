@@ -1,0 +1,49 @@
+# 2025-06-26T08:46:08Z  tpm-pkcs11-demo
+== TPM: losowosc i PCR (tpm2-tools) ==
+c19109dfea7c7768  sha256:
+    0 : 0xFE2A5D14B0B803E1A381A6604DE1CD55B00A8DA31C55AE4EB35EB7752E0ED709
+    1 : 0x674F43BCA7CDC70BF3F889C8104ACFE691A6406BF3DBB503975D86EFB6035C67
+    4 : 0xA335FFFEF1669ED1864346E67E7CF554DCCB3D0BACD4600579B172EFF103E442
+    5 : 0xEBEC93A54EC8676F0B24A010940F2021FC130D2ABA7E0F33D706FC601EBC3ABB
+    7 : 0xD965B3060A2890A74A987CF7C8632D70B8C3B9B79713346260E6E612C45A1F49
+== inicjalizacja store, token, klucz w TPM ==
+action: Created
+id: 1
+
+action: add
+private:
+  CKA_ID: '62316539616537633864383635396663'
+public:
+  CKA_ID: '62316539616537633864383635396663'
+== sloty / obiekty przez PKCS#11 ==
+WARNING: Getting tokens from fapi backend failed.
+Available slots:
+Slot 0 (0x1): tpmtoken
+  token label        : tpmtoken
+  token manufacturer : Infineon
+  token model        : SLB9672
+  token flags        : login required, rng, token initialized, PIN initialized
+  hardware version   : 1.59
+  firmware version   : 15.25
+  serial num         : 0000000000000000
+  pin min/max        : 0/128
+Slot 1 (0x2): 
+  token state:   uninitialized
+WARNING: Getting tokens from fapi backend failed.
+Private Key Object; RSA 
+  label:      tpmkey
+  ID:         62316539616537633864383635396663
+  Usage:      decrypt, sign
+  Access:     sensitive, always sensitive, never extractable, local
+  Allowed mechanisms: RSA-X-509,RSA-PKCS-OAEP,RSA-PKCS,SHA256-RSA-PKCS,SHA384-RSA-PKCS,SHA512-RSA-PKCS,RSA-PKCS-PSS,SHA1-RSA-PKCS-PSS,SHA256-RSA-PKCS-PSS,SHA384-RSA-PKCS-PSS
+Public Key Object; RSA 2048 bits
+  label:      tpmkey
+  ID:         62316539616537633864383635396663
+  Usage:      encrypt, verify
+  Access:     local
+== podpis przez PKCS#11 + weryfikacja openssl ==
+WARNING: Getting tokens from fapi backend failed.
+Using signature algorithm SHA256-RSA-PKCS
+WARNING: Getting tokens from fapi backend failed.
+Verified OK
+OK: podpis wykonany kluczem z TPM przez PKCS#11

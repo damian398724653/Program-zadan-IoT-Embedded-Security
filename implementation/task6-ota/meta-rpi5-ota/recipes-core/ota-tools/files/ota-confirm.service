@@ -1,0 +1,11 @@
+[Unit]
+Description=Zatwierdzenie bootu (bootcount reset, licznik anty-rollback)
+After=multi-user.target network-online.target data.mount
+Wants=network-online.target
+[Service]
+Type=oneshot
+# opóźnienie: system musi przetrwać chwilę zanim uznamy aktualizację za dobrą
+ExecStartPre=/bin/sleep 30
+ExecStart=/usr/bin/ota-confirm
+[Install]
+WantedBy=multi-user.target

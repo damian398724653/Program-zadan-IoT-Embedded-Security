@@ -1,0 +1,28 @@
+#!/bin/sh
+# Monotoniczny licznik anty-rollback w TPM NV.
+#   ota-counter init | read | set <N>
+# Licznik NV (nt=counter, idx 0x1500016) może tylko rosnąć, ale TPM startuje go od globalnej wartości,
+# więc wartość bazową zapisujemy raz do osobnego indeksu 0x1500017 i blokujemy zapis (tpm2_nvwritelock).
+# Licznik logiczny = counter - base.
+# UWAGA produkcyjna: ustaw hasło ownera TPM (tpm2_changeauth -c o) i dodaj -P do wywołań; tu puste dla uproszczenia.
+set -eu
+CNT=0x1500016; BASE=0x1500017
+export TPM2TOOLS_TCTI="${TPM2TOOLS_TCTI:-device:/dev/tpmrm0}"
+u64() { od -An -tu8 --endian=big | tr -d ' '; }
+raw() { tpm2_nvread "$CNT" | u64; }
+ensure() {
+    tpm2_nvreadpublic "$CNT" >/dev/null 2>&1 && tpm2_nvreadpublic "$BASE" >/dev/null 2>&1 && return 0
+    tpm2_nvdefine "$CNT" -C o -s 8 -a "ownerread|ownerwrite|nt=counter|no_da" >/dev/null
+    tpm2_nvincrement "$CNT" -C o >/dev/null
+    b=$(raw)
+    tpm2_nvdefine "$BASE" -C o -s 8 -a "ownerread|ownerwrite|writedefine|no_da" >/dev/null
+    for sh in 56 48 40 32 24 16 8 0; do printf "\\$(printf %03o $(( (b >> sh) & 255 )))"; done | tpm2_nvwrite "$BASE" -C o -i- >/dev/null
+    tpm2_nvwritelock "$BASE" -C o >/dev/null
+}
+logical() { b=$(tpm2_nvread "$BASE" | u64); echo $(( $(raw) - b )); }
+case "${1:-}" in
+  init) ensure ;;
+  read) ensure; logical ;;
+  set)  ensure; while [ "$(logical)" -lt "$2" ]; do tpm2_nvincrement "$CNT" -C o >/dev/null; done ;;
+  *) echo "uzycie: $0 init|read|set N" >&2; exit 1 ;;
+esac

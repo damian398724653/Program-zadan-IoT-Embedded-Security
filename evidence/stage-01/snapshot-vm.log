@@ -1,0 +1,9 @@
+# 2026-12-01T21:18:37Z  bash -c uname -a; cat /etc/gentoo-release; eselect profile show; grep -E '^(USE|COMMON_FLAGS|MAKEOPTS)=' /etc/portage/make.conf; findmnt -no TARGET,FSTYPE / /efi; ls /sys/firmware/efi >/dev/null 2>&1 && echo UEFI=tak
+Linux gentoo-vm 6.18.63-gentoo-gentoo-lab #1 SMP PREEMPT_DYNAMIC Fri Nov 13 20:08:22 CET 2026 x86_64 11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz GenuineIntel GNU/Linux
+Gentoo Base System release 2.18
+Current /etc/portage/make.profile symlink:
+  default/linux/amd64/23.0
+COMMON_FLAGS="-O2 -pipe -march=native"
+MAKEOPTS="-j4"
+USE="-X -wayland -gtk -gtk3 -qt5 -qt6 -kde -gnome -cups -bluetooth -pulseaudio -pipewire -alsa -sound -dvd -cdr"
+UEFI=tak

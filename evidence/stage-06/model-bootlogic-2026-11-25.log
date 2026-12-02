@@ -1,0 +1,7 @@
+# Model logiki boot.cmd.in (symulacja w Pythonie, NIE U-Boot)
+PASS: normalny start AAA
+PASS: udana aktualizacja A->B BBB
+PASS: zła aktualizacja (B nie startuje) => rollback do A BBBAAAA
+PASS: po rollbacku env BBBA
+PASS: oba sloty zepsute => rescue BBBAAARRR
+OK

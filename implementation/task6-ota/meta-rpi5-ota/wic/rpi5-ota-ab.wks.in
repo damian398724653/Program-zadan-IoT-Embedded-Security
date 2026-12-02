@@ -1,0 +1,9 @@
+# GPT: 1 boot (FAT, firmware+U-Boot+kernel+uboot.env), 2 rootA, 3 rootB, 4 rescue, 5 data.
+# Numeracja używana przez boot.scr: A=2, B=3, rescue=4. SD: /dev/mmcblk0pN (przy USB/NVMe popraw boot.cmd.in).
+bootloader --ptable gpt
+part /boot --source bootimg-partition --ondisk mmcblk0 --fstype=vfat --label boot --active --align 4 --size 128M --use-uuid
+part /     --source rootfs --rootfs-dir=core-image-ota    --ondisk mmcblk0 --fstype=ext4 --label rootA  --align 4 --size 1024M --use-uuid
+part --source rootfs --rootfs-dir=core-image-ota    --ondisk mmcblk0 --fstype=ext4 --label rootB  --align 4 --size 1024M --use-uuid
+part --source rootfs --rootfs-dir=core-image-rescue --ondisk mmcblk0 --fstype=ext4 --label rescue --align 4 --size 256M
+# dane urządzenia: NIE jest ruszana przez OTA (klucze tpm2-pkcs11, certy, konfiguracja, provisioning, ewentualnie LUKS z zadania 5)
+part /data --ondisk mmcblk0 --fstype=ext4 --label data --align 4 --fixed-size 512M

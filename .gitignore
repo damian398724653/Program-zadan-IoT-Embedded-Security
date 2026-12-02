@@ -1,0 +1,36 @@
+.venv/
+__pycache__/
+*.py[cod]
+site/
+.cache/
+.DS_Store
+
+# Local secrets and generated credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.csr
+*.srl
+*.crt
+*.der
+*.p7b
+*.p7c
+*.jks
+*.keystore
+secrets/
+private/
+ota-keys/
+
+# Yocto / obrazy / tokeny
+user-pin
+softhsm2.conf
+tokens/
+*.wic
+*.wic.bz2
+*.img
+build/
+downloads/
+sstate-cache/
+tmp/
+evidence/**/.restart-marker

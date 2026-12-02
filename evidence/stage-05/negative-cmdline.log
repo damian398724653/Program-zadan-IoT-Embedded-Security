@@ -1,0 +1,4 @@
+luks-tpm: ODMOWA - lancuch bootowania inny niz zapieczetowany (zmiana kernela/konfiguracji?).
+luks-tpm: Partycja pozostaje ZASZYFROWANA. Recovery: luks-tpm-recover (passphrase),
+luks-tpm: po weryfikacji, ze zmiana jest zamierzona: luks-tpm-reseal --now
+LOCKED: polityka PCR niespelniona

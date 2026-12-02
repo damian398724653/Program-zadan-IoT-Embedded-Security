@@ -1,0 +1,34 @@
+# Środowisko: kontener Ubuntu 24.04, OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024), SoftHSM2, mosquitto 2.0.18, data 2026-11-25
+# Backend PKCS#11: SoftHSM (NIE TPM)
+== CA
+Using configuration from openssl-ca.cnf
+== enroll (klucz w tokenie PKCS#11, CSR podpisany tym kluczem)
+Engine "pkcs11" set.
+Aktywny: devkey-20261125220103 (notAfter=Dec 25 21:01:03 2026 GMT)
+  PASS: cert zweryfikowany przez CA
+== prove-key
+PASS: CKA_SENSITIVE
+PASS: CKA_NEVER_EXTRACTABLE
+PASS: odczyt CKA_VALUE odrzucony
+Verified OK
+PASS: podpis z TPM weryfikuje się kluczem z certu
+== REST mTLS
+  PASS: klient z kluczem w PKCS#11 uwierzytelniony: {"device": "rpi5-test01", "path": "/hello", "serial": "1001"}
+  PASS: bez certu klienta odrzucony
+== MQTT mTLS (mosquitto)
+  PASS: MQTT publish na własny temat
+== rotacja bez przestoju
+Engine "pkcs11" set.
+Aktywny: devkey-20261125220106 (notAfter=Dec 25 21:01:06 2026 GMT)
+  PASS: przełączono device-devkey-20261125220103.crt -> device-devkey-20261125220106.crt
+  PASS: 0 nieudanych żądań w trakcie rotacji
+  PASS: nowy cert działa
+== odwołanie
+Using configuration from openssl-ca.cnf
+Revoking Certificate 1002.
+Database updated
+Using configuration from openssl-ca.cnf
+REVOKED (1002)
+  PASS: REST odrzuca odwołany cert
+  PASS: MQTT odrzuca odwołany cert
+OK (workdir: /tmp/tmp.hl2TrqaUWm)

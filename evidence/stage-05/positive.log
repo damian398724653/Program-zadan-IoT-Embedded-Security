@@ -1,0 +1,3 @@
+UNLOCKED(current)
+TARGET SOURCE                 FSTYPE OPTIONS
+/data  /dev/mapper/securedata ext4   rw,relatime

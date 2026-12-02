@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verification-syntax:
+    name: Składnia procedur weryfikacji
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: make verify-lint
+
+  secrets:
+    name: Brak sekretów w repo
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/check-secrets.sh
+
+  lint:
+    name: Shellcheck
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - run: make lint
+
+  docs:
+    name: Dokumentacja (strict)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: mkdocs build --strict
+
+  tests:
+    name: Testy lokalne (SoftHSM, mTLS, podpis OTA, model rollbacku)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zależności
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y softhsm2 opensc libengine-pkcs11-openssl mosquitto mosquitto-clients curl
+          sudo systemctl stop mosquitto || true
+      - name: Testy
+        run: make test

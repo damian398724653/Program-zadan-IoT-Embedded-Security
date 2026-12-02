@@ -1,0 +1,82 @@
+== OP-TEE w jadrze i TA ==
+[    0.000000] OF: reserved mem: 0x000000000e100000..0x000000000effffff (15360 KiB) nomap non-reusable optee_core@e100000
+[    0.000000] OF: reserved mem: 0x0000000042000000..0x00000000421fffff (2048 KiB) nomap non-reusable optee_shm@42000000
+[    1.166548] optee: probing for conduit method.
+[    1.167311] optee: revision 4.1 (18b424c2)
+[    1.169327] optee: Asynchronous notifications enabled
+[    1.169913] optee: dynamic shared memory is enabled
+[    1.179956] optee: initialized driver
+023f8f1a-292a-432b-8fc4-de8471358067.ta
+02a42f43-d8b7-4a57-aa4d-87bd9b5587cb.ta
+25497083-a58a-4fc5-8a72-1ad7b69b8562.ta
+380231ac-fb99-47ad-a689-9e017eb6e78a.ta
+528938ce-fc59-11e8-8eb2-f2801f1b9fd1.ta
+5b9e0e40-2636-11e1-ad9e-0002a5d5c51b.ta
+5c206987-16a3-59cc-ab0f-64b9cfc9e758.ta
+5ce0c432-0ab0-40e5-a056-782ca0e6aba2.ta
+731e279e-aafb-4575-a771-38caa6f0cca6.ta
+80a4c275-0a47-4905-8285-1486a9771a08.ta
+873bcd08-c2c3-11e6-a937-d0bf9c45c61c.ta
+a4c04d50-f180-11e8-8eb2-f2801f1b9fd1.ta
+a720ccbb-51da-417d-b82e-e5445d474a7a.ta
+b3091a65-9751-4784-abf7-0298a7cc35ba.ta
+b689f2a7-8adf-477a-9f99-32e90c0ad0a2.ta
+c3f6e2c0-3548-11e1-b86c-0800200c9a66.ta
+cb3e5ba0-adf1-11e0-998b-0002a5d5c51b.ta
+d17f73a0-36ef-11e1-984a-0002a5d5c51b.ta
+e13010e0-2ae1-11e5-896a-0002a5d5c51b.ta
+e6a33ed4-562b-463a-bb7e-ff5e15a493c8.ta
+f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c.ta
+f157cda0-550c-11e5-a6fa-0002a5d5c51b.ta
+fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta
+ffd2bded-ab7d-4988-95ee-e4962fff7154.ta
+Using slot 0 with a present token (0x0)
+Cryptoki version 2.40
+Manufacturer     Linaro
+Library          OP-TEE PKCS11 Cryptoki library (ver 0.1)
+Using slot 0 with a present token (0x0)
+Token successfully initialized
+User PIN successfully initialized
+Key pair generated:
+Private Key Object; RSA 
+  label:      opteekey
+  Usage:      decrypt, sign
+  Access:     sensitive, always sensitive, never extractable, local
+Public Key Object; RSA 2048 bits
+  label:      opteekey
+  Usage:      encrypt, verify
+  Access:     local
+Available slots:
+Slot 0 (0x0): OP-TEE PKCS11 TA - TEE UUID 94e9ab89-4c43-56ea-8b35-45dc07226830
+  token label        : opteetoken
+  token manufacturer : Linaro
+  token model        : OP-TEE TA
+  token flags        : login required, rng, token initialized, PIN initialized
+  hardware version   : 0.0
+  firmware version   : 0.1
+  serial num         : 0000000000000000
+  pin min/max        : 4/128
+Slot 1 (0x1): OP-TEE PKCS11 TA - TEE UUID 94e9ab89-4c43-56ea-8b35-45dc07226830
+  token label        : PKCS11 TA test token for ACL bas
+  token manufacturer : Linaro
+  token model        : OP-TEE TA
+  token flags        : login required, PIN pad present, rng, token initialized, PIN initialized
+  hardware version   : 0.0
+  firmware version   : 0.1
+  serial num         : 0000000000000001
+  pin min/max        : 4/128
+Slot 2 (0x2): OP-TEE PKCS11 TA - TEE UUID 94e9ab89-4c43-56ea-8b35-45dc07226830
+  token label        : PKCS11 TA test token
+  token manufacturer : Linaro
+  token model        : OP-TEE TA
+  token flags        : login required, rng, token initialized, PIN initialized
+  hardware version   : 0.0
+  firmware version   : 0.1
+  serial num         : 0000000000000002
+  pin min/max        : 4/128
+Using signature algorithm SHA256-RSA-PKCS
+Verified OK
+OK: podpis wykonany kluczem z TEE przez PKCS#11 (libckteec + OpenSC)
+== libp11 (engine OpenSSL) - best effort ==
+Engine "pkcs11" set.
+Verified OK

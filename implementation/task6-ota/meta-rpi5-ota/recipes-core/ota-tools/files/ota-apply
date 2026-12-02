@@ -1,0 +1,10 @@
+#!/bin/sh
+# Instalacja aktualizacji na NIEAKTYWNY slot. Użycie: ota-apply <plik.swu>
+# swupdate sam weryfikuje podpis (CMS) i sha256 każdego artefaktu - niepodpisany/źle podpisany => odmowa, slot nietknięty.
+set -eu
+SWU="$1"
+ACTIVE=$(fw_printenv -n active 2>/dev/null || echo A)
+if [ "$ACTIVE" = "A" ]; then SEL="stable,copy2"; else SEL="stable,copy1"; fi
+echo "aktywny slot: $ACTIVE => instaluję na przeciwny ($SEL)"
+# bootloader{} w sw-description ustawia active=<nowy>, upgrade_available=1, bootcount=0 DOPIERO po udanym zapisie
+exec swupdate -v -i "$SWU" -k /etc/swupdate/public.crt -e "$SEL"

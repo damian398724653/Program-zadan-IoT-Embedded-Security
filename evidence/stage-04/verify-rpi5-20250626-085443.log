@@ -1,0 +1,89 @@
+STAGE 04 · poziom: RPI5
+Data (UTC): 2025-06-26T08:54:43Z
+Przejrzyj log przed commitem (adresy IP, nazwy hostów).
+
+== RPi5 + fizyczny TPM (LetsTrust, Infineon SPI) ==
+
+== TPM i mapa PCR 0-7 ==
+PASS   S04-R1   węzły TPM: /dev/tpm0 i /dev/tpmrm0 (resource manager)
+PASS   S04-R2   producent/wersja TPM (RPi5: Infineon 'IFX')
+           | TPM2_PT_MANUFACTURER:
+           |   raw: 0x49465800
+           | --
+           | TPM2_PT_VENDOR_STRING_1:
+           |   raw: 0x534C4239
+           | --
+           | TPM2_PT_FIRMWARE_VERSION_1:
+           |   raw: 0xF0019
+PASS   S04-R3   tpm2_getrandom działa
+PASS   S04-R4   PCR 0-7 (zapisz do evidence)
+           |   sha256:
+           |     0 : 0xFE2A5D14B0B803E1A381A6604DE1CD55B00A8DA31C55AE4EB35EB7752E0ED709
+           |     1 : 0x674F43BCA7CDC70BF3F889C8104ACFE691A6406BF3DBB503975D86EFB6035C67
+           |     2 : 0x0000000000000000000000000000000000000000000000000000000000000000
+           |     3 : 0x0000000000000000000000000000000000000000000000000000000000000000
+           |     4 : 0xA335FFFEF1669ED1864346E67E7CF554DCCB3D0BACD4600579B172EFF103E442
+           |     5 : 0xEBEC93A54EC8676F0B24A010940F2021FC130D2ABA7E0F33D706FC601EBC3ABB
+           |     6 : 0x0000000000000000000000000000000000000000000000000000000000000000
+           |     7 : 0xD965B3060A2890A74A987CF7C8632D70B8C3B9B79713346260E6E612C45A1F49
+PASS   S04-R5   licznik DA (lockout) = 0 (nieczyste wyłączenia i błędy autoryzacji go podbijają)
+PASS   S04-R6   PCR 0-7 niezerowe (UWAGA: na RPi5 niezerowe PCR to efekt measured-boot.service w userspace, nie firmware)
+PASS   S04-R7   baseline PCR PRZED pomiarem = 0 => potwierdza, że firmware RPi5 niczego nie mierzy
+PASS   S04-R8   measured-boot.service aktywny, events.log zawiera zdarzenia PCR 0-7
+PASS   S04-R9   pcr-map: mapa PCR 0-7 + zdarzenia, które je rozszerzyły
+           | Bank: sha256 | polityka LUKS (SEAL_PCRS): 0,1,4,5,7
+           | UWAGA: PCR mierzy userspace (measured-boot.service), NIE firmware.
+           | 
+           | PCR 0  [w polityce: TAK]  firmware/platforma  - tozsamosc platformy (model z DT)
+           |         wartosc: fe2a5d14b0b803e1a381a6604de1cd55b00a8da31c55ae4eb35eb7752e0ed709
+           |         <- 9126c629e6181ad9...    platform model: Raspberry Pi 5 Model B Rev 1.1
+           | PCR 1  [w polityce: TAK]  konfiguracja firmware - config.txt, *.dtb, dtoverlay=*.dtbo
+           |         wartosc: 674f43bca7cdc70bf3f889c8104acfe691a6406bf3dbb503975d86efb6035c67
+           |         <- f0e17c341ff166d0...    config.txt
+           |         <- e6bd4a60d24ffeb2...    dtb:bcm2712-rpi-5-b.dtb
+           |         <- 0aca349ad6dae2c1...    dtb:bcm2712-rpi-cm5-cm4io.dtb
+           |         <- 1fa1766c1bf875ad...    dtb:bcm2712-rpi-cm5-cm5io.dtb
+           |         <- 910c1d42e321751e...    dtb:bcm2712-rpi-cm5l-cm4io.dtb
+           |         <- bab2ada28ce9bccd...    dtb:bcm2712-rpi-cm5l-cm5io.dtb
+           |         <- 8b7cc553891eed47...    overlay:vc4-kms-v3d [absent]
+           |         <- 69606575e5e586d6...    overlay:tpm-slb9670
+           | PCR 2  [w polityce: nie]  kod option ROM      - NIEUZYWANY (brak option ROM na RPi)
+           |         wartosc: 0000000000000000000000000000000000000000000000000000000000000000
+           | PCR 3  [w polityce: nie]  konfiguracja option ROM - NIEUZYWANY
+           |         wartosc: 0000000000000000000000000000000000000000000000000000000000000000
+           | PCR 4  [w polityce: TAK]  kod bootloadera     - obraz jadra (kernel_2712.img/Image) + initramfs
+           |         wartosc: a335fffef1669ed1864346e67e7cf554dccb3d0bacd4600579b172eff103e442
+           |         <- 26509a5b825822b6...    kernel:kernel_2712.img
+           | PCR 5  [w polityce: TAK]  konfiguracja bootloadera - cmdline.txt (linia polecen jadra)
+           |         wartosc: ebec93a54ec8676f0b24a010940f2021fc130d2aba7e0f33d706fc601ebc3abb
+           |         <- 8038e32c58f282f8...    cmdline.txt
+           | PCR 6  [w polityce: nie]  producent platformy / resume - NIEUZYWANY
+           |         wartosc: 0000000000000000000000000000000000000000000000000000000000000000
+           | PCR 7  [w polityce: TAK]  polityka secure boot - deklaracja /etc/secureboot-state
+           |         wartosc: d965b3060a2890a74a987cf7c8632d70b8c3b9b79713346260e6e612c45a1f49
+           |         <- d38ef0c40836c63f...    secure boot state: disabled
+           | 
+           | PCR 8-15: zarezerwowane dla OS/aplikacji (tu nieuzywane).
+PASS   S04-R10  tpm2_ptool DZIAŁA (nie tylko istnieje: wymaga python3-tpm2-pytss; brak = przebuduj obraz nowym Yocto.sh)
+MANUAL S04-R11  SOPIN=… USERPIN=… tpm-pkcs11-demo na fizycznym TPM
+           -> dowód: evidence/stage-04/pkcs11-tpm.log
+MANUAL S04-R12  powtarzalność PCR: 3 starty PO ODCIĘCIU ZASILANIA (poweroff, ~10 s; sam reboot może nie zerować PCR) -> bash /usr/share/embedded-lab/verification/stage-04/pcr-snapshot.sh (porównuje z poprzednimi)
+           -> dowód: evidence/stage-04/pcr-snapshots.txt
+WARN   S04-R13  OP-TEE na RPi5: /dev/tee0 (port niedojrzały; zaliczenie przez QEMU ARMv8 jest dopuszczalne wg programu)
+
+== PODSUMOWANIE · etap 04 · RPI5 ==
+PASS=10  FAIL=0  WARN=1  MANUAL=2  SKIP=0
+
+Do wykonania ręcznie (etap NIE jest zamknięty, dopóki nie zapiszesz dowodów):
+  - S04-R11 SOPIN=… USERPIN=… tpm-pkcs11-demo na fizycznym TPM
+  - S04-R12 powtarzalność PCR: 3 starty PO ODCIĘCIU ZASILANIA (poweroff, ~10 s; sam reboot może nie zerować PCR) -> bash /usr/share/embedded-lab/verification/stage-04/pcr-snapshot.sh (porównuje z poprzednimi)
+
+Wskazówka: dodaj --guided - skrypt sam przeprowadzi kroki ręczne (pytania t/N, zapis dowodów).
+
+WYNIK: AUTOMATY OK, ale są kroki ręczne/ostrzeżenia - to NIE jest zaliczenie etapu.
+Log: /data/evidence/stage-04/verify-rpi5-20250626-085443.log
+   dowody wg kryteriów: /data/evidence/stage-04/CRITERIA-rpi5.md
+   stan wszystkich etapów: lab-verify status
+
+(Dla Developerów) Zgrać dowody z /data/evidence/stage-04 na PC przez scp?
+   Zgrać teraz? [t/N] 
