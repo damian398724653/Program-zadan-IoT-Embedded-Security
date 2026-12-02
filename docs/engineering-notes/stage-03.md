@@ -1,35 +1,41 @@
 # Notatka · etap 03 · Peryferia
 
+**W skrócie:** na płytce działa 10 peryferiów (Ethernet, WiFi w obu pasmach, USB, PCIe, GPIO, I2C, SPI, dźwięk i obraz HDMI). Dodatkowo wyłączyłem I2C samą zmianą konfiguracji i włączyłem je z powrotem.
+
+## Pojęcia
+
+- **Sterownik**: kod w kernelu, który obsługuje dane urządzenie (np. `macb` obsługuje kartę sieciową).
+- **Device Tree (DT)**: opis sprzętu płytki (jakie urządzenia są, pod jakim adresem, na jakich pinach). Kernel czyta go przy starcie i na tej podstawie dobiera sterowniki.
+- **RP1**: osobny układ na RPi5, w którym siedzi większość peryferiów (Ethernet, USB, GPIO, I2C, SPI). Jest podłączony do procesora przez PCIe.
+
+## Sterownik i Device Tree (dwa przykłady)
+
+| Peryferium | Sterownik | Węzeł w DT |
+|---|---|---|
+| Ethernet | `macb` | `/axi/pcie@1000120000/rp1/ethernet@100000` |
+| WiFi | `brcmfmac` | `/axi/mmc@1100000/wifi@1` |
+
+Węzeł ma pole `compatible`. Kernel szuka sterownika, który obsługuje ten napis, i go uruchamia.
+
 ## Decyzje
 
-- **Jeden skrypt testowy** (`peripherals-test.sh`) sprawdza wszystkie peryferia tak samo za każdym razem. Testy funkcjonalne (pendrive, `i2cdetect`, `aplay -l`, stan HDMI) potwierdzają, że coś naprawdę działa, a nie tylko jest widoczne.
-- **Przełączanie przez `config.txt`** (`periph-toggle.sh`, `dtparam=i2c_arm=off/on`): zmiana jest jawna, odwracalna (kopia `config.txt.bak.*`) i działa przed startem kernela. `raspi-config` nie jest dowodem.
-- **Do testu wybrane I2C**: nie odcina sieci ani TPM (TPM siedzi na SPI0).
-
-## Sterownik i Device Tree
-
-| Peryferium | Sterownik | Węzeł DT |
-|---|---|---|
-| Ethernet | `macb` (Cadence GEM w RP1) | `/axi/pcie@1000120000/rp1/ethernet@100000` |
-| WiFi | `brcmfmac` (CYW43455 po SDIO) | `/axi/mmc@1100000/wifi@1` |
-
-Większość peryferiów RPi5 (Ethernet, USB, GPIO, I2C, SPI) siedzi w układzie **RP1**, podłączonym do SoC przez PCIe. Dlatego ich węzły DT są pod `pcie@…/rp1`.
-
-Na RPi5 `/dev/i2c-13` i `/dev/i2c-14` to magistrale DDC HDMI i istnieją zawsze. Magistrala na złączu GPIO to `/dev/i2c-1`, i to ją wyłączałem.
+- **Jeden skrypt testowy** dla wszystkich peryferiów, żeby test był za każdym razem taki sam.
+- **Wyłączanie przez `config.txt`** (`dtparam=i2c_arm=off`), bo to zmiana konfiguracji DT przed startem kernela, a nie narzędzie typu `raspi-config`.
+- **Do testu wybrane I2C**, bo jego wyłączenie nie odcina sieci ani TPM (TPM jest na SPI).
 
 ## Alternatywy
 
-- `rmmod`/`modprobe`: szybkie, ale sprzęt dalej jest opisany w DT i może się ponownie związać. Odrzucone jako dowód wyłączenia.
-- Własny skompilowany DTS: pełna kontrola, ale zbędna, skoro wystarczają gotowe `dtparam`/overlaye.
+- **`rmmod` (wyładowanie sterownika)**: szybkie, ale urządzenie dalej jest opisane w DT i wraca. To nie jest prawdziwe wyłączenie.
+- **Własny plik DTS**: pełna kontrola, ale niepotrzebna, skoro wystarczają gotowe przełączniki `dtparam`.
 
 ## Mini threat model (3 zdania)
 
-Nieużywane interfejsy (WiFi, Bluetooth, SPI/I2C, USB) powiększają powierzchnię ataku. Atakujący w zasięgu radiowym albo z dostępem do złączy może je wykorzystać. Wyłączenie ich w DT przed startem kernela usuwa je z systemu, ale każdy z dostępem do `/boot` może je włączyć z powrotem.
+Każdy włączony, a nieużywany interfejs (WiFi, Bluetooth, USB, piny) to dodatkowe wejście do systemu. Atakujący w zasięgu radia albo z dostępem do złączy może z niego skorzystać. Wyłączenie interfejsu w DT usuwa go z systemu, ale każdy, kto ma dostęp do `/boot`, może go włączyć z powrotem.
 
-## Pytania „dlaczego tak"
+## Pytania „dlaczego tak”
 
-**Skąd kernel wie, jakiego sterownika użyć?** Węzeł DT ma `compatible`, sterownik ma listę obsługiwanych napisów (`of_match_table`). Gdy się zgadzają, kernel wywołuje `probe()`.
+**Czym różni się wyłączenie w DT od `rmmod`?** Zmiana w DT działa, zanim kernel wystartuje, więc urządzenia w ogóle nie ma. W diffie DT widać `status = "okay"` → `"disabled"`. Dlatego trzeba restartu.
 
-**Czym `dtparam` w `config.txt` różni się od `rmmod`?** Firmware nakłada zmianę na DT, zanim kernel wystartuje, więc urządzenie w ogóle się nie pojawia (w diffie DT: `status = "okay"` → `"disabled"`). Dlatego potrzebny jest restart.
+**Dlaczego test sprawdza `/dev/i2c-1`, a nie każde `/dev/i2c-*`?** RPi5 ma też wewnętrzne magistrale I2C do monitora (`i2c-13`, `i2c-14`), które są zawsze. Ta na pinach to `i2c-1`.
 
-**Związek z etapem 05:** zmiana `config.txt` zmienia pomiar PCR1, więc po legalnej zmianie trzeba zrobić re-seal klucza LUKS.
+**Związek z etapem 05:** zmiana `config.txt` zmienia pomiar w TPM (PCR1), więc po takiej zmianie trzeba na nowo zapieczętować klucz dysku.

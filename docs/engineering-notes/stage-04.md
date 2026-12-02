@@ -1,48 +1,56 @@
 # Notatka · etap 04 · Yocto, TPM, TEE, PKCS#11
 
+**W skrócie:** zbudowałem własny system w Yocto dla RPi5 z modułem TPM. TPM zapisuje „odciski” plików startowych (pomiary), trzyma klucz, którego nie da się wyciągnąć, i podpisuje nim dane. OP-TEE z PKCS#11 uruchomiłem w QEMU, bo dla RPi5 nie ma gotowego portu.
+
+## Pojęcia
+
+- **Yocto**: system do budowania własnej dystrybucji Linuksa z warstw (`meta-*`).
+- **TPM**: mały, osobny układ do bezpiecznego przechowywania kluczy i pomiarów.
+- **PCR**: rejestry w TPM. Każdy pomiar „dokleja” skrót pliku do rejestru, a wyniku nie da się cofnąć ani ustawić ręcznie. Te same pliki dają te same wartości.
+- **TEE / OP-TEE**: odizolowana część procesora, w której działa zaufany kod (TA), oddzielony od zwykłego Linuksa.
+- **PKCS#11**: standardowy interfejs do kluczy w sprzęcie. Te same narzędzia działają z TPM i z OP-TEE.
+
 ## Decyzje
 
-- **Trzy warstwy**: `meta-rpi5-bsp` (maszyna, kernel, overlaye), `meta-rpi5-distro` (polityki), `meta-rpi5-apps` (obraz, narzędzia TPM, PKCS#11). Sprzęt, polityki i aplikacje zmieniają się niezależnie.
-- **Measured boot w userspace** (`measured-boot.service`): firmware RPi5 niczego nie mierzy (baseline PCR = 0), więc pomiar robi usługa po starcie.
-- **PKCS#11 jako wspólny interfejs**: `tpm2-pkcs11` dla TPM i PKCS#11 TA dla OP-TEE, obsługiwane tymi samymi narzędziami (OpenSC, libp11).
-- **OP-TEE w QEMU ARMv8**: dla RPi5 nie ma dojrzałego portu. `meta-xt-rpi5` wymaga całego stosu Xen/Zephyr, więc odpadł.
+- **Trzy warstwy**: `meta-rpi5-bsp` (sprzęt), `meta-rpi5-distro` (ustawienia systemu), `meta-rpi5-apps` (programy). Zmiana płytki dotyka tylko jednej warstwy.
+- **Pomiar robi `measured-boot.service`**, bo firmware RPi5 sam niczego nie mierzy (wszystkie PCR są na starcie zerowe).
+- **OP-TEE w QEMU ARMv8**, bo dla RPi5 nie ma dojrzałego portu. Program na to pozwala.
 
 ## TPM vs TEE
 
-**TPM** to osobny układ ze stałym zestawem operacji: klucze, PCR, polityki, NV. Nie wykonuje mojego kodu, ale przejęcie systemu nie daje dostępu do kluczy. **TEE** (OP-TEE na TrustZone) uruchamia mój własny zaufany kod (TA) w izolowanym świecie tego samego procesora. Jest elastyczne, ale zależy od firmware i izolacji SoC, a nie od osobnego układu.
-
-Krótko: TPM do pomiarów, sealingu i tożsamości sprzętu, TEE gdy potrzebna jest własna zaufana logika.
-
-## Mapa PCR 0–7
-
-| PCR | Co mierzy (RPi5, `measured-boot.service`) | W polityce LUKS |
+| | TPM | TEE (OP-TEE) |
 |---|---|---|
-| 0 | model płytki z DT | tak |
-| 1 | `config.txt`, pliki `.dtb`, overlaye | tak |
-| 2 | nieużywany (brak option ROM) | nie |
+| Co to jest | osobny układ | wydzielona część procesora |
+| Czy uruchamia mój kod | nie, ma stałe funkcje | tak, własne TA |
+| Przed czym chroni | przejęciem systemu: klucz nie wyjdzie z układu | dostępem zwykłego Linuksa do zaufanej logiki |
+| Kiedy go wybrać | pomiary, pieczętowanie kluczy, tożsamość urządzenia | własny zaufany kod (np. obsługa kluczy z logiką) |
+
+## Mapa PCR 0–7 na RPi5
+
+| PCR | Co jest mierzone | W polityce LUKS |
+|---|---|---|
+| 0 | model płytki | tak |
+| 1 | `config.txt`, pliki DT, overlaye | tak |
+| 2 | nieużywany | nie |
 | 3 | nieużywany | nie |
-| 4 | obraz kernela (`kernel_2712.img`) | tak |
+| 4 | kernel | tak |
 | 5 | `cmdline.txt` | tak |
 | 6 | nieużywany | nie |
-| 7 | deklaracja stanu Secure Boot | tak |
-
-Ograniczenie: pomiar robi userspace, więc root może odtworzyć „dobre” wartości. Pełny measured boot z logiem TCG wymaga mierzącego firmware (UEFI w QEMU, HABv4 w etapie 13).
+| 7 | stan Secure Boot | tak |
 
 ## Alternatywy
 
-- Kernel i overlaye prosto z `meta-raspberrypi`, bez własnej warstwy BSP: prościej, ale mniej powtarzalnie.
-- IMA (PCR 10): integralność plików po starcie. Dobre uzupełnienie, ale nie zastępuje pomiaru rozruchu.
+- **Bez własnej warstwy BSP** (tylko `meta-raspberrypi`): prościej, ale trudniej powtórzyć build.
+- **IMA (PCR 10)**: mierzy pliki już po starcie systemu. Dobre uzupełnienie, ale nie zastępuje pomiaru rozruchu.
 
 ## Mini threat model (3 zdania)
 
-Klucze urządzenia i integralność rozruchu decydują o zaufaniu do urządzenia, a ich wyciek pozwala się pod nie podszyć. Atakujący z rootem albo dostępem do karty może próbować wyciągnąć klucze z dysku lub zmienić rozruch. Nieeksportowalne klucze w TPM ograniczają skutki przejęcia systemu, ale nie chronią przed podsłuchem magistrali SPI ani przed błędnym doborem PCR.
+Klucz urządzenia potwierdza jego tożsamość, a jego wyciek pozwala się pod nie podszyć. Atakujący z dostępem do karty albo z uprawnieniami roota może próbować wyciągnąć klucz z dysku lub zmienić pliki startowe. Klucz w TPM jest nieeksportowalny, więc nie da się go skopiować, ale pomiar w userspace nie chroni przed atakującym, który już ma roota.
 
-## Pytania „dlaczego tak"
+## Pytania „dlaczego tak”
 
-**Dlaczego na RPi5 nie ma „prawdziwego” measured boot?** Firmware nie rozszerza PCR w TPM na SPI. Dowód: baseline PCR = 0 przed `measured-boot.service` (S04-R7).
+**Czemu na RPi5 nie ma pełnego measured boot?** Firmware nie zapisuje pomiarów do TPM. Robi to dopiero usługa po starcie systemu, więc root mógłby odtworzyć „dobre” wartości. Pełny measured boot wymaga mierzącego firmware, np. UEFI albo HABv4 (etap 13).
 
-**Jak udowodnisz, że klucz jest w TPM?** Atrybuty `sensitive, never extractable, local`. Podpis robi token PKCS#11 TPM, a OpenSSL weryfikuje go kluczem publicznym (`Verified OK`).
+**Jak pokażesz, że klucz jest w TPM?** Ma atrybuty `sensitive` i `never extractable`. Podpis robi TPM, a OpenSSL sprawdza go kluczem publicznym i wypisuje `Verified OK`.
 
-**Po co podział BSP / distro / apps?** Zmiana płytki (np. i.MX8M w etapie 13) dotyka tylko BSP, a aktualizacja aplikacji nie rusza konfiguracji kernela.
-
-**Na co uważać:** PCR zerują się dopiero po odcięciu zasilania, nie po `reboot`. Sama obecność `tpm2_ptool` nie wystarczy, bo potrzebuje `python3-tpm2-pytss`.
+**Na co uważać w praktyce:** PCR zerują się dopiero po odcięciu zasilania, nie po zwykłym `reboot`. `tpm2_ptool` nie zadziała bez `python3-tpm2-pytss`.

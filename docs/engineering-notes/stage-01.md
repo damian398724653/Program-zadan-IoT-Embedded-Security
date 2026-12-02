@@ -1,31 +1,37 @@
 # Notatka · etap 01 · Gentoo na VM
 
+**W skrócie:** postawiłem Gentoo na maszynie wirtualnej i uruchamiam je z kernela, który sam skonfigurowałem i skompilowałem. Chodziło o to, żeby zrozumieć, z czego składa się system i jak go odchudzić.
+
+## Pojęcia
+
+- **Profil Gentoo**: gotowy zestaw ustawień bazowych (architektura, init, domyślne flagi). Wybrałem `default/linux/amd64/23.0`.
+- **Flagi USE**: przełączniki „ta funkcja tak / nie” dla pakietów. `-X` oznacza na przykład: buduj bez obsługi grafiki X11.
+- **EFI stub**: kernel, który UEFI potrafi uruchomić bezpośrednio, bez bootloadera typu GRUB.
+
 ## Decyzje
 
-- **KVM/libvirt + VirtIO**: najmniejszy narzut wirtualizacji, dysk i sieć bez emulacji starego sprzętu.
-- **Profil `default/linux/amd64/23.0` + OpenRC**: aktualny, wspierany profil bez desktopu. OpenRC jest prosty i ma mało zależności.
-- **USE bez stosu graficznego i multimediów** (`-X -wayland -gtk -qt* -cups -bluetooth -pulseaudio …`): VM jest serwerem, więc te funkcje to tylko dłuższa kompilacja i więcej kodu do załatania.
-- **Kernel jako EFI stub z wbudowanym cmdline**: UEFI uruchamia kernel bezpośrednio, bez GRUB-a i initramfs. Krótszy łańcuch rozruchu, ale sterowniki dysku i systemu plików muszą być `=y`.
+- **KVM/libvirt i VirtIO**, bo to najszybsza wirtualizacja na Linuksie, a VirtIO nie emuluje starego sprzętu.
+- **OpenRC zamiast systemd**, bo jest prostszy i ma mniej zależności. Na serwerze bez desktopu wystarcza.
+- **USE bez grafiki, dźwięku, drukowania i Bluetooth**, bo VM tego nie używa. Mniej funkcji to krótsza kompilacja i mniej kodu, w którym może być luka.
+- **Kernel jako EFI stub**, bo łańcuch rozruchu jest wtedy krótki: UEFI → mój kernel. Sterowniki dysku i systemu plików muszą być wkompilowane na stałe (`=y`), bo nie ma initramfs.
 
 ## Source-based vs binarne
 
-Gentoo kompiluje pakiety ze źródeł pod wybrane USE i CFLAGS, więc w systemie jest tylko to, co świadomie włączyłem. Kosztem jest czas kompilacji i utrzymanie. Dystrybucje binarne dają gotowe pakiety i szybkie aktualizacje, ale z flagami wybranymi przez opiekuna.
+Gentoo kompiluje wszystko ze źródeł, pod moje flagi USE. W systemie jest więc tylko to, co włączyłem, ale kompilacja trwa długo. Ubuntu czy Debian dają gotowe paczki: instalacja jest szybka, ale funkcje wybrał za mnie opiekun dystrybucji.
 
-Wniosek dla embedded: kontrola nad zawartością obrazu jest bardzo cenna (to samo robi Yocto), ale kompilować trzeba na mocnym hoście (crossdev/binhost), a nie na urządzeniu.
+**Co z tego dla embedded:** kontrola nad zawartością obrazu jest bardzo cenna (Yocto robi to samo), ale kompilować trzeba na mocnym komputerze, nie na małym urządzeniu.
 
 ## Alternatywy
 
-- GRUB + initramfs: bardziej elastyczny boot, ale więcej elementów do zmierzenia i podpisania.
-- Binarna dystrybucja w VM: szybsza instalacja, ale nie pokazuje pracy z Portage i USE.
+- **GRUB + initramfs**: bardziej elastyczny start, ale więcej elementów, które trzeba by mierzyć i podpisywać.
+- **Gotowa dystrybucja w VM**: szybciej, ale nie pokazuje pracy z Portage i USE.
 
 ## Mini threat model (3 zdania)
 
-Ktoś z dostępem do hosta i libvirt może podmienić dysk VM albo kernel gościa. Złośliwy Stage 3 lub ISO wprowadziłby obcy kod, dlatego oba są weryfikowane GPG. Hasła i klucze SSH nie mogą trafiać do logów ani do repo.
+Ktoś z dostępem do hosta może podmienić dysk albo kernel maszyny wirtualnej. Podrobiony obraz instalacyjny wprowadziłby obcy kod, dlatego ISO i Stage 3 są sprawdzane podpisem GPG. Hasła i klucze SSH nie mogą trafiać do logów ani do repozytorium.
 
-## Pytania „dlaczego tak"
+## Pytania „dlaczego tak”
 
-**Dlaczego OpenRC, a nie systemd?** Mniej zależności i prostsze skrypty init, czyli mniejszy system i mniejsza powierzchnia ataku. Tracę gotowe funkcje systemd (journald, socket activation, sandboxing jednostek).
+**Skąd wiesz, że system startuje z Twojego kernela?** `uname -r` pokazuje mój sufiks `-gentoo-lab`, a plik, który uruchamia UEFI (`BOOTX64.EFI`), jest identyczny z moim `/boot/vmlinuz` (kontrola S01-V5).
 
-**Jak sprawdzisz, że flaga USE coś zmieniła?** `emerge -pv <pakiet>` pokazuje flagi i zależności, a `ldd` na binarce pokazuje, że nie linkuje np. bibliotek X11.
-
-**Dlaczego EFI stub?** Firmware ładuje dokładnie ten plik, który zbudowałem (S01-V5: `BOOTX64.EFI == /boot/vmlinuz-$(uname -r)`). Każda aktualizacja kernela to podmiana pliku na ESP.
+**Jak sprawdzisz, że flaga USE coś zmieniła?** `emerge -pv <pakiet>` pokazuje, z jakimi flagami pakiet się zbuduje, a `ldd` na gotowym programie pokazuje, że nie korzysta na przykład z bibliotek X11.

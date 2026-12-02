@@ -1,28 +1,32 @@
 # Notatka · etap 05 · LUKS + TPM sealing
 
+**W skrócie:** partycja `/data` jest zaszyfrowana. Klucz trzyma TPM i oddaje go tylko wtedy, gdy pliki startowe są takie jak przy pieczętowaniu. Po zmianie kernela albo konfiguracji dysk zostaje zamknięty, a otworzyć go można hasłem awaryjnym.
+
+## Pojęcia
+
+- **LUKS**: standard szyfrowania partycji w Linuksie. Ma kilka „slotów”, czyli różnych sposobów otwarcia tego samego dysku.
+- **Sealing (pieczętowanie)**: TPM zapisuje klucz razem z warunkiem „oddaj tylko, gdy PCR mają te wartości”.
+- **Polityka PCR**: lista rejestrów, które muszą się zgadzać. Tu PCR 0, 1, 4, 5 i 7.
+
 ## Decyzje
 
-- **LUKS2 na `/data`**, klucz zapieczętowany w TPM pod polityką **PCR 0,1,4,5,7**. Drugi slot LUKS to passphrase recovery.
-- **Odblokowanie przy starcie** (`luks-tpm-unlock`): TPM oddaje klucz tylko, gdy PCR zgadzają się z polityką. Inaczej status `LOCKED` i partycja zostaje zaszyfrowana.
-- **Aktualizacja z re-sealingiem** (`luks-tpm-update prepare`): przed restartem liczę przewidywane PCR dla nowego kernela/konfiguracji i pieczętuję klucz pod nie (slot `next`). Stary slot `current` zostaje na wypadek rollbacku.
-
-## Dlaczego PCR 0,1,4,5,7
-
-0/1 to platforma i `config.txt`/DT, 4 to kernel, 5 to `cmdline.txt`, 7 to stan Secure Boot. Sam PCR 7 nie wykryłby podmiany kernela. Wszystkie 0–7 nic nie dodają, bo 2, 3 i 6 są na RPi5 puste.
+- **Dwa sloty LUKS**: TPM (automatycznie przy starcie) i hasło awaryjne (recovery), bo bez hasła awaria TPM oznaczałaby utratę danych.
+- **Polityka PCR 0,1,4,5,7**, bo obejmuje płytkę, `config.txt`/DT, kernel, `cmdline.txt` i stan Secure Boot. PCR 2, 3 i 6 na RPi5 są puste, więc nic by nie dodały.
+- **Aktualizacja z ponownym pieczętowaniem**: przed restartem liczę, jakie PCR da nowy kernel, i pieczętuję klucz także pod te wartości (slot `next`). Stary slot zostaje na wypadek powrotu do poprzedniej wersji.
 
 ## Alternatywy
 
-- Klucz w pliku na dysku: odrzucone, bo nie ma żadnego związku ze stanem rozruchu.
-- `PolicyAuthorize` (polityka podpisana kluczem producenta zamiast stałych PCR): wygodniejsze aktualizacje we flocie. Kandydat na później.
+- **Klucz w pliku na dysku**: odrzucone, bo każdy, kto skopiuje kartę, ma też klucz.
+- **Polityka podpisana przez producenta (`PolicyAuthorize`)**: wygodniejsze aktualizacje wielu urządzeń. Pomysł na później.
 
 ## Mini threat model (3 zdania)
 
-Na `/data` są klucze, certyfikaty i konfiguracja, a kradzież karty nie może ich ujawnić. Atakujący z fizycznym dostępem kopiuje kartę albo zmienia kernel lub `cmdline.txt`, żeby odblokować wolumen. Polityka PCR blokuje odblokowanie po takiej zmianie, a ryzykiem resztkowym jest słabe lub źle przechowywane hasło recovery oraz pomiar w userspace (root może odtworzyć PCR).
+Na `/data` leżą klucze, certyfikaty i konfiguracja, więc kradzież karty nie może ich ujawnić. Złodziej może skopiować kartę albo podmienić kernel lub `cmdline.txt`, żeby dysk otworzył się sam. Polityka PCR blokuje to, ale słabe hasło awaryjne albo atakujący z rootem (pomiar jest w userspace) to ryzyko, które zostaje.
 
-## Pytania „dlaczego tak"
+## Pytania „dlaczego tak”
 
-**Co, jeśli TPM zostanie wyczyszczony albo płytka padnie?** Klucza z TPM już nie ma, więc zostaje tylko slot z passphrase. Dlatego recovery jest obowiązkowe i trzymane poza urządzeniem.
+**Co się stanie, jak TPM padnie albo zostanie wyczyszczony?** Klucza z TPM już nie ma, więc dysk otworzy tylko hasło awaryjne. Dlatego jest obowiązkowe i trzymane poza urządzeniem.
 
-**Po co re-seal przed restartem?** Po aktualizacji PCR będą inne i stara polityka odmówi. Slot `next` jest przygotowany pod nowe wartości, więc system odblokuje się sam. W `update.log` wszystkie PCR mają wynik `ZGODNE`.
+**Po co pieczętować klucz przed restartem?** Po aktualizacji PCR będą inne i TPM by odmówił. Slot `next` jest przygotowany pod nowe wartości, więc system odblokuje się sam. W `update.log` wszystkie PCR mają wynik `ZGODNE`.
 
-**Jak testowałeś odmowę bez psucia płytki?** `tpm2_pcrextend` na PCR5 zmienia pomiar w TPM bez ruszania `/boot`, więc TPM odmawia unseal, a restart wszystko przywraca. Zmianę kernela i `cmdline.txt` przećwiczyłem na swtpm (S05-H7 … H15).
+**Jak sprawdziłeś odmowę bez psucia płytki?** Komendą `tpm2_pcrextend` zmieniłem wartość PCR5 w TPM, bez ruszania plików na karcie. TPM odmówił, a restart wszystko przywrócił. Prawdziwą zmianę kernela i `cmdline.txt` sprawdziłem na programowym TPM (swtpm).

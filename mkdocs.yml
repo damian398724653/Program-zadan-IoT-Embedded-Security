@@ -29,18 +29,9 @@ theme:
     - search.highlight
     - toc.follow
   palette:
-    - scheme: slate
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-sunny
-        name: Przełącz na jasny motyw
-    - scheme: default
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-night
-        name: Przełącz na ciemny motyw
+    scheme: slate
+    primary: custom
+    accent: custom
   font:
     text: Rajdhani
     code: Share Tech Mono
@@ -94,7 +85,6 @@ nav:
   - "Start":
       - "Dashboard": index.md
       - "Mapa ścieżki": roadmap/index.md
-      - "Architektura": architecture.md
       - "O projekcie": about.md
   - "Etapy":
       - "Fundament · 01–03":
