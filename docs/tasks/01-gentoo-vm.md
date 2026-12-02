@@ -6,9 +6,7 @@ state: success
 ---
 # 01 · Gentoo Linux na maszynie wirtualnej
 
-!!! success "Etap zaliczony · SUCCESS"
-    Gentoo działa w VM z **własnoręcznie skompilowanego kernela** `6.18.63-gentoo-gentoo-lab`, uruchamianego przez UEFI jako EFI stub. Profil to `default/linux/amd64/23.0`, USE flags są ograniczone i uzasadnione. Weryfikacja na poziomie VM: **PASS 14 / FAIL 0**. Snapshot stanu systemu jest zapisany jako dowód.
-    Logi: [Dowody · etap 01](../evidence/stage-01.md).
+!!! success "SUCCESS · VM: PASS 14 / FAIL 0 · [dowody](../evidence/stage-01.md)"
 
 <div class="lab-source-panel">
   <div class="lab-source-panel__bar"><span class="lab-source-panel__dots"><i></i><i></i><i></i></span><span>REPOSITORY // STAGE 01</span><span class="lab-source-panel__state">SOURCE MAP</span></div>

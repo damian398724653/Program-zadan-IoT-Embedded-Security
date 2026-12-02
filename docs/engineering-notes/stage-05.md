@@ -33,12 +33,12 @@ Wszystkie kryteria mają dowody: [Dowody · etap 05](../evidence/stage-05.md).
 
 ## Demo (30 min)
 
-1. `verify.sh host`: 16 testów, zwłaszcza odmowy i aktualizacja (6 min).
-2. VM/RPi5: reboot → `UNLOCKED` bez hasła (3 min).
-3. Negatyw: zmiana `cmdline.txt` → `LOCKED` → recovery z passphrase (8 min, przygotować wcześniej).
-4. Update: `prepare` → nowy kernel → `UNLOCKED` przez `next` (5 min).
-5. Omówienie S05-H16 i threat modelu (3 min).
-6. Pytania (5 min).
+1. RPi5: `lab-verify 5`, stan LUKS2 i polityka PCR (4 min).
+2. Pozytyw: restart → `UNLOCKED` bez hasła (3 min).
+3. Negatyw: `tpm2_pcrextend` PCR5 → `LOCKED` → recovery passphrase (6 min).
+4. Update: `luks-tpm-update prepare` → `status` = `ZGODNE` (4 min).
+5. HOST (swtpm): zmiana kernela i `cmdline.txt`, re-seal (`verify.sh host`) (5 min).
+6. Pytania (8 min).
 
 ## Pytania „dlaczego tak"
 

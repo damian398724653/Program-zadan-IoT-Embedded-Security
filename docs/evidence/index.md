@@ -1,8 +1,6 @@
 # Dowody
 
-<div class="lab-kicker">EVIDENCE // LOGS // WHAT WAS ACTUALLY RUN</div>
-
-Ta sekcja zawiera **surowe logi** z przebiegów weryfikacji, wklejone bezpośrednio z katalogu `evidence/stage-NN/` w repozytorium. Każda strona etapu ma podsumowanie, mapowanie kryteriów na kontrole i pełne logi w zwijanych panelach.
+Logi z przebiegów weryfikacji, wklejane z `evidence/stage-NN/`.
 
 | Etap | Status | Poziom testów | Wynik automatów | Strona |
 |---|---|---|---|---|
@@ -14,14 +12,6 @@ Ta sekcja zawiera **surowe logi** z przebiegów weryfikacji, wklejone bezpośred
 
 Etapy 02, 03 i 08–13 nie mają jeszcze zapisanych logów.
 
-## Jak czytać logi
+Identyfikatory kontroli `S<etap>-<H|V|R><nr>` (host / VM / RPi5) są opisane w [Weryfikacji](../verification/index.md). Kroki `MANUAL` z przebiegów mają osobne pliki dowodowe, wymienione na stronach etapów.
 
-- Każda kontrola ma identyfikator `S<etap>-<poziom><nr>`: **H** to host, **V** to VM, **R** to RPi5. Te same ID występują na stronach [Weryfikacji](../verification/index.md).
-- `MANUAL` w logu przebiegu oznacza krok wymagający człowieka. Etap uznajemy za zamknięty, gdy każdy taki krok ma **osobny plik z dowodem** albo PASS w kolejnym przebiegu w trybie `--guided`. Na stronach etapów jest tabela „Zamknięcie kroków ręcznych”.
-- Komunikat `WYNIK: AUTOMATY OK, ale są kroki ręczne…` drukuje skrypt na końcu **każdego** przebiegu, w którym wystąpił krok ręczny. Nie oznacza on błędu.
-
-!!! note "Daty w logach z RPi5"
-    Logi z Raspberry Pi 5 (etapy 04–05) mają znacznik `2025-06-26`. Pochodzi on z zegara urządzenia, które w chwili testu nie miało zsynchronizowanego czasu: RPi5 nie podtrzymuje zegara bez baterii RTC i bez NTP. Testy wykonano po wymianie modułu TPM (21.11.2026, patrz etap 04).
-
-!!! info "Co zostało zredagowane"
-    Z logów usunięto kody kolorów terminala (ANSI). Nazwę użytkownika komputera, na który zgrywano dowody, zastąpiono `<user>`. Treść wyników nie była zmieniana.
+Daty `2025-06-26` w logach RPi5 pochodzą z niezsynchronizowanego zegara urządzenia. Z logów usunięto kody kolorów ANSI.

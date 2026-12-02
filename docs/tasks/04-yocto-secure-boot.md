@@ -6,15 +6,7 @@ state: success
 ---
 # 04 · Yocto + secure boot (TPM) + TEE + PKCS#11
 
-!!! success "Etap zaliczony · SUCCESS"
-    Własny obraz Yocto (warstwy BSP / distro / apps) działa na RPi5 z fizycznym TPM Infineon SLB9672.
-
-    - **Measured boot:** PCR 0–7 są rozszerzane przez `measured-boot.service`. Mapa PCR jest udokumentowana, a wartości są identyczne w **3 startach po odcięciu zasilania**.
-    - **PKCS#11 na TPM:** klucz RSA-2048 jest generowany w TPM (`never extractable`), podpis przez PKCS#11 przechodzi weryfikację OpenSSL (`Verified OK`).
-    - **OP-TEE:** w QEMU ARMv8 `xtest` daje **136 przypadków / 32263 podtesty / 0 błędów**, a token PKCS#11 TA działa przez OpenSC.
-    - **RPi5:** PASS 11 / FAIL 0. Jedyny WARN (S04-R13) dotyczy braku portu OP-TEE na RPi5; program dopuszcza zaliczenie przez QEMU ARMv8.
-
-    Logi: [Dowody · etap 04](../evidence/stage-04.md).
+!!! success "SUCCESS · RPi5 + TPM: PASS 11 / FAIL 0 · OP-TEE xtest (QEMU ARMv8): 0 błędów · [dowody](../evidence/stage-04.md)"
 
 <div class="lab-source-panel">
   <div class="lab-source-panel__bar"><span class="lab-source-panel__dots"><i></i><i></i><i></i></span><span>REPOSITORY // STAGE 04</span><span class="lab-source-panel__state">SOURCE MAP</span></div>

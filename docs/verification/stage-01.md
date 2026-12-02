@@ -1,7 +1,7 @@
 # Weryfikacja 01 · Gentoo na VM
 
 !!! success "Wynik: SUCCESS · VM PASS 14 / FAIL 0 (2026-12-01)"
-    Krok S01-V15 zamknięty snapshotem stanu systemu. Logi i mapowanie kryteriów: [Dowody · etap 01](../evidence/stage-01.md).
+    [Dowody · etap 01](../evidence/stage-01.md)
 
 ## Plan testów
 

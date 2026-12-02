@@ -1,7 +1,7 @@
 # Weryfikacja 07 · Tożsamość urządzenia i PKI
 
 !!! warning "Stan: IN PROGRESS · HOST (SoftHSM) PASS 16 / FAIL 0 (2026-12-01). Brakuje przebiegu z kluczem w fizycznym TPM."
-    Logi: [Dowody · etap 07](../evidence/stage-07.md).
+    [Dowody · etap 07](../evidence/stage-07.md)
 
 ## Plan testów
 

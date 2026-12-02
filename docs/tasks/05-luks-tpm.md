@@ -6,17 +6,7 @@ state: success
 ---
 # 05 · LUKS + TPM sealing
 
-!!! success "Etap zaliczony · SUCCESS"
-    Partycja `/data` jest zaszyfrowana LUKS2 (`aes-xts-plain64`, 512 bit). Klucz jest zapieczętowany w fizycznym TPM pod polityką **PCR 0,1,4,5,7**.
-
-    - **Pozytyw:** `UNLOCKED(current)` bez hasła.
-    - **Negatyw:** zmiana pomiaru PCR5 daje `LOCKED`.
-    - **Recovery:** odblokowanie passphrase.
-    - **Aktualizacja:** polityka `next` z przewidywanymi PCR (wszystkie `ZGODNE`).
-    - **Licznik DA:** 0.
-
-    RPi5: PASS 12 / FAIL 0; kroki ręczne mają osobne logi. Pełny scenariusz z nowym kernelem: HOST (swtpm) PASS 16 / FAIL 0.
-    Logi: [Dowody · etap 05](../evidence/stage-05.md).
+!!! success "SUCCESS · RPi5 + TPM: PASS 12 / FAIL 0 · HOST (swtpm): PASS 16 / FAIL 0 · [dowody](../evidence/stage-05.md)"
 
 <div class="lab-source-panel">
   <div class="lab-source-panel__bar"><span class="lab-source-panel__dots"><i></i><i></i><i></i></span><span>REPOSITORY // STAGE 05</span><span class="lab-source-panel__state">SOURCE MAP</span></div>

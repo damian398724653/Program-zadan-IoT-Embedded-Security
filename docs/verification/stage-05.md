@@ -1,7 +1,7 @@
 # Weryfikacja 05 · Szyfrowanie storage: LUKS + TPM sealing
 
 !!! success "Wynik: SUCCESS · RPi5 PASS 12 / FAIL 0 · HOST (swtpm) PASS 16 / FAIL 0"
-    Kroki ręczne S05-R12, R14, R15 i R16 mają osobne logi, a negatyw S05-R13 przechodzi automatycznie. S05-H16 to opisane ryzyko resztkowe pomiaru w userspace. Logi: [Dowody · etap 05](../evidence/stage-05.md).
+    [Dowody · etap 05](../evidence/stage-05.md)
 
 ## Plan testów
 

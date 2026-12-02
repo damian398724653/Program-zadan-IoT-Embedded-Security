@@ -1,7 +1,7 @@
 # Weryfikacja 06 · Podpisane aktualizacje OTA
 
 !!! warning "Stan: IN PROGRESS · HOST PASS 10 / FAIL 0 (2026-12-01). Brakuje testów SWUpdate i U-Boot na VM/RPi5."
-    Logi: [Dowody · etap 06](../evidence/stage-06.md).
+    [Dowody · etap 06](../evidence/stage-06.md)
 
 ## Plan testów
 

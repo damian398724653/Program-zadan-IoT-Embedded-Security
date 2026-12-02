@@ -1,7 +1,7 @@
 # Weryfikacja 04 · Yocto + measured boot (TPM) + TEE + PKCS#11
 
 !!! success "Wynik: SUCCESS · RPi5 PASS 11 / FAIL 0 · OP-TEE xtest 0 błędów (QEMU ARMv8)"
-    S04-R11 (PKCS#11 na TPM) i S04-R12 (powtarzalność PCR) zamknięte w trybie `--guided`. S04-R13 (OP-TEE na RPi5) to świadomy WARN, bo program dopuszcza QEMU ARMv8. Logi: [Dowody · etap 04](../evidence/stage-04.md).
+    [Dowody · etap 04](../evidence/stage-04.md)
 
 ## Plan testów
 

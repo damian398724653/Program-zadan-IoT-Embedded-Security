@@ -50,12 +50,11 @@ Wszystkie kryteria mają dowody: [Dowody · etap 04](../evidence/stage-04.md).
 
 ## Demo (30 min)
 
-1. `verify.sh vm`: PCR 0–7, event log i omówienie mapy (8 min).
-2. Podpis przez PKCS#11 z kluczem w TPM (4 min).
-3. `xtest` w QEMU i PKCS#11 TA (5 min).
-4. RPi5: `pcr-snapshot.sh` po restarcie i zmiana `cmdline.txt` → inny PCR5 (5 min).
-5. Struktura warstw: `bitbake-layers show-layers` (3 min).
-6. Pytania (5 min).
+1. RPi5: `lab-verify 4`, mapa PCR 0–7 i powtarzalność (`pcr-snapshot.sh`) (8 min).
+2. Podpis przez PKCS#11 kluczem w TPM (`tpm-pkcs11-demo`) (5 min).
+3. QEMU ARMv8: `xtest` i token PKCS#11 TA (7 min).
+4. Struktura warstw: `bitbake-layers show-layers` (3 min).
+5. Pytania (7 min).
 
 ## Pytania „dlaczego tak"
 

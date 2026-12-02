@@ -7,9 +7,6 @@
 
 <!-- stages:progress -->
 
-!!! success "Zaliczone etapy"
-    **01 · Gentoo VM**, **04 · Yocto + measured boot + TEE + PKCS#11** i **05 · LUKS + TPM sealing** mają komplet dowodów z VM, z Raspberry Pi 5 z fizycznym TPM i z QEMU ARMv8. Zobacz [Dowody](evidence/index.md).
-
 <div class="lab-grid" markdown="0">
   <a class="lab-card" href="roadmap/"><span class="lab-card__n">01</span><strong>Mapa ścieżki</strong><small>13 etapów, statusy i postęp</small></a>
   <a class="lab-card" href="tasks/01-gentoo-vm/"><span class="lab-card__n">02</span><strong>Etapy</strong><small>Zakres i kryteria każdego zadania</small></a>
