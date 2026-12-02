@@ -1,56 +1,56 @@
 # Notatka · etap 04 · Yocto, TPM, TEE, PKCS#11
 
-**W skrócie:** zbudowałem własny system w Yocto dla RPi5 z modułem TPM. TPM zapisuje „odciski” plików startowych (pomiary), trzyma klucz, którego nie da się wyciągnąć, i podpisuje nim dane. OP-TEE z PKCS#11 uruchomiłem w QEMU, bo dla RPi5 nie ma gotowego portu.
+**Podsumowanie:** zbudowano własny obraz Yocto dla RPi 5 z modułem TPM 2.0. TPM rejestruje pomiary plików rozruchowych, przechowuje nieeksportowalny klucz i wykonuje nim podpisy przez PKCS#11. OP-TEE z PKCS#11 TA uruchomiono w QEMU ARMv8 ze względu na brak dojrzałego portu dla RPi 5.
 
 ## Pojęcia
 
-- **Yocto**: system do budowania własnej dystrybucji Linuksa z warstw (`meta-*`).
-- **TPM**: mały, osobny układ do bezpiecznego przechowywania kluczy i pomiarów.
-- **PCR**: rejestry w TPM. Każdy pomiar „dokleja” skrót pliku do rejestru, a wyniku nie da się cofnąć ani ustawić ręcznie. Te same pliki dają te same wartości.
-- **TEE / OP-TEE**: odizolowana część procesora, w której działa zaufany kod (TA), oddzielony od zwykłego Linuksa.
-- **PKCS#11**: standardowy interfejs do kluczy w sprzęcie. Te same narzędzia działają z TPM i z OP-TEE.
+- **Yocto**: system budowania własnej dystrybucji Linuksa z warstw (`meta-*`).
+- **TPM**: dedykowany układ do bezpiecznego przechowywania kluczy i pomiarów.
+- **PCR**: rejestry TPM, do których pomiary są dołączane operacją *extend*. Wartości nie można cofnąć ani ustawić bezpośrednio, a te same pliki dają te same wartości.
+- **TEE / OP-TEE**: izolowane środowisko wykonawcze procesora, w którym działają zaufane aplikacje (TA), odseparowane od systemu Linux.
+- **PKCS#11**: standardowy interfejs dostępu do kluczy w sprzęcie, wspólny dla TPM i OP-TEE.
 
 ## Decyzje
 
-- **Trzy warstwy**: `meta-rpi5-bsp` (sprzęt), `meta-rpi5-distro` (ustawienia systemu), `meta-rpi5-apps` (programy). Zmiana płytki dotyka tylko jednej warstwy.
-- **Pomiar robi `measured-boot.service`**, bo firmware RPi5 sam niczego nie mierzy (wszystkie PCR są na starcie zerowe).
-- **OP-TEE w QEMU ARMv8**, bo dla RPi5 nie ma dojrzałego portu. Program na to pozwala.
+- **Trzy warstwy**: `meta-rpi5-bsp` (sprzęt), `meta-rpi5-distro` (polityki systemu), `meta-rpi5-apps` (oprogramowanie). Zmiana platformy sprzętowej dotyczy wyłącznie warstwy BSP.
+- **Pomiar wykonywany przez `measured-boot.service`**: firmware RPi 5 nie rozszerza PCR, co potwierdza zerowy stan rejestrów przed pomiarem (S04-R7).
+- **OP-TEE w QEMU ARMv8**: brak dojrzałego portu dla RPi 5. Program dopuszcza takie rozwiązanie.
 
 ## TPM vs TEE
 
 | | TPM | TEE (OP-TEE) |
 |---|---|---|
-| Co to jest | osobny układ | wydzielona część procesora |
-| Czy uruchamia mój kod | nie, ma stałe funkcje | tak, własne TA |
-| Przed czym chroni | przejęciem systemu: klucz nie wyjdzie z układu | dostępem zwykłego Linuksa do zaufanej logiki |
-| Kiedy go wybrać | pomiary, pieczętowanie kluczy, tożsamość urządzenia | własny zaufany kod (np. obsługa kluczy z logiką) |
+| Charakter | osobny układ sprzętowy | izolowana część procesora |
+| Własny kod | nie, stały zestaw funkcji | tak, zaufane aplikacje (TA) |
+| Chroni przed | przejęciem systemu: klucz nie opuszcza układu | dostępem systemu Linux do zaufanej logiki |
+| Zastosowanie | pomiary, pieczętowanie kluczy, tożsamość urządzenia | własna logika bezpieczeństwa |
 
-## Mapa PCR 0–7 na RPi5
+## Mapa PCR 0–7 na RPi 5
 
-| PCR | Co jest mierzone | W polityce LUKS |
+| PCR | Mierzony element | W polityce LUKS |
 |---|---|---|
 | 0 | model płytki | tak |
 | 1 | `config.txt`, pliki DT, overlaye | tak |
 | 2 | nieużywany | nie |
 | 3 | nieużywany | nie |
-| 4 | kernel | tak |
+| 4 | jądro | tak |
 | 5 | `cmdline.txt` | tak |
 | 6 | nieużywany | nie |
 | 7 | stan Secure Boot | tak |
 
-## Alternatywy
+## Rozważone alternatywy
 
-- **Bez własnej warstwy BSP** (tylko `meta-raspberrypi`): prościej, ale trudniej powtórzyć build.
-- **IMA (PCR 10)**: mierzy pliki już po starcie systemu. Dobre uzupełnienie, ale nie zastępuje pomiaru rozruchu.
+- **Brak własnej warstwy BSP** (wyłącznie `meta-raspberrypi`): prostsza konfiguracja kosztem powtarzalności.
+- **IMA (PCR 10)**: pomiar plików po starcie systemu. Uzupełnienie, a nie zamiennik pomiaru rozruchu.
 
 ## Mini threat model (3 zdania)
 
-Klucz urządzenia potwierdza jego tożsamość, a jego wyciek pozwala się pod nie podszyć. Atakujący z dostępem do karty albo z uprawnieniami roota może próbować wyciągnąć klucz z dysku lub zmienić pliki startowe. Klucz w TPM jest nieeksportowalny, więc nie da się go skopiować, ale pomiar w userspace nie chroni przed atakującym, który już ma roota.
+Klucz urządzenia potwierdza jego tożsamość, a jego ujawnienie umożliwia podszycie się pod urządzenie. Atakujący z dostępem do nośnika lub uprawnieniami root może próbować odczytać klucz albo zmodyfikować pliki rozruchowe. Nieeksportowalny klucz w TPM uniemożliwia jego skopiowanie, jednak pomiar realizowany w przestrzeni użytkownika nie chroni przed atakującym z uprawnieniami root.
 
 ## Pytania „dlaczego tak”
 
-**Czemu na RPi5 nie ma pełnego measured boot?** Firmware nie zapisuje pomiarów do TPM. Robi to dopiero usługa po starcie systemu, więc root mógłby odtworzyć „dobre” wartości. Pełny measured boot wymaga mierzącego firmware, np. UEFI albo HABv4 (etap 13).
+**Dlaczego na RPi 5 nie ma pełnego measured boot?** Firmware nie zapisuje pomiarów do TPM. Pomiar wykonuje usługa po starcie systemu, więc użytkownik root mógłby odtworzyć oczekiwane wartości. Pełny measured boot wymaga mierzącego firmware, np. UEFI lub HABv4 (etap 13).
 
-**Jak pokażesz, że klucz jest w TPM?** Ma atrybuty `sensitive` i `never extractable`. Podpis robi TPM, a OpenSSL sprawdza go kluczem publicznym i wypisuje `Verified OK`.
+**Jak wykazać, że klucz znajduje się w TPM?** Klucz ma atrybuty `sensitive` i `never extractable`. Podpis wykonuje TPM, a OpenSSL weryfikuje go kluczem publicznym (`Verified OK`).
 
-**Na co uważać w praktyce:** PCR zerują się dopiero po odcięciu zasilania, nie po zwykłym `reboot`. `tpm2_ptool` nie zadziała bez `python3-tpm2-pytss`.
+**Uwagi wdrożeniowe:** PCR są zerowane dopiero po odcięciu zasilania, a nie po `reboot`. `tpm2_ptool` wymaga w obrazie pakietu `python3-tpm2-pytss`.

@@ -33,9 +33,9 @@ dtoverlay=bcm2712d0
 dtoverlay=tpm-slb9670
 ```
 
-Co wyszło w praktyce:
+Uwagi wdrożeniowe:
 
-- Pierwszy moduł TPM był uszkodzony (`tpm_tis_spi … -110`, brak `/dev/tpm0`). Pomogła wymiana.
+- Pierwszy moduł TPM był uszkodzony (`tpm_tis_spi … -110`, brak `/dev/tpm0`). Problem usunęła wymiana modułu.
 - Po zmianie DT trzeba odciąć zasilanie na 10–15 s, bo sam `reboot` nie resetuje TPM.
 - `tpm2_ptool` potrzebuje w obrazie `python3-tpm2-pytss`.
 

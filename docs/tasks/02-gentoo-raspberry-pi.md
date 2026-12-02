@@ -28,7 +28,7 @@ lsblk -o NAME,SIZE,MODEL,TRAN
 sudo ./scripts/gentoo-rpi5-flash.sh /dev/sdX     # kasuje całe urządzenie
 ```
 
-Przydatne z praktyki:
+Uwagi wdrożeniowe:
 
 - Domyślny użytkownik to `gentoo`, a nazwa hosta `rpi5-gentoo`. SSH wpuszcza tylko to konto.
 - Płytka na kablu prosto do PC: na Ubuntu włącz udostępnianie połączenia (`nmcli connection modify "<połączenie>" ipv4.method shared`). Płytka dostanie adres `10.42.0.x`.

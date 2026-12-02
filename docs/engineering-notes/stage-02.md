@@ -1,32 +1,32 @@
 # Notatka · etap 02 · Gentoo na Raspberry Pi 5
 
-**W skrócie:** Gentoo działa na prawdziwym Raspberry Pi 5. Prawie wszystkie pakiety (332 z 341) przyszły jako gotowe binarki z binhosta, więc płytka niczego nie musiała kompilować.
+**Podsumowanie:** Gentoo ARM64 działa na fizycznym Raspberry Pi 5. 332 z 341 pakietów zainstalowano jako gotowe binaria z binhosta, więc kompilacja na urządzeniu nie była potrzebna.
 
 ## Pojęcia
 
-- **Binhost**: serwer z gotowymi, skompilowanymi pakietami Gentoo. Portage pobiera binarkę zamiast budować pakiet.
-- **crossdev**: narzędzie, które buduje na PC kompilator dla innej architektury (tu ARM64). PC kompiluje, płytka tylko instaluje.
+- **Binhost**: repozytorium skompilowanych pakietów Gentoo. Portage pobiera gotowy pakiet zamiast budować go lokalnie.
+- **crossdev**: narzędzie budujące na hoście kompilator skrośny dla innej architektury (tu ARM64). Kompilacja odbywa się na hoście, a urządzenie jedynie instaluje wynik.
 
 ## Decyzje
 
-- **System przygotowany na PC i nagrany na kartę**, bo na PC jest szybciej i bezpieczniej niż instalacja na płytce.
-- **Binhost zamiast kompilacji na płytce**, bo RPi5 ma 2 GB RAM i kartę SD: kompilacja trwałaby godzinami i zużywała kartę.
-- **Logowanie po SSH tylko kluczem i tylko na zwykłe konto**, root jest zablokowany. Administracja idzie przez `sudo`.
-- **Tylko niezbędne usługi** (sieć, SSH, synchronizacja czasu), bo każda usługa to dodatkowa rzecz do zabezpieczenia.
+- **Przygotowanie systemu na hoście i zapis na kartę microSD**: szybsze i bezpieczniejsze niż instalacja bezpośrednio na urządzeniu.
+- **Binhost zamiast kompilacji na urządzeniu**: RPi 5 dysponuje 2 GB RAM i kartą SD o ograniczonej trwałości, więc kompilacja trwałaby wiele godzin i zużywała nośnik.
+- **SSH wyłącznie z kluczem i na konto nie-root**: konto root jest zablokowane, a administracja odbywa się przez `sudo`.
+- **Minimalny zestaw usług** (sieć, SSH, synchronizacja czasu): każda dodatkowa usługa zwiększa powierzchnię ataku.
 
-## Alternatywy
+## Rozważone alternatywy
 
-- **crossdev**: większa kontrola (własne flagi i patche), ale trzeba utrzymywać własny kompilator. Wybrałbym go przy pakietach, których nie ma w binhoście.
-- **Kompilacja na płytce**: najprostsza, ale bardzo wolna i męcząca dla karty SD.
+- **crossdev**: pełna kontrola nad flagami i poprawkami kosztem utrzymania własnego toolchainu. Uzasadniony dla pakietów niedostępnych w binhoście.
+- **Kompilacja natywna na urządzeniu**: najprostsza koncepcyjnie, ale bardzo czasochłonna i obciążająca nośnik.
 
 ## Mini threat model (3 zdania)
 
-Pomyłka przy wyborze dysku może skasować dysk komputera, dlatego instalator każe jawnie potwierdzić urządzenie. Hasło do WiFi i klucze nie mogą trafić do repozytorium ani logów. SSH jest główną furtką do płytki, więc wpuszcza tylko klucze i tylko jedno konto.
+Błędny wybór urządzenia blokowego może usunąć dane z dysku hosta, dlatego instalator wymaga jego jawnego potwierdzenia. Hasła WiFi i klucze nie mogą trafiać do repozytorium ani logów. Usługa SSH stanowi główny punkt dostępu do urządzenia, dlatego akceptuje wyłącznie klucze i jedno, wskazane konto.
 
 ## Pytania „dlaczego tak”
 
-**Dlaczego nie kompilujesz na RPi?** Za mało RAM-u, wolna karta, która się zużywa przy ciągłym zapisie, i brak powtarzalności. Na PC buduje się raz, tymi samymi ustawieniami.
+**Dlaczego pakiety nie są kompilowane na RPi 5?** Ograniczona pamięć RAM, powolny i zużywający się nośnik oraz brak powtarzalności. Na hoście pakiet buduje się raz, z jednolitą konfiguracją i toolchainem.
 
-**Skąd wiesz, że binarki są zaufane?** Pakiety z binhosta są podpisane kluczem GPG Gentoo. Portage odrzuca pakiet bez poprawnego podpisu.
+**Na jakiej podstawie binaria są zaufane?** Pakiety binhosta są podpisane kluczem GPG Gentoo, a Portage odrzuca pakiety bez poprawnego podpisu.
 
-**Co daje zablokowanie roota i haseł?** Nikt nie może zgadywać hasła ani zalogować się od razu jako administrator. Nie chroni to jednak przed kradzieżą klucza SSH z mojego komputera.
+**Co zapewnia blokada konta root i haseł w SSH?** Eliminuje ataki słownikowe na hasła i bezpośrednie logowanie z uprawnieniami administratora. Nie chroni natomiast przed przejęciem klucza SSH z komputera administratora.

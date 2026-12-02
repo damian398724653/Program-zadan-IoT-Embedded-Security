@@ -1,32 +1,32 @@
 # Notatka · etap 05 · LUKS + TPM sealing
 
-**W skrócie:** partycja `/data` jest zaszyfrowana. Klucz trzyma TPM i oddaje go tylko wtedy, gdy pliki startowe są takie jak przy pieczętowaniu. Po zmianie kernela albo konfiguracji dysk zostaje zamknięty, a otworzyć go można hasłem awaryjnym.
+**Podsumowanie:** partycja `/data` jest zaszyfrowana LUKS2. Klucz jest zapieczętowany w TPM i zwalniany wyłącznie przy niezmienionych plikach rozruchowych. Po zmianie jądra lub konfiguracji partycja pozostaje zablokowana, a dostęp zapewnia hasło awaryjne.
 
 ## Pojęcia
 
-- **LUKS**: standard szyfrowania partycji w Linuksie. Ma kilka „slotów”, czyli różnych sposobów otwarcia tego samego dysku.
-- **Sealing (pieczętowanie)**: TPM zapisuje klucz razem z warunkiem „oddaj tylko, gdy PCR mają te wartości”.
-- **Polityka PCR**: lista rejestrów, które muszą się zgadzać. Tu PCR 0, 1, 4, 5 i 7.
+- **LUKS**: standard szyfrowania partycji w Linuksie. Obsługuje wiele slotów kluczy, czyli niezależnych metod odblokowania tego samego wolumenu.
+- **Sealing (pieczętowanie)**: zapis klucza w TPM z warunkiem jego zwolnienia wyłącznie przy określonych wartościach PCR.
+- **Polityka PCR**: zestaw rejestrów, których wartości muszą się zgadzać. Tu PCR 0, 1, 4, 5 i 7.
 
 ## Decyzje
 
-- **Dwa sloty LUKS**: TPM (automatycznie przy starcie) i hasło awaryjne (recovery), bo bez hasła awaria TPM oznaczałaby utratę danych.
-- **Polityka PCR 0,1,4,5,7**, bo obejmuje płytkę, `config.txt`/DT, kernel, `cmdline.txt` i stan Secure Boot. PCR 2, 3 i 6 na RPi5 są puste, więc nic by nie dodały.
-- **Aktualizacja z ponownym pieczętowaniem**: przed restartem liczę, jakie PCR da nowy kernel, i pieczętuję klucz także pod te wartości (slot `next`). Stary slot zostaje na wypadek powrotu do poprzedniej wersji.
+- **Dwa sloty LUKS**: TPM (automatyczne odblokowanie) oraz hasło awaryjne (recovery), ponieważ awaria TPM bez hasła oznaczałaby utratę danych.
+- **Polityka PCR 0,1,4,5,7**: obejmuje platformę, `config.txt`/DT, jądro, `cmdline.txt` i stan Secure Boot. PCR 2, 3 i 6 są na RPi 5 nieużywane.
+- **Aktualizacja z ponownym pieczętowaniem**: przed restartem wyznaczane są przewidywane wartości PCR dla nowej wersji, a klucz jest pieczętowany także pod nie (slot `next`). Dotychczasowy slot pozostaje na potrzeby wycofania aktualizacji.
 
-## Alternatywy
+## Rozważone alternatywy
 
-- **Klucz w pliku na dysku**: odrzucone, bo każdy, kto skopiuje kartę, ma też klucz.
-- **Polityka podpisana przez producenta (`PolicyAuthorize`)**: wygodniejsze aktualizacje wielu urządzeń. Pomysł na później.
+- **Klucz w pliku na nośniku**: odrzucone, ponieważ kopia nośnika zawierałaby również klucz.
+- **Polityka autoryzowana podpisem (`PolicyAuthorize`)**: ułatwia aktualizacje floty urządzeń. Kierunek dalszego rozwoju.
 
 ## Mini threat model (3 zdania)
 
-Na `/data` leżą klucze, certyfikaty i konfiguracja, więc kradzież karty nie może ich ujawnić. Złodziej może skopiować kartę albo podmienić kernel lub `cmdline.txt`, żeby dysk otworzył się sam. Polityka PCR blokuje to, ale słabe hasło awaryjne albo atakujący z rootem (pomiar jest w userspace) to ryzyko, które zostaje.
+Partycja `/data` przechowuje klucze, certyfikaty i konfigurację, których kradzież nośnika nie może ujawnić. Atakujący z fizycznym dostępem może skopiować nośnik lub podmienić jądro albo `cmdline.txt`, aby wymusić automatyczne odblokowanie. Polityka PCR uniemożliwia taki atak, a ryzyko resztkowe stanowią słabe hasło awaryjne oraz pomiar w przestrzeni użytkownika.
 
 ## Pytania „dlaczego tak”
 
-**Co się stanie, jak TPM padnie albo zostanie wyczyszczony?** Klucza z TPM już nie ma, więc dysk otworzy tylko hasło awaryjne. Dlatego jest obowiązkowe i trzymane poza urządzeniem.
+**Co w przypadku awarii lub wyczyszczenia TPM?** Klucz zapieczętowany w TPM przestaje być dostępny, więc wolumen odblokowuje wyłącznie hasło awaryjne. Dlatego jest ono obowiązkowe i przechowywane poza urządzeniem.
 
-**Po co pieczętować klucz przed restartem?** Po aktualizacji PCR będą inne i TPM by odmówił. Slot `next` jest przygotowany pod nowe wartości, więc system odblokuje się sam. W `update.log` wszystkie PCR mają wynik `ZGODNE`.
+**Dlaczego pieczętowanie odbywa się przed restartem?** Po aktualizacji wartości PCR ulegną zmianie i dotychczasowa polityka odmówiłaby zwolnienia klucza. Slot `next` jest przygotowany pod nowe wartości, co zapewnia automatyczne odblokowanie. `update.log` potwierdza zgodność wszystkich PCR (`ZGODNE`).
 
-**Jak sprawdziłeś odmowę bez psucia płytki?** Komendą `tpm2_pcrextend` zmieniłem wartość PCR5 w TPM, bez ruszania plików na karcie. TPM odmówił, a restart wszystko przywrócił. Prawdziwą zmianę kernela i `cmdline.txt` sprawdziłem na programowym TPM (swtpm).
+**Jak zweryfikowano odmowę bez ingerencji w nośnik?** Polecenie `tpm2_pcrextend` zmieniło wartość PCR5 w TPM bez modyfikacji plików. TPM odmówił zwolnienia klucza, a restart przywrócił stan wyjściowy. Rzeczywistą zmianę jądra i `cmdline.txt` zweryfikowano na programowym TPM (swtpm).
