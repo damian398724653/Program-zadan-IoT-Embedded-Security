@@ -29,6 +29,7 @@ Instalator z etapu 02 wgrywa na płytkę dwa narzędzia:
 Test wyłączenia i włączenia z powrotem (dwa restarty):
 
 ```bash
+# NA RPI5 (przez SSH, katalog ~/Program-zadan-IoT-Embedded-Security)
 sudo bash verification/stage-03/toggle-test.sh start i2c     # wyłącza, potem reboot
 sudo bash verification/stage-03/toggle-test.sh continue      # sprawdza, że zniknęło, włącza, reboot
 sudo bash verification/stage-03/toggle-test.sh continue      # sprawdza, że wróciło

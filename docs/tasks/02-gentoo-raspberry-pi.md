@@ -24,7 +24,8 @@ state: success
 `gentoo-rpi5-flash.sh` uruchamiasz na PC jako root. Skrypt przygotowuje kartę microSD: Stage 3 ARM64, chroot przez qemu-user, pakiety z binhosta, konto nie-root, SSH tylko kluczem i sieć (dhcpcd, opcjonalnie WiFi). Wgrywa też narzędzia do etapu 03.
 
 ```bash
-lsblk -o NAME,SIZE,MODEL,TRAN
+# NA PC (karta microSD w czytniku, katalog repo)
+lsblk -o NAME,SIZE,MODEL,TRAN                    # ustal, które urządzenie to karta
 sudo ./scripts/gentoo-rpi5-flash.sh /dev/sdX     # kasuje całe urządzenie
 ```
 

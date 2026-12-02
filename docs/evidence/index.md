@@ -1,6 +1,6 @@
 # Dowody
 
-Logi z przebiegów weryfikacji, wklejane z `evidence/stage-NN/`.
+Logi z przebiegów weryfikacji, wklejane z `evidence/stage-NN/`. Zamysł: strona pokazuje surowy wynik skryptu, a nie jego opis. Każde stwierdzenie na stronach etapów da się sprawdzić w logu.
 
 | Etap | Status | Poziom testów | Wynik automatów | Strona |
 |---|---|---|---|---|

@@ -14,7 +14,7 @@ if command -v lab-verify >/dev/null 2>&1; then run() { echo "lab-verify $((10#$1
 else run() { echo "bash verification/stage-$1/verify.sh $2 --guided"; }; fi
 
 printf '%sStan weryfikacji%s  (dowody: %s)\n\n' "$b" "$o" "$EV"
-printf '%-6s %-6s %-8s %-8s %-8s %s\n' ETAP POZIOM "✅ PASS" "⏳ RĘCZNE" "❌ FAIL" "OSTATNI PRZEBIEG"
+printf '%-6s %-6s %-8s %-8s %-8s %s\n' ETAP POZIOM "PASS" "RĘCZNE" "FAIL" "OSTATNI PRZEBIEG"
 next=()
 for n in 01 02 03 04 05 06 07; do
   shown=0
@@ -23,9 +23,9 @@ for n in 01 02 03 04 05 06 07; do
     ok=0; op=0; bad=0; hint=""
     while IFS='|' read -r _ crit verdict checks _; do
       case "$verdict" in
-        *❌*) ((bad+=1)); hint+="    ❌ ${crit// \*\*/ }"$'\n' ;;
-        *⏳*) ((op+=1)); m="$(grep -oE 'S0[0-9]-[HVR][0-9]+ (MANUAL|WARN)' <<<"$checks" | awk '{print $1}' | tr '\n' ' ')"; hint+="    ⏳ ${crit//\*\*/} -> ${m:-ostrzeżenia}"$'\n' ;;
-        *✅*) ((ok+=1)) ;;
+        *"[FAIL]"*) ((bad+=1)); hint+="    [FAIL] ${crit// \*\*/ }"$'\n' ;;
+        *"[RĘCZNE]"*) ((op+=1)); m="$(grep -oE 'S0[0-9]-[HVR][0-9]+ (MANUAL|WARN)' <<<"$checks" | awk '{print $1}' | tr '\n' ' ')"; hint+="    [RĘCZNE] ${crit//\*\*/} -> ${m:-ostrzeżenia}"$'\n' ;;
+        *"[PASS]"*) ((ok+=1)) ;;
       esac
     done < <(grep -E '^\| \*\*C' "$f")
     printf '%-6s %-6s %-8s %-8s %-8s %s\n' "$n" "$(tr a-z A-Z <<<"$lv")" "$ok" "$op" "$bad" "$(date -r "$f" '+%F %H:%M')"

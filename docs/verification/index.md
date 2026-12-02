@@ -2,6 +2,24 @@
 
 Etap jest zaliczony, gdy każde kryterium z programu ma dowód (log w `evidence/stage-NN/`) i da się je pokazać na żywo.
 
+## Zamysł
+
+Weryfikacja odpowiada na jedno pytanie: czy kryterium z programu jest spełnione i czy można to udowodnić. Przyjęte zasady:
+
+1. **Kryterium → kontrola → dowód.** Każde kryterium programu ma przypisane kontrole z identyfikatorami, a każda kontrola zostawia ślad w logu. Po przebiegu skrypt sam tworzy `CRITERIA-<poziom>.md`, czyli mapę kryteriów, kontroli i plików dowodowych.
+2. **Sprawdzanie stanu zamiast deklaracji.** Kontrola bada rzeczywisty stan systemu, np. czy plik uruchamiany przez UEFI jest identyczny z własnym jądrem albo czy TPM odmawia klucza po zmianie PCR. Nie wystarcza stwierdzenie, że coś zostało zrobione.
+3. **Od najtańszego poziomu do sprzętu.** HOST (PC) → VM/QEMU → RPi5. Błąd wychodzi tam, gdzie jego naprawa kosztuje najmniej.
+4. **Bezpieczeństwo sprzętu.** Na RPi5 skrypty tylko czytają stan. Operacje ryzykowne (zmiana jądra lub `cmdline.txt`, formatowanie, odcięcie zasilania w trakcie aktualizacji) są wykonywane w symulacji.
+5. **Jawne kroki ręczne.** Wszystko, czego nie da się zautomatyzować, ma status `MANUAL`. Tryb `--guided` prowadzi przez taki krok i sam zapisuje dowód.
+6. **Jedna wersja skryptów.** Te same skrypty działają z repozytorium i z obrazu Yocto (`lab-verify`). Identyfikatory w dokumentacji i w skryptach muszą być zgodne, co sprawdza CI (`check-verification-ids.sh`).
+
+Przepływ dowodów:
+
+```text
+verify.sh / lab-verify  →  evidence/stage-NN/*.log + CRITERIA-<poziom>.md  →  (scp na PC)  →  repozytorium
+repozytorium  →  build portalu: tabela „Dowody” na stronie etapu + logi wklejone w zakładce Dowody
+```
+
 ## Stan weryfikacji
 
 | Etap | Status | Najważniejszy dowód |
@@ -33,9 +51,12 @@ Najpierw tam, gdzie tanio (HOST), potem VM/QEMU, na końcu RPi5. Na hoście i w 
 ## Jak uruchamiać
 
 ```bash
-bash verification/stage-NN/verify.sh [host|vm|rpi5] [--guided]   # z repo (etapy 01–03, host)
-lab-verify <N> [--guided]                                         # na obrazie Yocto (etapy 04–07)
-lab-verify status                                                 # co już zaliczone, co dalej
+# NA PC albo NA RPI5 z Gentoo (katalog repo): etapy 01–03 i poziom host
+bash verification/stage-NN/verify.sh [host|vm|rpi5] [--guided]
+
+# NA RPI5 lub w QEMU z obrazem Yocto: etapy 04–07 (skrypty są w obrazie)
+lab-verify <N> [--guided]
+lab-verify status          # podsumowanie: co zaliczone, co zostało
 ```
 
 - Każda kontrola ma ID `S<etap>-<H|V|R><nr>` (host / VM / RPi5), np. `S05-H7`. Te same ID są w tabelach na stronach etapów.

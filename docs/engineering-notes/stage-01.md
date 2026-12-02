@@ -4,9 +4,17 @@
 
 ## Pojęcia
 
+- **KVM (Kernel-based Virtual Machine)**: moduł jądra Linux, który zamienia system w hiperwizor i korzysta ze sprzętowego wsparcia wirtualizacji (Intel VT-x, AMD-V). **libvirt** to warstwa zarządzania maszynami wirtualnymi (`virsh`, `virt-install`).
+- **VirtIO**: urządzenia parawirtualne (dysk, sieć) zaprojektowane dla maszyn wirtualnych. Gość wie, że działa w VM, więc nie trzeba emulować prawdziwego sprzętu, co daje wyższą wydajność.
+- **UEFI (Unified Extensible Firmware Interface)**: współczesny firmware płyty głównej, następca BIOS-u. Uruchamia pliki `.efi` z partycji systemowej ESP (EFI System Partition).
+- **EFI stub**: jądro Linux zbudowane tak, że UEFI może je uruchomić bezpośrednio jako plik `.efi`, bez bootloadera (np. GRUB). Parametry startowe (cmdline) są wkompilowane w jądro.
+- **initramfs (initial RAM filesystem)**: mały system plików ładowany do pamięci przed głównym systemem, zwykle po to, żeby doładować sterowniki dysku. Tu nie jest używany.
+- **Portage**: menedżer pakietów Gentoo. Pobiera źródła, kompiluje je zgodnie z konfiguracją i instaluje (`emerge`).
 - **Profil Gentoo**: bazowy zestaw ustawień systemu (architektura, system init, domyślne flagi). Zastosowano `default/linux/amd64/23.0`.
-- **Flagi USE**: włączają lub wyłączają opcjonalne funkcje pakietów w czasie kompilacji, np. `-X` wyłącza obsługę X11.
-- **EFI stub**: jądro uruchamiane bezpośrednio przez firmware UEFI, bez osobnego bootloadera.
+- **Flagi USE**: przełączniki opcjonalnych funkcji pakietów w czasie kompilacji, np. `-X` wyłącza obsługę X11 (systemu okien).
+- **Stage 3**: archiwum z minimalnym, skompilowanym systemem Gentoo, od którego zaczyna się instalacja.
+- **OpenRC**: system inicjalizacji (init), który uruchamia usługi przy starcie. Alternatywa dla systemd.
+- **GPG (GNU Privacy Guard)**: narzędzie do podpisów kryptograficznych, użyte do sprawdzenia, że ISO i Stage 3 pochodzą od Gentoo.
 
 ## Decyzje
 

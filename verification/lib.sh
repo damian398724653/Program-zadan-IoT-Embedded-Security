@@ -191,10 +191,10 @@ vf_write_criteria() {
           case "$st" in PASS) ((n_pass+=1)) ;; FAIL) ((n_fail+=1)) ;; SKIP) ;; *) ((n_open+=1)) ;; esac
         done
       done
-      if (( n_fail )); then verdict="❌ FAIL"
+      if (( n_fail )); then verdict="[FAIL]"
       elif (( n_pass + n_open == 0 )); then verdict="— (nie dotyczy tego poziomu)"
-      elif (( n_open )); then verdict="⏳ są kroki ręczne / ostrzeżenia"
-      else verdict="✅ automaty PASS"; fi
+      elif (( n_open )); then verdict="[RĘCZNE] kroki ręczne / ostrzeżenia"
+      else verdict="[PASS] automaty"; fi
       f=""
       for g in $globs "verify-$VF_LEVEL-*.log"; do
         for k in "$dir"/$g; do [[ -e $k ]] && f+="$(basename "$k"), "; done

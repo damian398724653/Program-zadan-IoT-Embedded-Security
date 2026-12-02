@@ -4,9 +4,14 @@
 
 ## Pojęcia
 
-- **LUKS**: standard szyfrowania partycji w Linuksie. Obsługuje wiele slotów kluczy, czyli niezależnych metod odblokowania tego samego wolumenu.
-- **Sealing (pieczętowanie)**: zapis klucza w TPM z warunkiem jego zwolnienia wyłącznie przy określonych wartościach PCR.
-- **Polityka PCR**: zestaw rejestrów, których wartości muszą się zgadzać. Tu PCR 0, 1, 4, 5 i 7.
+- **dm-crypt**: mechanizm jądra Linux do szyfrowania urządzeń blokowych (partycji) w locie.
+- **LUKS2 (Linux Unified Key Setup, wersja 2)**: standardowy format zaszyfrowanej partycji oparty na dm-crypt. Dane są szyfrowane jednym kluczem głównym, a **sloty kluczy** przechowują ten klucz zabezpieczony różnymi metodami (np. hasłem albo sekretem z TPM). Każdy slot niezależnie otwiera ten sam wolumen.
+- **AES-XTS**: tryb szyfrowania AES przeznaczony do dysków. Użyto `aes-xts-plain64` z kluczem 512 bitów (2 × 256).
+- **Sealing (pieczętowanie)**: zapis sekretu w TPM z polityką, która określa, kiedy TPM może go oddać. **Unseal** to próba odzyskania sekretu. Przy niespełnionej polityce TPM zwraca błąd `policy check failed`.
+- **Polityka PCR**: warunek, że wskazane rejestry PCR mają określone wartości. Tu PCR 0, 1, 4, 5 i 7.
+- **Licznik DA (Dictionary Attack lockout)**: zabezpieczenie TPM przed zgadywaniem. Po zbyt wielu nieudanych autoryzacjach TPM czasowo blokuje operacje.
+- **swtpm (software TPM)**: programowy emulator TPM 2.0 do testów na PC, bez ryzyka dla sprzętu.
+- **Re-sealing**: ponowne zapieczętowanie klucza pod nowe wartości PCR, np. po aktualizacji jądra.
 
 ## Decyzje
 

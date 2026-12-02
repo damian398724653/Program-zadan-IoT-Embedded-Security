@@ -25,11 +25,15 @@ state: success
 Ubuntu 24.04 z KVM/libvirt → Gentoo minimal ISO → Stage 3 (OpenRC) → Portage → własny kernel `gentoo-sources` uruchamiany jako EFI stub. VM: 6 GiB RAM, 4 vCPU, dysk qcow2 40 GiB, VirtIO, UEFI.
 
 ```bash
+# NA PC (host Ubuntu, katalog repo)
 ./scripts/gentoo-vm.sh deps && ./scripts/gentoo-vm.sh iso && ./scripts/gentoo-vm.sh create
-./scripts/gentoo-vm.sh serve                     # w drugim terminalu
-# w VM (start z ISO, jako root):
+./scripts/gentoo-vm.sh serve                     # w drugim terminalu: serwer HTTP z instalatorem
+
+# W VM (start z Gentoo minimal ISO, jako root)
 curl -O http://192.168.122.1:8000/gentoo-install.sh && bash gentoo-install.sh
-./scripts/gentoo-vm.sh finish                    # start z dysku
+
+# NA PC (po instalacji)
+./scripts/gentoo-vm.sh finish                    # start VM z dysku
 ```
 
 - `make.conf`: `-O2 -pipe -march=native`, USE bez grafiki, dźwięku, drukowania i Bluetooth.

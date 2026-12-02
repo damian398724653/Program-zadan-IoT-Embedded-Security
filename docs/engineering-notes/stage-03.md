@@ -4,9 +4,16 @@
 
 ## Pojęcia
 
-- **Sterownik**: moduł jądra obsługujący konkretne urządzenie, np. `macb` dla kontrolera Ethernet.
-- **Device Tree (DT)**: opis sprzętu płytki (urządzenia, adresy, przerwania, piny), na podstawie którego jądro dobiera sterowniki podczas startu.
-- **RP1**: układ wejścia/wyjścia RPi 5, w którym znajduje się większość peryferiów (Ethernet, USB, GPIO, I2C, SPI). Jest połączony z procesorem przez PCIe.
+- **Sterownik (driver)**: moduł jądra obsługujący konkretne urządzenie, np. `macb` dla kontrolera Ethernet.
+- **Device Tree (DT)**: plik opisujący sprzęt płytki (urządzenia, adresy rejestrów, przerwania, piny). Na platformach ARM sprzęt nie jest wykrywany automatycznie jak na PC, dlatego jądro odczytuje ten opis przy starcie. Wersja źródłowa to **DTS** (Device Tree Source), skompilowana to **DTB** (Device Tree Blob).
+- **Overlay i `dtparam`**: poprawki nakładane na DT przez firmware RPi na podstawie `config.txt`, przed startem jądra. `dtparam=i2c_arm=on` włącza magistralę I2C na złączu GPIO.
+- **`compatible`**: właściwość węzła DT z identyfikatorem urządzenia (np. `cdns,macb`), na podstawie której jądro dobiera sterownik.
+- **RP1**: kontroler wejścia/wyjścia (southbridge) w RPi 5, w którym znajduje się większość peryferiów. Jest połączony z procesorem przez PCIe.
+- **PCIe (PCI Express)**: szybka magistrala do podłączania urządzeń. W RPi 5 łączy procesor z RP1 i udostępnia złącze dla np. dysku NVMe.
+- **GPIO (General-Purpose Input/Output)**: piny ogólnego przeznaczenia, sterowane programowo jako wejścia lub wyjścia.
+- **I2C (Inter-Integrated Circuit)**: prosta, dwuprzewodowa magistrala (SDA, SCL) do czujników i małych układów. Na RPi 5 magistrala na pinach GPIO2/3 to `/dev/i2c-1`.
+- **SPI (Serial Peripheral Interface)**: szybsza magistrala szeregowa, czteroprzewodowa. Na SPI0 jest podłączony moduł TPM.
+- **DDC (Display Data Channel)**: wewnętrzna magistrala I2C w HDMI, przez którą system odczytuje parametry monitora (`/dev/i2c-13`, `/dev/i2c-14`).
 
 ## Sterownik i Device Tree (dwa przykłady)
 

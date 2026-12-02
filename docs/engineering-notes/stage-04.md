@@ -4,11 +4,15 @@
 
 ## Pojęcia
 
-- **Yocto**: system budowania własnej dystrybucji Linuksa z warstw (`meta-*`).
-- **TPM**: dedykowany układ do bezpiecznego przechowywania kluczy i pomiarów.
-- **PCR**: rejestry TPM, do których pomiary są dołączane operacją *extend*. Wartości nie można cofnąć ani ustawić bezpośrednio, a te same pliki dają te same wartości.
-- **TEE / OP-TEE**: izolowane środowisko wykonawcze procesora, w którym działają zaufane aplikacje (TA), odseparowane od systemu Linux.
-- **PKCS#11**: standardowy interfejs dostępu do kluczy w sprzęcie, wspólny dla TPM i OP-TEE.
+- **Yocto Project**: system budowania własnej dystrybucji Linuksa z **warstw** (`meta-*`). Warstwa zawiera **receptury** (`.bb`), które opisują, jak pobrać, skompilować i zainstalować pakiet. Narzędzie budujące to **BitBake**.
+- **BSP (Board Support Package)**: część systemu specyficzna dla płytki: jądro, Device Tree, overlaye, firmware.
+- **TPM 2.0 (Trusted Platform Module)**: dedykowany układ kryptograficzny zgodny ze standardem TCG (Trusted Computing Group). Przechowuje klucze tak, że nie da się ich odczytać, i rejestruje pomiary w PCR. Tu: Infineon OPTIGA SLB9672 na magistrali SPI.
+- **PCR (Platform Configuration Register)**: rejestr TPM, do którego pomiary są dołączane operacją *extend*: `PCR_nowy = SHA-256(PCR_stary || pomiar)`. Wartości nie można ustawić ani cofnąć. Te same pliki dają te same wartości, a każda zmiana daje zupełnie inną. PCR zerują się tylko przy starcie TPM.
+- **Measured boot**: każdy etap rozruchu mierzy (oblicza skrót) następny i zapisuje wynik w PCR. Mechanizm rejestruje, co zostało uruchomione, ale nie blokuje startu. Blokowanie niepodpisanego kodu to **secure boot**.
+- **TEE (Trusted Execution Environment)**: izolowane środowisko wykonawcze procesora. Na ARM realizuje je **TrustZone**, który dzieli procesor na świat normalny (Linux) i bezpieczny.
+- **OP-TEE (Open Portable TEE)**: otwarta implementacja TEE dla ARM TrustZone. Uruchamia **TA (Trusted Application)**, czyli zaufane aplikacje niedostępne dla systemu Linux. **xtest** to oficjalny zestaw testów OP-TEE.
+- **PKCS#11 (Public-Key Cryptography Standard #11)**: standardowy interfejs programistyczny do kluczy w sprzęcie (tokeny, HSM, TPM). Te same narzędzia, np. `pkcs11-tool` z pakietu **OpenSC** i biblioteka **libp11** dla OpenSSL, działają z TPM (`tpm2-pkcs11`) i z OP-TEE (PKCS#11 TA).
+- **QEMU**: emulator procesorów i całych płyt, tu ARMv8 (64-bitowy ARM).
 
 ## Decyzje
 

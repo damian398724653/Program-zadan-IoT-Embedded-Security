@@ -26,9 +26,9 @@ state: success
 - `measured-boot.service` mierzy rozruch do PCR, a `pcr-map` pokazuje, które zdarzenie zmieniło który PCR.
 
 ```text
-# local.conf
+# NA PC: build-rpi5/conf/local.conf (konfiguracja builda Yocto)
 RPI_KERNEL_DEVICETREE_OVERLAYS:append = " overlays/bcm2712d0.dtbo overlays/tpm-slb9670.dtbo"
-# config.txt na płytce (kolejność ma znaczenie)
+# NA RPI5: /boot/config.txt (kolejność ma znaczenie)
 dtoverlay=bcm2712d0
 dtoverlay=tpm-slb9670
 ```

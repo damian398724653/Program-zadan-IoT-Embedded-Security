@@ -44,6 +44,7 @@ Peryferia istnieją tylko na płytce — od razu RPi5, host tylko analizuje rapo
     Raport zawiera mapowanie dla wielu peryferiów (S03-R11/R12). Na demo umiej to odtworzyć ręcznie dla co najmniej dwóch:
 
     ```bash
+    # NA RPI5
     # sterownik interfejsu sieciowego
     basename "$(readlink -f /sys/class/net/eth0/device/driver)"
     # węzeł Device Tree urządzenia i jego 'compatible'
@@ -61,6 +62,7 @@ Peryferia istnieją tylko na płytce — od razu RPi5, host tylko analizuje rapo
     Narzędzie `toggle-test.sh` prowadzi przez trzy fazy i zapisuje dowód (stan przed/po, diff `config.txt` i drzewa DT, jeśli jest `dtc`):
 
     ```bash
+    # NA RPI5 (katalog repo na płytce)
     sudo bash verification/stage-03/toggle-test.sh start i2c     # faza 0: zapis stanu + periph-toggle i2c off
     sudo reboot
     sudo bash verification/stage-03/toggle-test.sh continue      # faza 1: i2c ZNIKNĘŁO? → periph-toggle i2c on

@@ -89,9 +89,10 @@ Symulujemy tylko to, co grozi uszkodzeniem urządzenia (zmiana `cmdline.txt`/ker
     | S05-R15 | **Update (bez wgrywania kernela)** | `luks-tpm-update prepare --boot-dir /boot`, `luks-tpm-update status` | `ZGODNE`; pełny scenariusz z nowym kernelem: symulacja HOST (S05-H11 … H15) |
     | S05-R16 | Higiena DA | `tpm2_getcap properties-variable \| grep -i lockout` po negatywach | 0 lub `--clear-lockout` |
 
-    **Procedura negatywu (S05-x13) — krok po kroku**
+    **Procedura negatywu z edycją `cmdline.txt` — tylko w VM (QEMU), nie na RPi5**
 
     ```bash
+    # W VM (QEMU z obrazem Yocto)
     sudo cp /boot/cmdline.txt /root/cmdline.txt.bak              # 1. backup
     echo ' init=/bin/sh' | sudo tee -a /boot/cmdline.txt         # 2. manipulacja
     sudo reboot                                                   # 3. restart (czysty = PCR od zera)
