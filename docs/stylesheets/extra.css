@@ -476,16 +476,6 @@ html { scroll-padding-top: 6rem; scroll-behavior: smooth; }
 .md-typeset ol > li > ol, .md-typeset ol > li > ul { margin-top: .5rem; }
 .md-typeset ol ol { counter-reset: step; }
 
-/* ---- miejsce na dowody ---- */
-.lab-evidence { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0 1.5rem; }
-@media (max-width: 800px) { .lab-evidence { grid-template-columns: 1fr; } }
-.lab-evidence__slot {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; min-height: 150px;
-  border: 2px dashed rgba(133, 139, 149, .4); border-radius: 6px; background: rgba(133, 139, 149, .04);
-  color: var(--lab-gray); text-align: center; padding: 1rem;
-}
-.lab-evidence__slot span { font-family: "Share Tech Mono", monospace; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
-.lab-evidence__slot code { font-size: .64rem; }
 .md-typeset img { border-radius: 4px; border: 1px solid rgba(133, 139, 149, .28); }
 
 /* ---- pasek postępu: stała szerokość (zawsze widoczna), odsłanianie i płynący blask ---- */

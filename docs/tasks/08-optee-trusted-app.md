@@ -31,3 +31,5 @@ state: not-started
 - [ ] Notatka opisuje model zaufania, ograniczenia i typowe błędy.
 
 <!-- stage-evidence -->
+
+[Notatka projektowa](../engineering-notes/stage-08.md)

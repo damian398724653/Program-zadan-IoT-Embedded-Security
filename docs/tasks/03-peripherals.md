@@ -19,26 +19,26 @@ state: success
   </div>
 </div>
 
-## Implementation
+## Jak to działa
 
-Skrypt `scripts/gentoo-rpi5-flash.sh` instaluje na urządzeniu narzędzia raportujące i przełączające część funkcji przez konfigurację boot/Device Tree. Szczegółowe możliwości wynikają z modelu Raspberry Pi 5 i wersji firmware/kernel.
+Instalator z etapu 02 wgrywa na płytkę dwa narzędzia:
 
-## Sterowniki i Device Tree
+- `peripherals-test.sh`: raport wszystkich peryferiów z nazwą sterownika i węzłem DT (`/var/log/peripherals-report.txt`),
+- `periph-toggle.sh <audio|i2c|spi|bt|wifi|pcie> <on|off>`: włącza/wyłącza peryferium przez `config.txt` (`dtparam`/`dtoverlay`) i robi kopię pliku.
 
-Sterownik jądra obsługuje kontroler/urządzenie i udostępnia interfejs systemowy; Device Tree opisuje sprzęt, adresy, przerwania, zegary, piny i połączenia, aby kernel mógł poprawnie zainicjalizować urządzenie. Dla co najmniej dwóch peryferiów dołącz nazwę sterownika (`lspci -k`, `lsusb -t`, `dmesg`) oraz właściwy węzeł Device Tree (`/proc/device-tree` lub źródło DTS).
-
-## Przełączanie
+Test wyłączenia i włączenia z powrotem (dwa restarty):
 
 ```bash
-/usr/local/sbin/periph-toggle.sh        # bez argumentów wypisuje użycie (skrypt nie ma opcji --help)
-sudo /usr/local/sbin/periph-toggle.sh <audio|i2c|spi|bt|wifi|pcie> <on|off>
+sudo bash verification/stage-03/toggle-test.sh start i2c     # wyłącza, potem reboot
+sudo bash verification/stage-03/toggle-test.sh continue      # sprawdza, że zniknęło, włącza, reboot
+sudo bash verification/stage-03/toggle-test.sh continue      # sprawdza, że wróciło
 ```
 
-Użyj wyłącznie udokumentowanych opcji skryptu; przed zmianą skrypt robi kopię `config.txt.bak.<timestamp>`. Zmiana konfiguracji boot/DT wymaga restartu. Nie używaj `raspi-config` jako dowodu spełnienia kryterium.
+Nie przełączaj `spi` (siedzi na nim TPM) ani `wifi`, jeśli łączysz się po WiFi.
 
 ## Kryteria ukończenia
 
-Procedura i dowody: [Weryfikacja etapu 03](../verification/stage-03.md).
+Procedura: [Weryfikacja etapu 03](../verification/stage-03.md).
 
 - [x] Lista peryferiów z dowodem działania: Ethernet 1 Gb/s, WiFi 2.4 i 5 GHz, USB 3.0 (pendrive), PCIe (RP1), GPIO, I2C, SPI, audio HDMI, HDMI (S03-R1 … R10, [functional-proof.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-03/functional-proof.log), [wifi-scan-bands.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-03/wifi-scan-bands.log)).
 - [x] Sterownik i węzeł DT dla ≥ 2 peryferiów: Ethernet `macb` → `/axi/pcie@1000120000/rp1/ethernet@100000`, WiFi `brcmfmac` → `/axi/mmc@1100000/wifi@1` (S03-R11, R12).
@@ -46,6 +46,4 @@ Procedura i dowody: [Weryfikacja etapu 03](../verification/stage-03.md).
 
 <!-- stage-evidence -->
 
-## Notatka projektowa
-
-[Notatka projektowa — etap 03](../engineering-notes/stage-03.md) — wymagana do odbioru etapu.
+[Notatka projektowa](../engineering-notes/stage-03.md)

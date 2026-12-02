@@ -1,43 +1,31 @@
-# Engineering note · Stage 01
+# Notatka · etap 01 · Gentoo na VM
 
-## Decyzje projektowe
-- KVM/libvirt i VirtIO ograniczają narzut wirtualizacji.
-- OpenRC wybrano jako prosty init; Gentoo profile `default/linux/amd64/23.0`.
-- EFI stub upraszcza ścieżkę bootowania, ale kernel nie jest podpisany i Secure Boot jest wyłączony.
+## Decyzje
 
-## Source-based (Gentoo) vs dystrybucje binarne
-Gentoo buduje pakiety ze źródeł pod wybrane flagi USE i CFLAGS, więc obraz zawiera tylko to, co świadomie włączono (mniejsza powierzchnia ataku, kontrola nad zależnościami), kosztem czasu kompilacji i ciężaru utrzymania. Dystrybucje binarne dają gotowe, jednakowe pakiety i szybkie aktualizacje, ale z flagami wybranymi przez opiekuna. Dla embedded oznacza to: Gentoo uczy kontroli nad zawartością systemu (podobnie jak Yocto), a w praktyce kompilację trzeba przenieść na mocniejszy host (crossdev/binhost).
+- **KVM/libvirt + VirtIO**: najmniejszy narzut wirtualizacji, dysk i sieć bez emulacji starego sprzętu.
+- **Profil `default/linux/amd64/23.0` + OpenRC**: aktualny, wspierany profil bez desktopu. OpenRC jest prosty i ma mało zależności.
+- **USE bez stosu graficznego i multimediów** (`-X -wayland -gtk -qt* -cups -bluetooth -pulseaudio …`): VM jest serwerem, więc te funkcje to tylko dłuższa kompilacja i więcej kodu do załatania.
+- **Kernel jako EFI stub z wbudowanym cmdline**: UEFI uruchamia kernel bezpośrednio, bez GRUB-a i initramfs. Krótszy łańcuch rozruchu, ale sterowniki dysku i systemu plików muszą być `=y`.
 
-## Profil i flagi USE — uzasadnienie
-Profil `default/linux/amd64/23.0` (OpenRC, bez desktopu): stabilny, wspierany, minimalny. Flagi USE ograniczone do potrzeb serwera/VM (bez X, bez multimediów), co zmniejsza liczbę zależności i czas budowy; `-systemd` wynika z wyboru OpenRC.
+## Source-based vs binarne
+
+Gentoo kompiluje pakiety ze źródeł pod wybrane USE i CFLAGS, więc w systemie jest tylko to, co świadomie włączyłem. Kosztem jest czas kompilacji i utrzymanie. Dystrybucje binarne dają gotowe pakiety i szybkie aktualizacje, ale z flagami wybranymi przez opiekuna.
+
+Wniosek dla embedded: kontrola nad zawartością obrazu jest bardzo cenna (to samo robi Yocto), ale kompilować trzeba na mocnym hoście (crossdev/binhost), a nie na urządzeniu.
 
 ## Alternatywy
-GRUB + initramfs daje bardziej elastyczny proces bootowania; EFI stub jest prostszy dla kontrolowanej VM. Binarny system gościa skróciłby czas instalacji, ale ograniczyłby demonstrację Portage/USE.
+
+- GRUB + initramfs: bardziej elastyczny boot, ale więcej elementów do zmierzenia i podpisania.
+- Binarna dystrybucja w VM: szybsza instalacja, ale nie pokazuje pracy z Portage i USE.
 
 ## Mini threat model (3 zdania)
-Host lub konto z uprawnieniami libvirt może modyfikować dysk VM i kernel gościa. Niezaufany obraz Stage 3 lub ISO może wprowadzić złośliwy kod, dlatego artefakty są weryfikowane podpisem GPG. Hasło instalacyjne i dostęp SSH mogą zostać przejęte, jeśli zostaną zapisane w logach lub użyte poza zaufaną siecią.
 
-## Demo (30 min)
-
-1. Start VM od zimnego, konsola do loginu (2 min).
-2. `uname -a`, `eselect profile show`, `cmp` stubu (3 min).
-3. `make.conf` i omówienie USE (5 min).
-4. Fragment konfiguracji kernela: co jest `=y`, czego nie ma (5 min).
-5. Pytania (15 min).
+Ktoś z dostępem do hosta i libvirt może podmienić dysk VM albo kernel gościa. Złośliwy Stage 3 lub ISO wprowadziłby obcy kod, dlatego oba są weryfikowane GPG. Hasła i klucze SSH nie mogą trafiać do logów ani do repo.
 
 ## Pytania „dlaczego tak"
 
-**1. Dlaczego ten profil i OpenRC zamiast systemd?**
+**Dlaczego OpenRC, a nie systemd?** Mniej zależności i prostsze skrypty init, czyli mniejszy system i mniejsza powierzchnia ataku. Tracę gotowe funkcje systemd (journald, socket activation, sandboxing jednostek).
 
-Profil `default/linux/amd64/23.0` to bieżący, wspierany profil bazowy, a OpenRC jest lekki: mniej zależności, prosta inicjalizacja, skrypty init czytelne jak zwykły shell. W embedded oznacza to mniejszy obraz i mniejszą powierzchnię ataku, kosztem mniejszej liczby gotowych funkcji (journald, socket activation, sandboxing jednostek), które trzeba wtedy odtworzyć inaczej.
+**Jak sprawdzisz, że flaga USE coś zmieniła?** `emerge -pv <pakiet>` pokazuje flagi i zależności, a `ldd` na binarce pokazuje, że nie linkuje np. bibliotek X11.
 
-**2. Które flagi USE wyłączyłeś i jak sprawdzisz, że naprawdę zmieniły pakiet?**
-
-Wyłączam flagi, których serwer/VM nie potrzebuje (komponenty graficzne, multimedia, funkcje desktopowe), co zmniejsza liczbę zależności, czas budowy i powierzchnię ataku. Zmianę pokazuję poleceniem `emerge -pv <pakiet>` (zestaw flag i zależności przed/po) oraz `equery uses <pakiet>` i `ldd` na zbudowanym pliku — brak linkowania z odpowiednią biblioteką dowodzi, że flaga zadziałała. Pełna lista flag jest w `make.conf` z etapu.
-
-**3. Dlaczego kernel jako EFI stub z wbudowanym cmdline, bez GRUB i initramfs?**
-
-Mniej ruchomych elementów: firmware UEFI uruchamia kernel bezpośrednio, a cmdline jest częścią obrazu, więc łańcuch rozruchu jest krótszy i łatwiejszy do zmierzenia i podpisania w kolejnych etapach. Konsekwencja: każda aktualizacja kernela to podmiana pliku na ESP (i wpisu w UEFI), a wszystko krytyczne dla rozruchu (np. sterownik dysku) musi być wkompilowane `=y`.
-
-## Wnioski i ograniczenia
-Instalacja wymaga znacznych zasobów CPU/RAM i czasu kompilacji. EFI stub nie zapewnia Secure Boot ani łańcucha zaufania. Konieczny jest test uruchomienia po instalacji.
+**Dlaczego EFI stub?** Firmware ładuje dokładnie ten plik, który zbudowałem (S01-V5: `BOOTX64.EFI == /boot/vmlinuz-$(uname -r)`). Każda aktualizacja kernela to podmiana pliku na ESP.

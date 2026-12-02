@@ -25,6 +25,5 @@ Surowe logi z przebiegów `verification/stage-NN/verify.sh` i `lab-verify` oraz 
 
 - Daty `2025-06-26` i `1970-01-01` w logach z RPi5 pochodzą z niezsynchronizowanego zegara urządzenia (RPi5 bez RTC, przed synchronizacją NTP).
 - Z logów usunięto kody kolorów ANSI. Nazwę użytkownika komputera docelowego `scp` zastąpiono `<user>`.
-- Przed commitem nowego logu przejrzyj go: PIN-y, hasła, klucze, publiczne IP, numery seryjne. `scripts/collect-evidence.sh` maskuje MAC i numery seryjne, a `make secrets` sprawdza klucze i tokeny.
-- Zrzuty ekranu wrzucaj do `docs/evidence/stage-NN/`. Pojawią się automatycznie na stronie etapu.
-- Zbieranie: na urządzeniu `lab-verify <N> --guided`, na PC `scripts/pull-evidence.sh <ip>`.
+- Przed commitem nowego logu przejrzyj go: PIN-y, hasła, klucze, publiczne IP, MAC, numery seryjne. `make secrets` sprawdza klucze i tokeny.
+- Zbieranie: na urządzeniu `lab-verify <N> --guided`, potem `scp` na PC.

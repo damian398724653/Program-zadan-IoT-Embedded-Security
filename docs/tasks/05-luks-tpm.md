@@ -18,27 +18,21 @@ state: success
   </div>
 </div>
 
-## Objectives
+## Jak to działa
 
-- Konfiguracja dm-crypt i LUKS.
-- Powiązanie klucza z TPM i polityką PCR.
-- Procedura aktualizacji i odzyskiwania dostępu.
+| Polecenie | Co robi |
+|---|---|
+| `luks-tpm-provision` | jednorazowo: LUKS2 na partycji danych, klucz w TPM pod PCR 0,1,4,5,7, passphrase recovery (**kasuje partycję**) |
+| `luks-tpm-unlock` | przy starcie: odblokowuje `/data` albo zgłasza `LOCKED` |
+| `luks-tpm-recover` | odblokowanie passphrase |
+| `luks-tpm-update prepare` | przed aktualizacją: re-seal pod przewidywane PCR (slot `next`) |
+| `luks-tpm-reseal --now` | re-seal po zweryfikowanej, zamierzonej zmianie |
 
-## Implementation
-
-Profil `rpi5` skryptu `Yocto.sh`, zweryfikowany na fizycznym RPi5 z TPM:
-
-- Partycja danych jest szyfrowana LUKS2; klucz zapieczętowany w TPM pod polityką PCR 0, 1, 4, 5, 7 (`luks-tpm-provision`), z passphrase odzyskiwania w osobnym slocie.
-- RPi5 nie mierzy rozruchu we własnym firmware, więc `measured-boot.service` rozszerza PCR z userspace (kernel → PCR4, `cmdline.txt` → PCR5, `config.txt`/overlay → PCR1).
-- Test odmowy: zmiana pomiaru PCR5 daje `LOCKED`; odzyskanie dostępu przez passphrase.
-- Aktualizacja z re-sealingiem: `luks-tpm-update` przygotowuje politykę `next`, po restarcie odblokowanie idzie przez `next`.
-- Licznik DA TPM jest sprawdzany przed i po testach negatywnych.
-
-Uwaga projektowa: slot A/B i `kernel command line` z etapu 06 zmieniają PCR — polityka musi to uwzględniać (PCR niezależne od slotu albo re-sealing po aktualizacji).
+Wszystko dostarcza `scripts/Yocto.sh` (profil `rpi5`). Pomiar robi `measured-boot.service` z etapu 04.
 
 ## Kryteria ukończenia
 
-Procedura i dowody: [Weryfikacja etapu 05](../verification/stage-05.md).
+Procedura: [Weryfikacja etapu 05](../verification/stage-05.md).
 
 - [x] Automatyczne odblokowanie działa wyłącznie przy niezmienionym łańcuchu bootowania: S05-R7/R8, [positive.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/positive.log), S05-H4 … H6.
 - [x] Modyfikacja stanu powoduje odmowę; recovery przez passphrase działa: S05-R13 PASS, [negative-cmdline.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/negative-cmdline.log), [recovery.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/recovery.log), S05-H7 … H10.
@@ -46,6 +40,4 @@ Procedura i dowody: [Weryfikacja etapu 05](../verification/stage-05.md).
 
 <!-- stage-evidence -->
 
-## Notatka projektowa
-
-[Notatka projektowa — etap 05](../engineering-notes/stage-05.md) — wymagana do odbioru etapu.
+[Notatka projektowa](../engineering-notes/stage-05.md)

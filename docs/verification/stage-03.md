@@ -40,9 +40,6 @@ Peryferia istnieją tylko na płytce — od razu RPi5, host tylko analizuje rapo
     | S03-R13 | `dmesg` bez błędów | `dmesg \| grep -Ei "under.?voltage\|timeout\|fail"` | pusto (WARN) |
     | S03-R15 | Dowód funkcjonalny wzmocniony | NVMe, pętla GPIO, SPI, USB, audio/HDMI | krok ręczny + logi w `evidence/stage-03/` |
 
-    !!! warning "SPI a TPM"
-        Jeśli TPM siedzi na SPI0 (overlay `tpm-slb9670`), nie włączaj `dtparam=spi` ani nie rób loopbacku na tych samych liniach — kolidują z TPM. Test SPI rób na wolnym kanale lub przed montażem TPM.
-
 ??? abstract "Sterownik i Device Tree (C2)"
     Raport zawiera mapowanie dla wielu peryferiów (S03-R11/R12). Na demo umiej to odtworzyć ręcznie dla co najmniej dwóch:
 
@@ -86,6 +83,6 @@ Peryferia istnieją tylko na płytce — od razu RPi5, host tylko analizuje rapo
     |---|---|---|
     | S03-H0 (pobranie raportu), S03-H\* | to samo co R1 … R12, ale analizowane z raportu pobranego po `scp` | `PI_SSH=user@rpi5 verify.sh host` lub `REPORT=plik` |
     | S03-H13 | Notatka ma sekcję o DT/sterownikach i threat model | automat |
-    | S03-H14 | Demo | [Notatka → Demo](../engineering-notes/stage-03.md#demo-30-min) |
+    | S03-H14 | Demo | demo na żywo |
 
     Host zapisuje kopię raportu w `evidence/stage-03/`. To wygodny sposób na zebranie dowodów, gdy płytka stoi na biurku z podłączonym sprzętem.

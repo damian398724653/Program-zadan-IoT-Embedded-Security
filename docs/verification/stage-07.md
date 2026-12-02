@@ -42,7 +42,7 @@ Cały przepływ PKI sprawdzasz na SoftHSM (bez sprzętu), a na RPi5 dowodzisz kl
     | S07-H14 | **Rewokacja** → MQTT | odwołany cert odrzucony |
     | S07-H15 | `local-test.sh` jako całość | `OK` |
     | S07-H16 | Notatka (dowód „klucz nie opuszcza", rotacja, rewokacja, threat model) | PASS |
-    | S07-H17 | Demo | [Notatka → Demo](../engineering-notes/stage-07.md#demo-30-min) |
+    | S07-H17 | Demo | demo na żywo |
 
 ??? abstract "Poziom 2 — VM (QEMU)"
     Uruchom: `bash verification/stage-07/verify.sh vm`
@@ -84,10 +84,3 @@ Cały przepływ PKI sprawdzasz na SoftHSM (bez sprzętu), a na RPi5 dowodzisz kl
     | S07-R12 | **Rotacja** | `device/rotate.sh` przy pętli żądań | 0 błędów, `current.crt` przełączony |
     | S07-R13 | **Rewokacja** | `ca.sh revoke <serial>` → CRL na usługach | stary cert odrzucony, nowy działa |
 
-    !!! note "Jak „udowodnić", a nie zadeklarować (C1)"
-        Trzy warstwy dowodu, od najsłabszej do najmocniejszej: (1) **atrybuty** klucza (`CKA_SENSITIVE`, `CKA_NEVER_EXTRACTABLE`); (2) **brak materiału** — w systemie plików nie ma PEM-a, a odczyt `CKA_VALUE` kończy się błędem; (3) **transplant** — skopiowanie całego store na inny TPM nie pozwala podpisać. Warstwa 3 jest tą, której nie da się „obejść deklaracją" i którą warto pokazać na demo.
-
-??? abstract "Testy negatywne"
-    - Cert bez wpisu w ACL (inny CN): publish na obcy temat → `RC:135` (S07-H10).
-    - Cert odwołany przez CA: obie usługi odrzucają **po odświeżeniu CRL** (czas propagacji opisz w notatce).
-    - Cert wygasły: odrzucony.

@@ -232,7 +232,7 @@ vf_export() {
   local o=(-o ControlMaster=auto -o "ControlPath=/tmp/lab-scp-%C" -o ControlPersist=60 -o StrictHostKeyChecking=accept-new)
   if ssh "${o[@]}" "$dest" "mkdir -p '$dir'" && scp "${o[@]}" -r "$what" "$dest:$dir/"; then
     printf '%s   OK: dowody są na PC w ~/%s (plik CRITERIA-*.md opisuje, który dowód należy do którego kryterium; przejrzyj logi pod kątem IP/hostów/PIN-ów)%s\n' "$_c_ok" "$dir" "$_c_off"
-  else printf '%s   BŁĄD zgrywania: PC musi mieć działający serwer SSH i być osiągalny z RPi5. Alternatywa na PC: scripts/pull-evidence.sh <ip-rpi5>%s\n' "$_c_bad" "$_c_off"; fi
+  else printf '%s   BŁĄD zgrywania: PC musi mieć działający serwer SSH i być osiągalny z RPi5. Alternatywa: na PC scp -r <user>@<ip-rpi5>:<katalog-evidence> ./evidence/%s\n' "$_c_bad" "$_c_off"; fi
 }
 
 vf_end() {

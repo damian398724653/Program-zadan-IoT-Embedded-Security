@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-02 (2): porządki
+
+- Krótsze strony etapów 01–07, notatki 01–05, Weryfikacja, Skrypty, Architektura i README.
+- Notatki 06–13 jako puste szablony.
+- Usunięte: `collect-evidence.sh`, `pull-evidence.sh`, miejsca na zrzuty ekranu, sekcja o publikacji GitHub Pages, opcjonalne testy negatywne na stronach weryfikacji.
+
 ## 2026-12-02: etapy 02 i 03 zaliczone
 
 - Logi z Raspberry Pi 5: etap 02 (PASS 15, binhost, SSH kluczem, twardy restart), etap 03 (10 peryferiów, I2C wyłączone i włączone przez DT). MAC i numer seryjny zamaskowane.

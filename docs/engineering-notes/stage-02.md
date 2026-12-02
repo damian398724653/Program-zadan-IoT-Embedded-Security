@@ -1,35 +1,24 @@
-# Engineering note · Stage 02
+# Notatka · etap 02 · Gentoo na Raspberry Pi 5
 
-## Decyzje projektowe
-Domyślna ścieżka wykorzystuje Gentoo ARM64 BINHOST i instalację z hosta przez chroot, aby ograniczyć kompilację na Raspberry Pi 5.
+## Decyzje
+
+- **Instalacja z PC przez chroot + binhost Gentoo ARM64**: system powstaje na PC, a płytka dostaje gotowe pakiety (332 z 341 z binhosta).
+- **Konto nie-root w `wheel`, root zablokowany, SSH tylko kluczem** (`PermitRootLogin no`, `PasswordAuthentication no`).
+- **OpenRC + dhcpcd + chronyd**: minimum usług potrzebnych do sieci i poprawnego czasu.
 
 ## Alternatywy
-`crossdev` zapewnia własny toolchain i kontrolę nad konfiguracją, ale zwiększa koszt utrzymania. Kompilacja natywna jest najprostsza koncepcyjnie, lecz może być zbyt wolna i obciążać pamięć urządzenia.
+
+- **crossdev**: własny cross-toolchain na PC i pełna kontrola nad flagami, ale trzeba go utrzymywać. Ma sens przy własnych patchach albo pakietach, których nie ma w binhoście.
+- **Kompilacja na płytce**: najprostsza, ale przy 2 GB RAM i karcie SD trwa godzinami i zużywa kartę.
 
 ## Mini threat model (3 zdania)
-Nośnik instalacyjny może zostać nadpisany lub wymieniony, dlatego urządzenie blokowe musi być jednoznacznie identyfikowane. Hasła Wi-Fi i dane dostępu nie mogą trafiać do publicznego repozytorium ani logów. Usługa SSH wystawiona do niezaufanej sieci zwiększa powierzchnię ataku i powinna używać kluczy oraz ograniczonego dostępu.
 
-## Demo (30 min)
-
-1. Zimny start płytki, SSH z hosta bez hasła (3 min).
-2. `uname -a`, `passwd -S root`, `sshd -T` (3 min).
-3. `emerge -pv <pakiet>` z `--getbinpkg` pokazuje pakiety binarne (5 min).
-4. `make.conf` / `binrepos.conf` i ta notatka (5 min).
-5. Pytania (14 min).
+Pomyłka przy wyborze urządzenia blokowego może skasować dysk hosta, dlatego instalator każe go jawnie potwierdzić. Hasła WiFi i klucze nie mogą trafić do repo ani logów. SSH wystawione do sieci to główna powierzchnia ataku, stąd tylko klucze i tylko jedno konto (`AllowUsers`).
 
 ## Pytania „dlaczego tak"
 
-**1. Dlaczego binhost/crossdev, a nie kompilacja na RPi?**
+**Dlaczego binhost/crossdev, a nie kompilacja na RPi?** 2 GB RAM i karta SD: kompilacja całego systemu trwałaby godzinami, zużywała nośnik i nie byłaby powtarzalna. Na PC buduje się raz, z tymi samymi flagami i toolchainem, a płytka tylko instaluje.
 
-RPi 5 ma 2 GB RAM i kartę/dysk o ograniczonej trwałości zapisu; kompilacja całego systemu trwałaby godzinami, zużywała nośnik i była mniej powtarzalna. Binhost/crossdev buduje raz na mocnym hoście z ustalonymi flagami, a urządzenie tylko instaluje gotowe pakiety.
+**Co z zaufaniem do binarek?** Pakiety i repozytorium binhosta są podpisane (GPG). Pakiet bez poprawnego podpisu nie powinien zostać zainstalowany.
 
-**2. Kiedy crossdev jest lepszy od binhosta i co z zaufaniem do binarek?**
-
-Crossdev wybieram przy własnych patchach, braku pakietu w binhoście albo gdy muszę kontrolować toolchain; binhost przy standardowych pakietach, bo jest szybszy. Zaufanie do binarek opiera się na podpisach pakietów/repozytorium (GPG) i kontroli własnego binhosta — pakiet bez zweryfikowanego podpisu nie powinien być instalowany.
-
-**3. Co zabezpieczasz, blokując roota po SSH i wyłączając hasła, i przed kim?**
-
-Przed zdalnym zgadywaniem haseł i przejęciem pełnych uprawnień jednym krokiem: logowanie tylko kluczem na konto nie-root, a administracja przez `sudo` zostawia ślad w logach i ogranicza skutki wycieku jednego poświadczenia. Nie chroni to przed atakującym z dostępem fizycznym ani przed kradzieżą klucza SSH z hosta.
-
-## Wnioski i ograniczenia
-Skrypt przygotowuje nośnik, ale rzeczywisty boot, firmware, sieć i peryferia wymagają sprawdzenia na konkretnej rewizji płytki.
+**Co daje blokada roota i haseł po SSH?** Nie da się zgadywać hasła ani wejść od razu jako root. Administracja idzie przez `sudo`, co zostawia ślad. Nie chroni to przed kradzieżą klucza SSH z PC ani przed dostępem fizycznym.

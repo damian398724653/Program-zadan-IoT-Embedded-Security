@@ -143,4 +143,10 @@ nav:
       - "05 · LUKS & TPM": engineering-notes/stage-05.md
       - "06 · Signed OTA": engineering-notes/stage-06.md
       - "07 · Device Identity & PKI": engineering-notes/stage-07.md
+      - "08 · OP-TEE & TA": engineering-notes/stage-08.md
+      - "09 · AWS IoT Core": engineering-notes/stage-09.md
+      - "10 · Network Hardening": engineering-notes/stage-10.md
+      - "11 · SBOM & CVE": engineering-notes/stage-11.md
+      - "12 · CI/CD": engineering-notes/stage-12.md
+      - "13 · NXP i.MX8M & HABv4": engineering-notes/stage-13.md
   - "Skrypty": scripts/index.md

@@ -35,10 +35,7 @@ Duże ryzyko (zepsute sloty, power-loss) — podpisy i rollback na hoście, scen
     | S06-H8 | `sw-description` sprawdza anty-rollback i skróty | statycznie | PASS |
     | S06-H9 | Jakość skryptów | `shellcheck` | PASS |
     | S06-H10 | Notatka | threat model, SWUpdate vs Mender, anti-rollback | PASS |
-    | S06-H11 | Demo | [Notatka → Demo](../engineering-notes/stage-06.md#demo-30-min) | — |
-
-    !!! warning "Granica poziomu HOST"
-        HOST nie testuje SWUpdate na urządzeniu, U-Boota, power-loss ani TPM NV. Test `S06-H2` weryfikuje podpis **OpenSSL-em**, nie samym `swupdate` — to dowód formatu i kluczy, nie zachowania usługi. Zachowanie usługi dowodzisz na V/R.
+    | S06-H11 | Demo | demo na żywo | — |
 
 ??? abstract "Poziom 2 — VM (QEMU)"
     Uruchom: `bash verification/stage-06/verify.sh vm`
@@ -58,9 +55,6 @@ Duże ryzyko (zepsute sloty, power-loss) — podpisy i rollback na hoście, scen
     | S06-V13 | **Rollback po nieudanym starcie** | zainstaluj poprawnie podpisany artefakt z celowo zepsutym userlandem (nie woła `ota-confirm`) | po `bootlimit` (3) prób **automatyczny powrót** do starego slotu |
     | S06-V14 | **Anti-rollback** | artefakt z licznikiem < `ota-counter read` | odmowa w logu swupdate (`ANTI-ROLLBACK … odrzucony`) |
     | S06-V15 | **Provisioning przeżywa** | `echo ok > /data/provisioning.marker` przed update | plik i zawartość identyczne po update i po rollbacku |
-
-    !!! tip "Power-loss w QEMU jest pełnoprawnym dowodem na poziomie V"
-        Uruchom QEMU z dyskiem jako overlay (`qemu-img create -b obraz.wic -F raw -f qcow2 test.qcow2`), a w trakcie kopiowania slotu zabij proces. To odtwarza nagłe przerwanie zapisu bez ryzyka dla karty SD. Na RPi5 powtórz raz dla pewności — fizyczne odcięcie zasilania obejmuje zachowanie kontrolera pamięci i zapisów `saveenv`.
 
 ??? abstract "Poziom 3 — RPi5"
     Uruchom: `lab-verify 6` (skrypt: `/usr/share/embedded-lab/verification/stage-06/verify.sh`)

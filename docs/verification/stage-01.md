@@ -34,7 +34,7 @@ Gentoo to maszyna wirtualna — tu zdajesz na VM. Host sprawdza tylko KVM.
     | S01-H6 | Dysk qcow2 | `qemu-img info` | `file format: qcow2` |
     | S01-H7 | Dowód **z zewnątrz**: gość działa z własnego kernela | `VM_SSH=… verify.sh host` (lub ręcznie `ssh lab@IP uname -srm`) | w wyniku `-gentoo-lab` |
     | S01-H8 | Notatka kompletna | automat szuka sekcji: decyzje, alternatywy, threat model, source-based, USE | PASS |
-    | S01-H9 | Demo | [Notatka → Demo](../engineering-notes/stage-01.md#demo-30-min) | zrzut/nagranie |
+    | S01-H9 | Demo | demo na żywo | zrzut/nagranie |
 
 ??? abstract "Poziom 2 — VM (wewnątrz Gentoo)"
     | ID | Co dowodzi | Polecenie | Oczekiwany wynik |
@@ -55,6 +55,3 @@ Gentoo to maszyna wirtualna — tu zdajesz na VM. Host sprawdza tylko KVM.
     | S01-V14 | Sieć | `ping 1.1.1.1` | odpowiedź (WARN, gdy brak) |
     | S01-V15 | Dowód do repo | zrzut konsoli po starcie + log | `evidence/stage-01/` |
 
-??? abstract "Testy negatywne (opcjonalne, wzmacniają dowód)"
-    - Usuń kopię stubu z ESP (na kopii VM / snapshocie): maszyna ma **nie wystartować** z „tego samego" kernela — dowodzi, że boot idzie z ESP, nie z ISO.
-    - Zmień `CONFIG_LOCALVERSION`, przebuduj: `uname -r` zmienia się po restarcie — dowodzi, że to Twój build.

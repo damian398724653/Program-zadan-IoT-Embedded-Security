@@ -29,3 +29,5 @@ state: not-started
 - [ ] Dostęp SSH za NAT działa przez Secure Tunneling bez otwierania portów przychodzących.
 
 <!-- stage-evidence -->
+
+[Notatka projektowa](../engineering-notes/stage-09.md)

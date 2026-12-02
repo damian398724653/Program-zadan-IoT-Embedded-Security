@@ -89,7 +89,7 @@ def roadmap_html():
 EVIDENCE_DESC = [
     (r"^verify-host-", "Przebieg weryfikacji · poziom HOST (symulacja: swtpm / SoftHSM)"),
     (r"^verify-vm-", "Przebieg weryfikacji · poziom VM"),
-    (r"^verify-rpi5-", "Przebieg weryfikacji · poziom RPi5 (fizyczny TPM)"),
+    (r"^verify-rpi5-", "Przebieg weryfikacji · poziom RPi5"),
     (r"^CRITERIA-", "Mapowanie: kryteria programu → kontrole → pliki"),
     (r"^snapshot-", "Snapshot stanu systemu (uname, profil, USE, montowania)"),
     (r"^pcr-snapshots", "PCR 0–7 z kolejnych startów po odcięciu zasilania (powtarzalność)"),
@@ -137,23 +137,16 @@ def evidence_md(n, state, config):
     out = ["## Dowody", ""]
     if files:
         if page:
-            out += [f"Logi z przebiegów są wklejone w portalu: **[Dowody · etap {nn}](../evidence/stage-{nn}.md)**. "
-                    f"Pliki źródłowe: `evidence/stage-{nn}/`.", ""]
+            out += [f"Logi: **[Dowody · etap {nn}](../evidence/stage-{nn}.md)**.", ""]
         out += ["| Plik | Co dowodzi |", "|---|---|"]
         tree = blob.replace("/blob/", "/tree/")
         out += [f"| [`{f}`]({tree if os.path.isdir(os.path.join(ev_dir, f)) else blob}evidence/stage-{nn}/{f}) | {_describe(f)} |"
                 for f in files]
         out.append("")
     else:
-        out += [f"Brak zapisanych dowodów. Logi trafiają do `evidence/stage-{nn}/`, "
-                f"zrzuty ekranu do `docs/evidence/stage-{nn}/` (pojawią się tu automatycznie).", ""]
+        out += [f"Brak zapisanych dowodów (`evidence/stage-{nn}/`).", ""]
     if shots:
         out += [f"![{f}](../evidence/stage-{nn}/{f})" + "{ loading=lazy }" for f in shots] + [""]
-    elif state != "success":
-        out += ['<div class="lab-evidence" markdown="0">'
-                + "".join('<div class="lab-evidence__slot"><span>Miejsce na zrzut ekranu</span>'
-                          f'<code>docs/evidence/stage-{nn}/nazwa.png</code></div>' for _ in range(3))
-                + "</div>", ""]
     return "\n".join(out)
 
 

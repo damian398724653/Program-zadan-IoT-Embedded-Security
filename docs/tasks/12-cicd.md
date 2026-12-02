@@ -32,3 +32,5 @@ state: not-started
 - [ ] Zmiana warstwy automatycznie prowadzi do podpisanej wersji wdrażalnej, z wykorzystaniem etapów 06 i 09.
 
 <!-- stage-evidence -->
+
+[Notatka projektowa](../engineering-notes/stage-12.md)

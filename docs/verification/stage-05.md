@@ -43,9 +43,6 @@ Symulujemy tylko to, co grozi uszkodzeniem urządzenia (zmiana `cmdline.txt`/ker
     | S05-H15 | **Rollback kernela** | `current` nadal działa, bez ponownego sealingu |
     | S05-H16 | Znane ograniczenie | **WARN z założenia**: root powtarzający skróty z `events.log` odblokowuje klucz — pomiar userspace nie jest odporny na kod już działający z uprawnieniami roota |
 
-    !!! info "Czego host NIE dowodzi"
-        Warstwa dm-crypt/LUKS (slot z passphrase, `cryptsetup open`), fizyczne PCR RPi5 i prawdziwy TPM. To domykają poziomy VM i RPi5. S05-H16 ma trafić do **threat modelu** w notatce 05 (3 zdania).
-
 ??? abstract "Poziom 2 — VM (QEMU)"
     Uruchom: `bash verification/stage-05/verify.sh vm`
 

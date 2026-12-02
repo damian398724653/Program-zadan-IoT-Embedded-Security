@@ -32,7 +32,7 @@ Firmware, DT i kernel są specyficzne dla płytki, więc od razu RPi5. QEMU nie 
     | S02-H7 | Root po SSH **odrzucony** | `ssh root@host` | `Permission denied` |
     | S02-H8 | Hasła po SSH wyłączone | próba logowania hasłem | odmowa nie wymienia `password` (WARN, gdy świadomie włączone) |
     | S02-H9 | Notatka: binhost vs crossdev + threat model | automat | PASS |
-    | S02-H10 | Demo | [Notatka → Demo](../engineering-notes/stage-02.md#demo-30-min) | nagranie |
+    | S02-H10 | Demo | demo na żywo | nagranie |
 
 ??? abstract "Poziom 2 — RPi5"
     | ID | Co dowodzi | Polecenie | Oczekiwany wynik |
@@ -55,9 +55,3 @@ Firmware, DT i kernel są specyficzne dla płytki, więc od razu RPi5. QEMU nie 
     | S02-R16 | Zimny restart | odetnij zasilanie, włącz | SSH z hosta wraca bez interakcji — zapisz log |
     | S02-R17 | Wyjaśnienie „dlaczego" | automat: uzasadnienie binhost w notatce; na demo ustnie | [Notatka → Pytania](../engineering-notes/stage-02.md#pytania-dlaczego-tak) |
 
-    !!! note "Jak zrozumieć S02-R14"
-        Portage zapisuje `BINPKGMD5` dla pakietów zainstalowanych z binarki. Stosunek N do M to namacalny dowód „binhost zamiast kompilacji na RPi". Pakiety zbudowane lokalnie (np. własny kernel) tego pliku nie mają — to normalne.
-
-??? abstract "Testy negatywne"
-    - Wpisz złe hasło / spróbuj `ssh root@…` — S02-H7/H8 muszą się nie udać.
-    - Odłącz Ethernet na 1 min i podłącz — usługi wracają bez interwencji (porządek w systemie).

@@ -32,3 +32,5 @@ state: not-started
 - [ ] Całość z zadań 5–12 **przeniesiona** z RPi na i.MX8M; notatka: różnice RPi vs NXP (czego RPi nie uczy).
 
 <!-- stage-evidence -->
+
+[Notatka projektowa](../engineering-notes/stage-13.md)

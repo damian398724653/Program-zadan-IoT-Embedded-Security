@@ -19,57 +19,29 @@ state: success
   </div>
 </div>
 
-## Objectives
+## Jak to działa
 
-- Własny obraz Yocto oraz własna warstwa meta-*.
-- Rozdzielenie BSP, distro i warstwy aplikacyjnej.
-- Measured boot z TPM; OP-TEE; PKCS#11 dla TPM i TEE.
-- LetsTrust TPM Infineon Optiga SLB9672 (SPI) — używany moduł; działa z overlayem `tpm-slb9670` (kompatybilna konfiguracja).
-
-## Requirements
-
-- Host budujący: Ubuntu 24.04 LTS. Yocto: `scarthgap`, kernel `linux-raspberrypi` 6.6.x, maszyna `raspberrypi5`.
-- RPi5 + moduł TPM SLB9672 na złączu SPI (piny 17–26 wg producenta), dostęp przez SSH.
-- Cel: `/dev/tpm0` i `/dev/tpmrm0` widoczne w obrazie.
-
-## Architecture & Design
-
-Warstwy: `meta-rpi5-bsp` (maszyna, kernel, overlaye), `meta-rpi5-distro` (polityki, dystrybucja), `meta-rpi5-apps` (obraz, narzędzia TPM, PKCS#11). Profile skryptu budującego: `rpi5`, `qemu-tpm`, `qemu-optee`.
-
-## Implementation
-
-Zrealizowane (wg dziennika prac):
-
-- Build obrazu z własnych warstw przez `Yocto.sh` (profil `rpi5`) — obraz bootuje, logowanie działa, sieć statyczna przez systemd-networkd.
-- TPM wykryty i działający: `tpm2_getrandom` i `tpm2_pcrread` zwracają poprawne wyniki. Wcześniejszy błąd `tpm_tis_spi ... -110` (brak `/dev/tpm0`) wynikał z uszkodzonego modułu; po wymianie (21.11.2026) urządzenie działa.
-- Konfiguracja DT: `RPI_KERNEL_DEVICETREE_OVERLAYS` musi jawnie zawierać `overlays/bcm2712d0.dtbo` i `overlays/tpm-slb9670.dtbo`; w `config.txt` `dtoverlay=bcm2712d0` musi poprzedzać `dtoverlay=tpm-slb9670`. Wariant `tpm-slb9670-10mhz` nie jest budowany przez kernel 6.6.63.
-
-Rozwiązane problemy:
-
-- `tpm2_ptool`: do obrazu dodano `tpm2-pkcs11-tools` oraz `python3-tpm2-pytss` i zależności Pythona. S04-R10 PASS.
-- Measured boot: firmware RPi5 nie mierzy rozruchu (S04-R7: baseline PCR = 0). Pomiar wykonuje `measured-boot.service` w userspace. Mapa PCR 0–7 jest generowana przez `pcr-map` (S04-R9).
-- OP-TEE: warstwę `meta-xt-rpi5` odrzucono (wymaga stosu Xen/Zephyr/DomD). OP-TEE i PKCS#11 TA zweryfikowano w QEMU ARMv8 (profil `qemu-optee`).
-
-Skrypt `scripts/Yocto.sh` obsługuje etap 04 i mechanizmy etapu 05; opis profili: [Skrypty](../scripts/index.md).
-
-## Configuration
+- Yocto `scarthgap`, kernel `linux-raspberrypi` 6.6, maszyna `raspberrypi5`, host Ubuntu 24.04. TPM: LetsTrust Infineon SLB9672 na SPI.
+- `scripts/Yocto.sh` z profilami `rpi5`, `qemu-tpm` i `qemu-optee` generuje warstwy, buduje obraz, uruchamia QEMU i nagrywa kartę. W obrazie jest polecenie `lab-verify`.
+- `measured-boot.service` mierzy rozruch do PCR, a `pcr-map` pokazuje, które zdarzenie zmieniło który PCR.
 
 ```text
-# local.conf (fragment)
+# local.conf
 RPI_KERNEL_DEVICETREE_OVERLAYS:append = " overlays/bcm2712d0.dtbo overlays/tpm-slb9670.dtbo"
-
-# config.txt na urządzeniu (kolejność ma znaczenie)
+# config.txt na płytce (kolejność ma znaczenie)
 dtoverlay=bcm2712d0
 dtoverlay=tpm-slb9670
 ```
 
-## Zasilanie po zmianie DT
+Co wyszło w praktyce:
 
-Po zmianach w `config.txt`/DT odetnij zasilanie na 10–15 s — zwykły reboot nie resetuje linii 3,3 V ani układu TPM.
+- Pierwszy moduł TPM był uszkodzony (`tpm_tis_spi … -110`, brak `/dev/tpm0`). Pomogła wymiana.
+- Po zmianie DT trzeba odciąć zasilanie na 10–15 s, bo sam `reboot` nie resetuje TPM.
+- `tpm2_ptool` potrzebuje w obrazie `python3-tpm2-pytss`.
 
 ## Kryteria ukończenia
 
-Procedura i dowody: [Weryfikacja etapu 04](../verification/stage-04.md).
+Procedura: [Weryfikacja etapu 04](../verification/stage-04.md).
 
 - [x] Warstwy są rozdzielone (`meta-rpi5-bsp` / `-distro` / `-apps`); obraz działa na RPi5 i w QEMU ARMv8 (profil `qemu-optee`).
 - [x] Measured boot rejestruje PCR 0–7: S04-R6 … R9 PASS, powtarzalność w 3 zimnych startach ([pcr-snapshots.txt](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-04/pcr-snapshots.txt)).
@@ -79,6 +51,4 @@ Procedura i dowody: [Weryfikacja etapu 04](../verification/stage-04.md).
 
 <!-- stage-evidence -->
 
-## Notatka projektowa
-
-[Notatka projektowa — etap 04](../engineering-notes/stage-04.md) — wymagana do odbioru etapu.
+[Notatka projektowa](../engineering-notes/stage-04.md)

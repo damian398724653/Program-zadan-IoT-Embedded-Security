@@ -37,9 +37,6 @@ Zasada „QEMU najpierw” — mapę PCR 0–7 i OP-TEE dowodzisz bezpiecznie na
     | S04-H9 | Obraz startuje pod QEMU | `./scripts/Yocto.sh run --profile qemu-tpm` | login prompt; log do evidence |
     | S04-H10 | Notatka | automat: TPM vs TEE, **tabela PCR 0–7 (8 wierszy)**, threat model | PASS |
 
-    !!! note "Czym jest „powtarzalny build" tutaj"
-        Dowodem jest: te same rewizje warstw (`layers.lock`), czysty `tmp`, identyczny manifest pakietów. Bit-w-bit powtarzalność obrazu to dużo twardsze kryterium (znaczniki czasu) i nie jest wymagana programem.
-
 ??? abstract "Poziom 2 — VM (QEMU ARM64 + swtpm)"
     To tutaj udowadniasz **mapę PCR 0–7**, bo UEFI w QEMU mierzy rozruch (RPi5 nie).
 
@@ -92,7 +89,3 @@ Zasada „QEMU najpierw” — mapę PCR 0–7 i OP-TEE dowodzisz bezpiecznie na
     | S04-R12 | **Powtarzalność PCR** | po każdym z 3 startów **po odcięciu zasilania** (`poweroff`, zasilanie out ~10 s; sam `reboot` nie musi zerować PCR): `bash /usr/share/embedded-lab/verification/stage-04/pcr-snapshot.sh` | „IDENTYCZNE jak poprzedni rozruch" |
     | S04-R13 | OP-TEE na RPi5 | `ls /dev/tee0` | WARN dopuszczalny: program pozwala zaliczyć OP-TEE przez QEMU ARMv8 |
 
-??? abstract "Testy negatywne"
-    - Zmień `cmdline.txt` **tylko w VM (QEMU)**, nie na RPi5: `pcr-snapshot.sh` ma pokazać **zmianę PCR5** (i tylko jego, o ile nic innego się nie zmieniło).
-    - Podmień `kernel_2712.img` na zmodyfikowany: zmiana PCR4.
-    - Spróbuj podpisu PKCS#11 ze złym PIN-em: odmowa. Każda taka próba podbija licznik DA TPM.

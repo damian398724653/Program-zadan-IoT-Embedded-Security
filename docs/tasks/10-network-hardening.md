@@ -29,3 +29,5 @@ state: not-started
 - [ ] **Wdrożone**: WireGuard lub Tailscale do urządzenia **oraz** wariant strongSwan/IPsec; notatka: kiedy który w środowisku enterprise/OT.
 
 <!-- stage-evidence -->
+
+[Notatka projektowa](../engineering-notes/stage-10.md)
