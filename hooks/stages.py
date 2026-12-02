@@ -105,6 +105,12 @@ EVIDENCE_DESC = [
     (r"^model-bootlogic", "Model logiki A/B + bootcount + rollback (symulacja)"),
     (r"^test-signing", "Podpis CMS sw-description: poprawny / zmieniony / obcy / brak"),
     (r"^local-test", "PKI end-to-end: CA, mTLS REST/MQTT, rotacja, rewokacja"),
+    (r"^restart-ssh", "Twardy restart: nowy boot_id, SSH działa bez interakcji"),
+    (r"^zasilanie", "Zasilanie: brak undervoltage (dmesg, hwmon)"),
+    (r"^dlaczego-binhost", "Uzasadnienie binhosta (własne słowa)"),
+    (r"^functional-proof", "Dowody funkcjonalne: USB, GPIO, I2C, SPI, audio, HDMI"),
+    (r"^wifi-scan", "Skan WiFi: sieci 2.4 GHz i 5 GHz"),
+    (r"^toggle-", "Wyłączenie i włączenie peryferium przez DT (log, config, diff DT)"),
 ]
 IMG_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg")
 
@@ -134,7 +140,9 @@ def evidence_md(n, state, config):
             out += [f"Logi z przebiegów są wklejone w portalu: **[Dowody · etap {nn}](../evidence/stage-{nn}.md)**. "
                     f"Pliki źródłowe: `evidence/stage-{nn}/`.", ""]
         out += ["| Plik | Co dowodzi |", "|---|---|"]
-        out += [f"| [`{f}`]({blob}evidence/stage-{nn}/{f}) | {_describe(f)} |" for f in files]
+        tree = blob.replace("/blob/", "/tree/")
+        out += [f"| [`{f}`]({tree if os.path.isdir(os.path.join(ev_dir, f)) else blob}evidence/stage-{nn}/{f}) | {_describe(f)} |"
+                for f in files]
         out.append("")
     else:
         out += [f"Brak zapisanych dowodów. Logi trafiają do `evidence/stage-{nn}/`, "

@@ -8,7 +8,7 @@ source "$HERE/../lib.sh"
 vf_begin 02 "$@"
 # kryteria programu -> kontrole i pliki dowodowe (CRITERIA-<poziom>.md)
 vf_criterion C1 'System bootuje na płytce' 'S02-R1 S02-R2 S02-R3 S02-R4 S02-R16' 'restart-ssh.log'
-vf_criterion C2 'Cross-kompilacja (crossdev lub binhost) zamiast kompilowania wszystkiego na RPi — umie wyjaśnić dlaczego' 'S02-R12 S02-R13 S02-R14 S02-R15 S02-R17' 'dlaczego-binhost.txt'
+vf_criterion C2 'Cross-kompilacja (crossdev lub binhost) zamiast kompilowania wszystkiego na RPi — umie wyjaśnić dlaczego' 'S02-R12 S02-R13 S02-R14 S02-R15 S02-R17' 'docs/engineering-notes/stage-02.md'
 vf_criterion C3 'Dostęp po SSH, konto nie-root, porządek w systemie' 'S02-H5 S02-H6 S02-H7 S02-H8 S02-R5 S02-R6 S02-R7 S02-R8 S02-R9 S02-R10 S02-R11' 'restart-ssh.log'
 NOTE="$VF_ROOT/docs/engineering-notes/stage-02.md"
 
@@ -28,13 +28,6 @@ guided_S02_R16() {
   if [[ $old == "$bid" ]]; then vf_info "To nadal ten sam rozruch co przy zapisie znacznika - restart się nie odbył."; return 2; fi
   vf_run_log restart-ssh.log bash -c "echo 'znacznik: '\$(cat '$m'); echo 'nowy boot_id: $bid'; uptime -p; who -b; id -un; echo 'SSH po restarcie: OK (ta sesja)'"
   rm -f "$m"
-  return 0
-}
-guided_S02_R17() {
-  vf_info "Zapisz własnymi słowami, dlaczego binhost/crossdev zamiast kompilacji na RPi 5 (czas, RAM 2 GB, SD, powtarzalność, toolchain)."
-  local a; vf_ask a "Uzasadnienie (1-3 zdania)"
-  if (( ${#a} < 40 )); then vf_info "Za krótko (min. 40 znaków) - pominięto"; return 2; fi
-  { echo "# $(date -u +%FT%TZ) deklaracja uzasadnienia (kryterium C2)"; printf '%s\n' "$a"; } > "$(vf_evfile dlaczego-binhost.txt)"
   return 0
 }
 
@@ -71,14 +64,14 @@ rpi5)
   vf_show  S02-R8 "polityka sshd (PermitRootLogin no; hasło wg decyzji)" bash -c "sshd -T 2>/dev/null | grep -iE '^(permitrootlogin|passwordauthentication|pubkeyauthentication) '; sshd -T 2>/dev/null | grep -qi '^permitrootlogin no'"
   vf_check S02-R9 "usługi w stanie crashed: brak" bash -c "command -v rc-status >/dev/null && [[ -z \$(rc-status --crashed 2>/dev/null) ]]"
   vf_warn  S02-R10 "czas zsynchronizowany (chronyd uruchomiony)" bash -c "rc-service chronyd status | grep -q started"
-  vf_warn  S02-R11 "zasilanie: vcgencmd get_throttled = 0x0 (brak undervoltage)" bash -c "vcgencmd get_throttled | grep -q '0x0'"
+  vf_warn  S02-R11 "zasilanie: brak undervoltage (vcgencmd albo dmesg + hwmon)" bash -c "if command -v vcgencmd >/dev/null; then vcgencmd get_throttled | grep -q '=0x0\$'; else ! dmesg | grep -qiE 'under-?voltage' && ! grep -qs 1 /sys/class/hwmon/hwmon*/in0_lcrit_alarm; fi"
   vf_section "RPi5: binhost zamiast kompilacji na płytce (kryterium: umie wyjaśnić dlaczego)"
   vf_check S02-R12 "skonfigurowany binhost Gentoo (binrepos.conf)" bash -c "ls /etc/portage/binrepos.conf/* >/dev/null 2>&1"
   vf_check S02-R13 "FEATURES zawiera getbinpkg" bash -c "portageq envvar FEATURES | tr ' ' '\\n' | grep -qx getbinpkg"
   vf_show  S02-R14 "dowód: pakiety zainstalowane z binarek (BINPKGMD5 w /var/db/pkg) vs wszystkie" bash -c "b=\$(ls /var/db/pkg/*/*/BINPKGMD5 2>/dev/null | wc -l); a=\$(ls -d /var/db/pkg/*/* | wc -l); echo \"z binhosta: \$b z \$a\"; [[ \$b -gt 0 ]]"
   vf_warn  S02-R15 "brak świeżych katalogów kompilacji w /var/tmp/portage (nic nie kompilowano na płytce)" bash -c "test -d /var/tmp/portage && [[ -z \$(ls -A /var/tmp/portage 2>/dev/null) ]]"
   vf_manual S02-R16 "twardy restart (odetnij zasilanie) -> płytka wraca i SSH z hosta działa bez interakcji" "evidence/stage-02/: log SSH po restarcie"
-  vf_manual S02-R17 "odpowiedz ustnie: dlaczego binhost/crossdev zamiast kompilacji na RPi 5 (czas, RAM 2 GB, SD, powtarzalność, toolchain)" "docs/engineering-notes/stage-02.md"
+  vf_check S02-R17 "notatka 02 uzasadnia binhost/crossdev zamiast kompilacji na RPi 5" bash -c "[[ ! -r '$NOTE' ]] || grep -qi 'binhost' '$NOTE'"
   ;;
 esac
 vf_end

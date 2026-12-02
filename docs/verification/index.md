@@ -9,8 +9,8 @@ Kryteria pochodzą z dokumentu *Program zadań – IoT / Embedded Security* (wer
 | Etap | Status | Najważniejszy dowód |
 |---|---|---|
 | [01 · Gentoo VM](stage-01.md) | <span class="lab-badge lab-badge--success">SUCCESS</span> | VM: PASS 14 / FAIL 0, własny kernel z EFI stub · [logi](../evidence/stage-01.md) |
-| [02 · Gentoo RPi5](stage-02.md) | <span class="lab-badge lab-badge--in-progress">IN PROGRESS</span> | brak logów z RPi5 |
-| [03 · Peryferia](stage-03.md) | <span class="lab-badge lab-badge--in-progress">IN PROGRESS</span> | brak logów z RPi5 |
+| [02 · Gentoo RPi5](stage-02.md) | <span class="lab-badge lab-badge--success">SUCCESS</span> | RPi5: PASS 15 / FAIL 0, binhost, SSH kluczem · [logi](../evidence/stage-02.md) |
+| [03 · Peryferia](stage-03.md) | <span class="lab-badge lab-badge--success">SUCCESS</span> | RPi5: 10 peryferiów, I2C przełączone przez DT · [logi](../evidence/stage-03.md) |
 | [04 · Yocto + TPM + TEE](stage-04.md) | <span class="lab-badge lab-badge--success">SUCCESS</span> | RPi5: PASS 11 / FAIL 0, PKCS#11 na TPM, xtest 0 błędów · [logi](../evidence/stage-04.md) |
 | [05 · LUKS + TPM](stage-05.md) | <span class="lab-badge lab-badge--success">SUCCESS</span> | RPi5: unlock / odmowa / recovery / re-seal · [logi](../evidence/stage-05.md) |
 | [06 · Signed OTA](stage-06.md) | <span class="lab-badge lab-badge--in-progress">IN PROGRESS</span> | HOST: PASS 10 / FAIL 0 · [logi](../evidence/stage-06.md) |

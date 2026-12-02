@@ -1,0 +1,12 @@
+1147c1147
+< 			count = <0x02>;
+---
+> 			count = <0x04>;
+1152c1152
+< 			rsts = <0x1020>;
+---
+> 			rsts = <0x20>;
+2563c2563
+< 					status = "okay";
+---
+> 					status = "disabled";

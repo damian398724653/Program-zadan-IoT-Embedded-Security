@@ -2,9 +2,11 @@
 stage: 2
 level: FOUNDATION
 group: Fundament
-state: in-progress
+state: success
 ---
 # 02 · Gentoo Linux na Raspberry Pi 5
+
+!!! success "SUCCESS · RPi5: PASS 15 / FAIL 0 · 332 z 341 pakietów z binhosta · [dowody](../evidence/stage-02.md)"
 
 !!! danger "Destrukcyjny instalator"
     `gentoo-rpi5-flash.sh` kasuje wskazane urządzenie blokowe i tworzy na nim partycje. Przed uruchomieniem sprawdź `lsblk -o NAME,SIZE,MODEL,TRAN`; pomyłka może skasować dysk hosta.
@@ -54,15 +56,10 @@ ip -br link
 
 Procedura i dowody: [Weryfikacja etapu 02](../verification/stage-02.md).
 
-- [ ] Skrypt instalacyjny ARM64, binhost, konto non-root i SSH są przygotowane.
-- [ ] Umiem wyjaśnić, **dlaczego** binhost/crossdev zamiast kompilowania wszystkiego na RPi (czas, RAM 2 GB, wear karty, powtarzalność) — zapisane w notatce etapu.
-- [ ] Gentoo faktycznie bootuje na fizycznym Raspberry Pi 5.
-- [ ] Zdalne SSH potwierdzone logiem; konto nie-root użyte do administracji przez sudo.
-- [ ] Logi z modelu płytki, wersji firmware/kernel i architektury zapisane w `evidence/stage-02/`.
-
-## Ograniczenia
-
-Nie ma w archiwum dowodu uruchomienia na fizycznym RPi5. Kompatybilność firmware, kernel, Wi-Fi i bootloadera należy zweryfikować na konkretnym modelu i nośniku.
+- [x] Gentoo bootuje na fizycznym Raspberry Pi 5 (aarch64, kernel `6.18.50-v8-16k+`); twardy restart z odcięciem zasilania: [restart-ssh.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-02/restart-ssh.log).
+- [x] Binhost zamiast kompilacji na płytce: `getbinpkg`, 332 z 341 pakietów z binhosta, brak katalogów kompilacji (S02-R12 … R15). Uzasadnienie w [notatce 02](../engineering-notes/stage-02.md#pytania-dlaczego-tak).
+- [x] SSH tylko kluczem, `PermitRootLogin no`, `PasswordAuthentication no`, root zablokowany, konto nie-root w `wheel` (S02-R5 … R8).
+- [x] Porządek w systemie: brak usług w stanie crashed, chronyd, brak undervoltage ([zasilanie.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-02/zasilanie.log)).
 
 <!-- stage-evidence -->
 

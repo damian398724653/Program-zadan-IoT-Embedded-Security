@@ -300,22 +300,24 @@ echo "Data: $(date -Is)"; uname -a
 echo "Model: $(tr -d '\0' < /proc/device-tree/model 2>/dev/null)"
 echo "Kernel cmdline: $(cat /proc/cmdline)"
 
-sec "ETHERNET (eth0)"
-if ip link show eth0 >/dev/null 2>&1; then
-  ip -br addr show eth0 | ind
-  ethtool eth0 2>/dev/null | grep -E 'Speed|Duplex|Link detected' | ind
-  if ethtool eth0 2>/dev/null | grep -q 'Link detected: yes'; then
-    ping -c2 -W2 -I eth0 1.1.1.1 >/dev/null 2>&1 && pass "eth0: link + ping 1.1.1.1" || pass "eth0: link up (brak internetu?)"
-  else fail "eth0: brak linku (kabel?)"; fi
-  drvmap /sys/class/net/eth0/device
-else fail "brak interfejsu eth0"; fi
+# interfejs przewodowy: eth0 (net.ifnames=0) albo end0/enp* (nazwy przewidywalne)
+ETH=""; for i in /sys/class/net/*; do [[ -e $i/device && ! -d $i/wireless ]] && { ETH="${i##*/}"; break; }; done
+sec "ETHERNET (${ETH:-brak})"
+if [[ -n $ETH ]]; then
+  ip -br addr show "$ETH" | ind
+  ethtool "$ETH" 2>/dev/null | grep -E 'Speed|Duplex|Link detected' | ind
+  if ethtool "$ETH" 2>/dev/null | grep -q 'Link detected: yes'; then
+    ping -c2 -W2 -I "$ETH" 1.1.1.1 >/dev/null 2>&1 && pass "Ethernet $ETH: link + ping 1.1.1.1" || pass "Ethernet $ETH: link up (brak internetu?)"
+  else fail "Ethernet $ETH: brak linku (kabel?)"; fi
+  drvmap "/sys/class/net/$ETH/device"
+else fail "Ethernet: brak interfejsu przewodowego"; fi
 
 sec "WIFI (wlan0) 2.4 / 5 GHz"
 if ip link show wlan0 >/dev/null 2>&1; then
   ip link set wlan0 up 2>/dev/null
   iw dev wlan0 info | ind
   iw dev wlan0 link | ind
-  SCAN="$(iw dev wlan0 scan 2>/dev/null | grep -E '^\s*freq:' | awk '{print int($2)}')"
+  SCAN="$(for _ in 1 2 3; do iw dev wlan0 scan 2>/dev/null | grep -E '^\s*freq:' | awk '{print int($2)}'; sleep 1; done)"  # 3 skany: sieci 5 GHz (DFS) ogłaszają się rzadziej
   N24=$(echo "$SCAN" | awk '$1<3000' | wc -l); N5=$(echo "$SCAN" | awk '$1>4900' | wc -l)
   echo "      sieci widoczne: 2.4GHz=$N24  5GHz=$N5"
   ((N24>0)) && pass "WiFi 2.4 GHz" || fail "WiFi 2.4 GHz (brak sieci w skanie)"
@@ -340,11 +342,12 @@ gpiodetect | grep -q . && pass "GPIO: gpiochip dostępny" || fail "GPIO"
 
 sec "I2C"
 ls /dev/i2c-* 2>/dev/null | ind
-if ls /dev/i2c-* >/dev/null 2>&1; then
-  i2cdetect -l | ind
-  for b in $(ls /dev/i2c-* | sed 's#.*/i2c-##'); do echo "   --- bus $b"; i2cdetect -y "$b" 2>&1 | ind; done
-  pass "I2C: magistrala(e) dostępna(e)"
-else fail "I2C wyłączone (dtparam=i2c_arm=on w config.txt)"; fi
+i2cdetect -l 2>/dev/null | ind
+# i2c-1 = magistrala na złączu GPIO (GPIO2/3, dtparam=i2c_arm); pozostałe (np. i2c-13/14) to DDC HDMI
+if [[ -e /dev/i2c-1 ]]; then
+  i2cdetect -y 1 2>&1 | ind
+  pass "I2C: magistrala i2c-1 (GPIO2/3) dostępna"
+else fail "I2C: brak i2c-1 (dtparam=i2c_arm=on w config.txt, moduł i2c-dev)"; fi
 
 sec "SPI"
 ls /dev/spidev* 2>/dev/null | ind

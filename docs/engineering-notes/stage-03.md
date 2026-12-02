@@ -25,7 +25,7 @@ Wykazać, że każde peryferium RPi5 (Ethernet, WiFi 2,4/5 GHz, USB, PCIe, GPIO,
 
 ## Weryfikacja i dowody
 
-Logi `verify.sh rpi5` oraz dowody funkcjonalne i fazy przełączania: `evidence/stage-03/`. Procedura: [Weryfikacja etapu 03](../verification/stage-03.md).
+Logi i fazy przełączania: [Dowody · etap 03](../evidence/stage-03.md). Na RPi5 `/dev/i2c-13` i `/dev/i2c-14` to magistrale DDC HDMI i istnieją zawsze; magistrala na złączu GPIO to `/dev/i2c-1`, więc test przełączania sprawdza właśnie ją.
 
 ## Demo (30 min)
 

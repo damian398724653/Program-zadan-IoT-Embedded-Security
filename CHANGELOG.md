@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-02: etapy 02 i 03 zaliczone
+
+- Logi z Raspberry Pi 5: etap 02 (PASS 15, binhost, SSH kluczem, twardy restart), etap 03 (10 peryferiów, I2C wyłączone i włączone przez DT). MAC i numer seryjny zamaskowane.
+- `toggle-test.sh`: I2C sprawdzane przez `/dev/i2c-1` (wcześniej każda magistrala `/dev/i2c-*`, w tym DDC HDMI, dawała fałszywy FAIL).
+- `peripherals-test.sh` (w `gentoo-rpi5-flash.sh`): wykrywa interfejs przewodowy (`eth0`/`end0`/`enp*`), I2C po `i2c-1`, 3 skany WiFi dla 5 GHz.
+- Etap 02: S02-R11 działa bez `vcgencmd`; S02-R17 sprawdza notatkę zamiast prosić o wpisanie tekstu.
+
 ## 2026-12-01: etapy 01, 04, 05 zaliczone
 
 - Status **SUCCESS** dla etapów 01 (Gentoo VM), 04 (Yocto + measured boot + OP-TEE + PKCS#11) i 05 (LUKS + TPM sealing). Kryteria są odhaczone i podlinkowane do logów.

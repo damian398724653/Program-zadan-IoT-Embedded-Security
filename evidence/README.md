@@ -5,8 +5,8 @@ Surowe logi z przebiegów `verification/stage-NN/verify.sh` i `lab-verify` oraz 
 | Etap | Status | Poziom | Wynik | Pliki |
 |---|---|---|---|---|
 | 01 · Gentoo VM | **SUCCESS** | VM | PASS 14 · FAIL 0 | [stage-01/](stage-01/) |
-| 02 · Gentoo RPi5 | IN PROGRESS | — | brak logów | — |
-| 03 · Peryferia | IN PROGRESS | — | brak logów | — |
+| 02 · Gentoo RPi5 | **SUCCESS** | RPi5 | PASS 15 · FAIL 0 | [stage-02/](stage-02/) |
+| 03 · Peryferia | **SUCCESS** | RPi5 | PASS 14 · FAIL 0 | [stage-03/](stage-03/) |
 | 04 · Yocto + TPM + TEE | **SUCCESS** | RPi5 + TPM, QEMU ARMv8 | PASS 11 · FAIL 0, xtest 0 błędów | [stage-04/](stage-04/) |
 | 05 · LUKS + TPM | **SUCCESS** | RPi5 + TPM, HOST (swtpm) | PASS 12 · FAIL 0 / PASS 16 · FAIL 0 | [stage-05/](stage-05/) |
 | 06 · Signed OTA | IN PROGRESS | HOST | PASS 10 · FAIL 0 | [stage-06/](stage-06/) |
@@ -23,7 +23,7 @@ Surowe logi z przebiegów `verification/stage-NN/verify.sh` i `lab-verify` oraz 
 
 ## Zasady
 
-- Daty `2025-06-26` w logach z RPi5 pochodzą z niezsynchronizowanego zegara urządzenia (RPi5 bez RTC i bez NTP w chwili testu).
+- Daty `2025-06-26` i `1970-01-01` w logach z RPi5 pochodzą z niezsynchronizowanego zegara urządzenia (RPi5 bez RTC, przed synchronizacją NTP).
 - Z logów usunięto kody kolorów ANSI. Nazwę użytkownika komputera docelowego `scp` zastąpiono `<user>`.
 - Przed commitem nowego logu przejrzyj go: PIN-y, hasła, klucze, publiczne IP, numery seryjne. `scripts/collect-evidence.sh` maskuje MAC i numery seryjne, a `make secrets` sprawdza klucze i tokeny.
 - Zrzuty ekranu wrzucaj do `docs/evidence/stage-NN/`. Pojawią się automatycznie na stronie etapu.

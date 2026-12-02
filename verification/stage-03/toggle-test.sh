@@ -13,7 +13,7 @@ TOGGLE=/usr/local/sbin/periph-toggle.sh
 
 present() { # zwraca 0, gdy peryferium jest widoczne w systemie
   case "$1" in
-    i2c)   ls /dev/i2c-* >/dev/null 2>&1 ;;
+    i2c)   test -e /dev/i2c-1 ;;   # i2c-1 = GPIO2/3 (i2c_arm); i2c-13/14 to DDC HDMI i są zawsze
     spi)   ls /dev/spidev* >/dev/null 2>&1 ;;
     bt)    ls /sys/class/bluetooth/hci* >/dev/null 2>&1 ;;
     wifi)  ip link show wlan0 >/dev/null 2>&1 ;;

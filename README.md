@@ -26,8 +26,8 @@ Statusy: `SUCCESS` · `IN PROGRESS` · `NOT STARTED`. Źródło prawdy: pole `st
 | Etap | Zakres | Status | Dowód |
 |---|---|---|---|
 | 01 | Gentoo na VM, własny kernel | ✅ `SUCCESS` | VM: PASS 14 / FAIL 0 · [`evidence/stage-01`](evidence/stage-01/) |
-| 02 | Gentoo na Raspberry Pi 5 | ⏳ `IN PROGRESS` | skrypt gotowy, brak logów z RPi5 |
-| 03 | Peryferia RPi5 | ⏳ `IN PROGRESS` | procedura gotowa, brak logów |
+| 02 | Gentoo na Raspberry Pi 5 | ✅ `SUCCESS` | RPi5: PASS 15 / FAIL 0, binhost · [`evidence/stage-02`](evidence/stage-02/) |
+| 03 | Peryferia RPi5 | ✅ `SUCCESS` | 10 peryferiów, I2C przełączone przez DT · [`evidence/stage-03`](evidence/stage-03/) |
 | 04 | Yocto + measured boot (TPM) + OP-TEE + PKCS#11 | ✅ `SUCCESS` | RPi5 + TPM: PASS 11 / FAIL 0; xtest 0 błędów · [`evidence/stage-04`](evidence/stage-04/) |
 | 05 | LUKS2 + TPM sealing | ✅ `SUCCESS` | RPi5: unlock / odmowa / recovery / re-seal · [`evidence/stage-05`](evidence/stage-05/) |
 | 06 | Podpisane OTA (SWUpdate, A/B) | ⏳ `IN PROGRESS` | HOST: PASS 10 / FAIL 0; brak testu na sprzęcie |

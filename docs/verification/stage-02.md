@@ -1,5 +1,8 @@
 # Weryfikacja 02 · Gentoo na Raspberry Pi 5
 
+!!! success "Wynik: SUCCESS · RPi5 PASS 15 / FAIL 0"
+    [Dowody · etap 02](../evidence/stage-02.md)
+
 ## Plan testów
 
 Firmware, DT i kernel są specyficzne dla płytki, więc od razu RPi5. QEMU nie jest tu wiarygodny.
@@ -44,13 +47,13 @@ Firmware, DT i kernel są specyficzne dla płytki, więc od razu RPi5. QEMU nie 
     | S02-R8 | Polityka sshd | `sshd -T \| grep -iE 'permitrootlogin\|passwordauth\|pubkey'` | `permitrootlogin no` |
     | S02-R9 | Brak padniętych usług | `rc-status --crashed` | pusto |
     | S02-R10 | Czas | `rc-service chronyd status` | started (WARN) |
-    | S02-R11 | Zasilanie | `vcgencmd get_throttled` | `0x0` (WARN; `0x50005` = undervoltage) |
+    | S02-R11 | Zasilanie | `vcgencmd get_throttled`, a bez niego `dmesg` + `hwmon in0_lcrit_alarm` | brak undervoltage (WARN) |
     | S02-R12 | Binhost skonfigurowany | `ls /etc/portage/binrepos.conf/` | plik z binhostem |
     | S02-R13 | `getbinpkg` aktywne | `portageq envvar FEATURES` | zawiera `getbinpkg` |
     | S02-R14 | **Dowód, że nie kompilowano na płytce** | liczba pakietów z `BINPKGMD5` w `/var/db/pkg` | „z binhosta: N z M", N > 0 |
     | S02-R15 | Brak śladów kompilacji | `ls /var/tmp/portage` | puste (WARN) |
     | S02-R16 | Zimny restart | odetnij zasilanie, włącz | SSH z hosta wraca bez interakcji — zapisz log |
-    | S02-R17 | Wyjaśnienie „dlaczego" | ustnie / w notatce | [Notatka → Pytania](../engineering-notes/stage-02.md#pytania-dlaczego-tak) |
+    | S02-R17 | Wyjaśnienie „dlaczego" | automat: uzasadnienie binhost w notatce; na demo ustnie | [Notatka → Pytania](../engineering-notes/stage-02.md#pytania-dlaczego-tak) |
 
     !!! note "Jak zrozumieć S02-R14"
         Portage zapisuje `BINPKGMD5` dla pakietów zainstalowanych z binarki. Stosunek N do M to namacalny dowód „binhost zamiast kompilacji na RPi". Pakiety zbudowane lokalnie (np. własny kernel) tego pliku nie mają — to normalne.

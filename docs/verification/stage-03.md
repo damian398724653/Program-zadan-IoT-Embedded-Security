@@ -1,5 +1,8 @@
 # Weryfikacja 03 · Obsługa wszystkich peryferiów
 
+!!! success "Wynik: SUCCESS · RPi5 PASS 14 / FAIL 0 · I2C przełączone przez DT"
+    [Dowody · etap 03](../evidence/stage-03.md)
+
 ## Plan testów
 
 Peryferia istnieją tylko na płytce — od razu RPi5, host tylko analizuje raport.

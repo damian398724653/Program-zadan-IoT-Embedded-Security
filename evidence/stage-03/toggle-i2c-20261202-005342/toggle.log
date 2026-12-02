@@ -1,0 +1,22 @@
+[00:53:42] FAZA 0: stan wyjściowy
+[00:53:42] peryferium 'i2c' WIDOCZNE (oczekiwane przed wyłączeniem)
+present(i2c)=yes
+OK: i2c -> off w /boot/config.txt (kopia: /boot/config.txt.bak.*). Zrób reboot, potem: peripherals-test.sh
+[00:53:42] ZRESTARTUJ teraz (sudo reboot), potem: sudo bash /home/gentoo/Program-zadan-IoT-Embedded-Security/verification/stage-03/toggle-test.sh continue
+[00:56:30] FAZA 1: po wyłączeniu przez DT
+present(i2c)=yes
+[00:56:31] FAIL: 'i2c' nadal widoczne po wyłączeniu (czy wykonano pełny restart?)
+[00:58:51] FAZA 1: po wyłączeniu przez DT
+present(i2c)=yes
+[00:58:51] FAIL: 'i2c' nadal widoczne po wyłączeniu (czy wykonano pełny restart?)
+[01:00:46] FAZA 1: po wyłączeniu przez DT
+present(i2c)=no
+[01:00:46] PASS: 'i2c' zniknęło po zmianie konfiguracji DT
+[01:00:46] diff DT: 6 linii różnicy -> dt-before-vs-off.diff
+OK: i2c -> on w /boot/config.txt (kopia: /boot/config.txt.bak.*). Zrób reboot, potem: peripherals-test.sh
+[01:00:46] ZRESTARTUJ ponownie, potem: sudo bash verification/stage-03/toggle-test.sh continue
+[01:01:29] FAZA 2: po ponownym włączeniu
+present(i2c)=yes
+[01:01:29] PASS: 'i2c' znów widoczne - cykl wyłącz/włącz zakończony
+[01:01:29] diff DT: 4 linii -> dt-off-vs-on.diff
+[01:01:31] GOTOWE. Dowód: /home/gentoo/Program-zadan-IoT-Embedded-Security/evidence/stage-03/toggle-i2c-20261202-005342 (dołącz do evidence, opisz w notatce)

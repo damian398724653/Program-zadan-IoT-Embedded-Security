@@ -1,0 +1,2 @@
+# 2026-12-02T00:46:03Z deklaracja uzasadnienia (kryterium C2)
+RPi5 ma 2 GB RAM i wolną kartę SD, więc kompilacja na płytce trwałaby godziny i zużywała kartę. Binhost buduje pakiety raz na mocnym PC, powtarzalnie i tym samym toolchainem, a płytka tylko je instaluje (332 z 341 pakietów z binhosta

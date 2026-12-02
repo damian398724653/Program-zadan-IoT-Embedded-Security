@@ -1,0 +1,61 @@
+STAGE 02 · poziom: RPI5
+Data (UTC): 1970-01-01T00:00:34Z
+Przejrzyj log przed commitem (adresy IP, nazwy hostów).
+   Adres SSH płytki (użytkownik@ip, np. gentoo@192.168.50.2) - do sprawdzenia SSH, konta nie-root, braku roota (Enter = pomiń): 
+== RPi5: platforma i system ==
+PASS   S02-R1   model z Device Tree: Raspberry Pi 5
+PASS   S02-R2   userland ARM64 (uname -m = aarch64)
+           | Linux rpi5-gentoo 6.18.50-v8-16k+ #2004 SMP PREEMPT Fri Sep 11 10:39:12 BST 2026 aarch64 GNU/Linux
+PASS   S02-R3   Gentoo (/etc/gentoo-release)
+PASS   S02-R4   kernel RPi i cmdline (log do evidence)
+           | 6.18.50-v8-16k+
+           | reboot=w coherent_pool=1M 8250.nr_uarts=1 pci=pcie_bus_safe cgroup_disable=memory numa_policy=interleave nvme.max_host_mem_size_mb=32  numa=fake=4 system_heap.max_order=0 iommu_dma_numa_policy=interleave smsc95xx.macaddr=XX:XX:XX:XX:XX:XX vc_mem.mem_base=0x3fc00000 vc_mem.mem_size=0x40000000  console=ttyAMA0,115200 console=tty1 root=PARTUUID=54e0042e-02 rootfstype=ext4 rootwait fsck.repair=yes cfg80211.ieee80211_regdom=PL net.ifnames=0
+
+== RPi5: konto, SSH, porządek ==
+PASS   S02-R5   istnieje konto nie-root (UID>=1000) w grupie wheel
+PASS   S02-R6   konto root zablokowane (passwd -S = L)
+PASS   S02-R7   sshd działa (OpenRC)
+PASS   S02-R8   polityka sshd (PermitRootLogin no; hasło wg decyzji)
+           | PermitRootLogin no
+           | PubkeyAuthentication yes
+           | PasswordAuthentication no
+PASS   S02-R9   usługi w stanie crashed: brak
+PASS   S02-R10  czas zsynchronizowany (chronyd uruchomiony)
+WARN   S02-R11  zasilanie: vcgencmd get_throttled = 0x0 (brak undervoltage)
+           | bash: linia 1: vcgencmd: nie znaleziono polecenia
+
+== RPi5: binhost zamiast kompilacji na płytce (kryterium: umie wyjaśnić dlaczego) ==
+PASS   S02-R12  skonfigurowany binhost Gentoo (binrepos.conf)
+PASS   S02-R13  FEATURES zawiera getbinpkg
+PASS   S02-R14  dowód: pakiety zainstalowane z binarek (BINPKGMD5 w /var/db/pkg) vs wszystkie
+           | z binhosta: 332 z 341
+PASS   S02-R15  brak świeżych katalogów kompilacji w /var/tmp/portage (nic nie kompilowano na płytce)
+
+GUIDED S02-R16  twardy restart (odetnij zasilanie) -> płytka wraca i SSH z hosta działa bez interakcji
+znacznik: 2026-12-02T00:39:34Z 33e6d469-2c6f-4fb0-8f9a-c20da0a60ff5
+nowy boot_id: 9e0ad979-1ae9-40a7-9a94-fc8bd53698e2
+up 0 minute
+         start systemu 1970-01-01 01:00
+root
+SSH po restarcie: OK (ta sesja)
+PASS   S02-R16  (tryb prowadzony) twardy restart (odetnij zasilanie) -> płytka wraca i SSH z hosta działa bez interakcji
+
+GUIDED S02-R17  odpowiedz ustnie: dlaczego binhost/crossdev zamiast kompilacji na RPi 5 (czas, RAM 2 GB, SD, powtarzalność, toolchain)
+   Zapisz własnymi słowami, dlaczego binhost/crossdev zamiast kompilacji na RPi 5 (czas, RAM 2 GB, SD, powtarzalność, toolchain).
+   Uzasadnienie (1-3 zdania):    Za krótko (min. 40 znaków) - pominięto
+MANUAL S02-R17  odpowiedz ustnie: dlaczego binhost/crossdev zamiast kompilacji na RPi 5 (czas, RAM 2 GB, SD, powtarzalność, toolchain)
+           -> dowód: docs/engineering-notes/stage-02.md
+
+== PODSUMOWANIE · etap 02 · RPI5 ==
+PASS=15  FAIL=0  WARN=1  MANUAL=1  SKIP=0
+
+Do wykonania ręcznie (etap NIE jest zamknięty, dopóki nie zapiszesz dowodów):
+  - S02-R17 odpowiedz ustnie: dlaczego binhost/crossdev zamiast kompilacji na RPi 5 (czas, RAM 2 GB, SD, powtarzalność, toolchain)
+
+WYNIK: AUTOMATY OK, ale są kroki ręczne/ostrzeżenia - to NIE jest zaliczenie etapu.
+Log: evidence/stage-02/verify-rpi5-19700101-000034.log
+   dowody wg kryteriów: evidence/stage-02/CRITERIA-rpi5.md
+   stan wszystkich etapów: bash verification/status.sh
+
+(Dla Developerów) Zgrać dowody z /home/gentoo/Program-zadan-IoT-Embedded-Security/evidence/stage-02 na PC przez scp?
+   Zgrać teraz? [t/N] 

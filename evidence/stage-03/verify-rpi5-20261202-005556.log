@@ -1,0 +1,124 @@
+STAGE 03 · poziom: RPI5
+Data (UTC): 2026-12-02T00:55:56Z
+Przejrzyj log przed commitem (adresy IP, nazwy hostów).
+   Adres SSH płytki (użytkownik@ip) - tylko dla poziomu host (pobranie raportu) (Enter = pomiń): 
+== RPi5: test wszystkich peryferiów (peripherals-test.sh) ==
+PASS   S03-R0   narzędzie testowe zainstalowane przez instalator
+PASS   S03-R1   Ethernet 1 Gb/s: link + test sieci
+PASS   S03-R2   WiFi 2.4 GHz: skan widzi sieci
+PASS   S03-R3   WiFi 5 GHz: skan widzi sieci
+PASS   S03-R4   USB: kontrolery/huby widoczne
+PASS   S03-R5   PCIe: RP1 widoczny
+PASS   S03-R6   GPIO: gpiochip dostępny
+PASS   S03-R7   I2C: magistrala dostępna
+PASS   S03-R8   SPI: spidev obecny
+PASS   S03-R9   Audio HDMI: karta dźwiękowa
+PASS   S03-R10  HDMI: wyjścia DRM (vc4)
+PASS   S03-R11  ≥2 peryferia z nazwą sterownika ORAZ węzłem DT w raporcie (kryterium 'rozumie sterownik i DT')
+PASS   S03-R12  mapowanie sterownik / DT (do omówienia na demo)
+           | ################ ETHERNET (eth0) ################
+           |    sterownik: macb
+           |    DT node : /axi/pcie@1000120000/rp1/ethernet@100000
+           |    compat  : raspberrypi,rp1-gem cdns,macb 
+           | ################ WIFI (wlan0) 2.4 / 5 GHz ################
+           |    sterownik: brcmfmac
+           |    DT node : /axi/mmc@1100000/wifi@1
+           |    compat  : brcm,bcm4329-fmac 
+           | ################ USB ################
+           |    sterownik: xhci-hcd
+           | ################ PCIe (RP1 + złącze PCIe x1) ################
+           | ################ GPIO ################
+           | ################ I2C ################
+           | ################ SPI ################
+           | ################ AUDIO / HDMI ################
+           | ################ ZAŁADOWANE MODUŁY (wybrane) ################
+
+== RPi5: ostrzeżenia kernela ==
+WARN   S03-R13  dmesg bez undervoltage/timeout/fail
+           | [    0.851553] check access for rdinit=/init failed: -2, ignoring
+           | [    2.102640] brcmfmac mmc1:0001:1: Direct firmware load for brcm/brcmfmac43455-sdio.raspberrypi,5-model-b.bin failed with error -2
+
+== Przełączenie peryferium przez Device Tree (bez raspi-config) ==
+
+GUIDED S03-R14  sudo bash verification/stage-03/toggle-test.sh start i2c  (3 fazy: off -> reboot -> on -> reboot)
+   Wykryto rozpoczęty test (faza po restarcie) - kontynuuję.
+   Kontynuować test przełączania? [t/N] [00:56:30] FAZA 1: po wyłączeniu przez DT
+[00:56:31] FAIL: 'i2c' nadal widoczne po wyłączeniu (czy wykonano pełny restart?)
+   Następna faza: sudo reboot, potem znów lab/verify 03 rpi5 --guided.
+MANUAL S03-R14  sudo bash verification/stage-03/toggle-test.sh start i2c  (3 fazy: off -> reboot -> on -> reboot)
+           -> dowód: evidence/stage-03/toggle-i2c-*.log (zawiera diff DT przed/po)
+
+GUIDED S03-R15  dowód funkcjonalny wzmocniony: dysk NVMe na PCIe, pętla GPIO, loopback SPI, pendrive USB, audio/HDMI (docs/verification/stage-03.md)
+   Dowody funkcjonalne tylko do odczytu. Dla każdego peryferium odpowiedz t/N (pomiń to, czego nie masz podłączone).
+   PCIe / NVMe (lspci, odczyt 64 MiB)? [t/N]    USB (lsusb -t, urządzenia blokowe)? [t/N] ## USB (lsusb -t, urządzenia blokowe) (00:57:08)
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/2p, 480M
+    |__ Port 002: Dev 002, If 0, Class=Human Interface Device, Driver=usbhid, 1.5M
+    |__ Port 002: Dev 002, If 1, Class=Human Interface Device, Driver=usbhid, 1.5M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 5000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/2p, 480M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 5000M
+    |__ Port 001: Dev 002, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
+NAME HCTL       TYPE VENDOR   MODEL             REV SERIAL TRAN
+sda  0:0:0:0    disk          USB DISK 3.0     PMAP        usb
+
+   GPIO (gpiodetect, gpioinfo)? [t/N] ## GPIO (gpiodetect, gpioinfo) (00:57:12)
+gpiochip0 [pinctrl-rp1] (54 lines)
+gpiochip10 [gpio-brcmstb@107d508500] (32 lines)
+gpiochip11 [gpio-brcmstb@107d517c00] (15 lines)
+gpiochip12 [gpio-brcmstb@107d517c20] (6 lines)
+gpiochip13 [gpio-brcmstb@107d508520] (4 lines)
+gpiochip0 - 54 lines:
+	line   0:	"ID_SDA"        	input
+	line   1:	"ID_SCL"        	input
+	line   2:	"GPIO2"         	input
+	line   3:	"GPIO3"         	input
+	line   4:	"GPIO4"         	input
+	line   5:	"GPIO5"         	input
+	line   6:	"GPIO6"         	input
+	line   7:	"GPIO7"         	output active-low consumer="spi0 CS1"
+	line   8:	"GPIO8"         	output active-low consumer="spi0 CS0"
+	line   9:	"GPIO9"         	input consumer="kernel"
+	line  10:	"GPIO10"        	input consumer="kernel"
+	line  11:	"GPIO11"        	input consumer="kernel"
+	line  12:	"GPIO12"        	input
+	line  13:	"GPIO13"        	input
+	line  14:	"GPIO14"        	input consumer="kernel"
+	line  15:	"GPIO15"        	input consumer="kernel"
+	line  16:	"GPIO16"        	input
+	line  17:	"GPIO17"        	input
+	line  18:	"GPIO18"        	input
+
+   I2C (i2cdetect na magistrali 1)? [t/N]    SPI (węzły spidev)? [t/N] ## SPI (węzły spidev) (00:57:18)
+crw-rw---- 1 root spi 153, 0 12-02 01:55 /dev/spidev0.0
+crw-rw---- 1 root spi 153, 1 12-02 01:55 /dev/spidev0.1
+crw-rw---- 1 root spi 153, 2 12-02 01:55 /dev/spidev10.0
+
+   Audio (aplay -l)? [t/N] ## Audio (aplay -l) (00:57:22)
+**** List of PLAYBACK Hardware Devices ****
+card 0: vc4hdmi0 [vc4-hdmi-0], device 0: MAI PCM i2s-hifi-0 [MAI PCM i2s-hifi-0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 1: vc4hdmi1 [vc4-hdmi-1], device 0: MAI PCM i2s-hifi-0 [MAI PCM i2s-hifi-0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+
+   HDMI (stan wyjść DRM)? [t/N] ## HDMI (stan wyjść DRM) (00:57:24)
+/sys/class/drm/card1-HDMI-A-1: disconnected
+/sys/class/drm/card1-HDMI-A-2: connected
+
+   Zapisano: /home/gentoo/Program-zadan-IoT-Embedded-Security/evidence/stage-03/functional-proof.log (dołącz do kryterium C1)
+PASS   S03-R15  (tryb prowadzony) dowód funkcjonalny wzmocniony: dysk NVMe na PCIe, pętla GPIO, loopback SPI, pendrive USB, audio/HDMI (docs/verification/stage-03.md)
+
+== PODSUMOWANIE · etap 03 · RPI5 ==
+PASS=14  FAIL=0  WARN=1  MANUAL=1  SKIP=0
+
+Do wykonania ręcznie (etap NIE jest zamknięty, dopóki nie zapiszesz dowodów):
+  - S03-R14 sudo bash verification/stage-03/toggle-test.sh start i2c  (3 fazy: off -> reboot -> on -> reboot)
+
+WYNIK: AUTOMATY OK, ale są kroki ręczne/ostrzeżenia - to NIE jest zaliczenie etapu.
+Log: evidence/stage-03/verify-rpi5-20261202-005556.log
+   dowody wg kryteriów: evidence/stage-03/CRITERIA-rpi5.md
+   stan wszystkich etapów: bash verification/status.sh
+
+(Dla Developerów) Zgrać dowody z /home/gentoo/Program-zadan-IoT-Embedded-Security/evidence/stage-03 na PC przez scp?
+   Zgrać teraz? [t/N]    pominięto (zgrasz później: lab-verify --export)

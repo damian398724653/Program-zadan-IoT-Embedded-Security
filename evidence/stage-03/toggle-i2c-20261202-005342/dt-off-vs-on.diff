@@ -1,0 +1,8 @@
+1147c1147
+< 			count = <0x04>;
+---
+> 			count = <0x05>;
+2563c2563
+< 					status = "disabled";
+---
+> 					status = "okay";

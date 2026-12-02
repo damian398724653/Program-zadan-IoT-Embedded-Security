@@ -1,0 +1,10 @@
+/boot/config.txt:arm_64bit=1
+/boot/config.txt:kernel=kernel_2712.img
+/boot/config.txt:enable_uart=1
+/boot/config.txt:disable_splash=1
+/boot/config.txt:dtoverlay=vc4-kms-v3d
+/boot/config.txt:max_framebuffers=2
+/boot/config.txt:dtparam=spi=on
+/boot/config.txt:dtparam=pciex1
+/boot/config.txt:dtparam=audio=on
+/boot/config.txt:dtparam=i2c_arm=off

@@ -128,6 +128,8 @@ nav:
   - "Dowody":
       - evidence/index.md
       - "01 · Gentoo VM": evidence/stage-01.md
+      - "02 · Gentoo RPi": evidence/stage-02.md
+      - "03 · Peripherals": evidence/stage-03.md
       - "04 · Yocto & Secure Boot": evidence/stage-04.md
       - "05 · LUKS & TPM": evidence/stage-05.md
       - "06 · Signed OTA": evidence/stage-06.md

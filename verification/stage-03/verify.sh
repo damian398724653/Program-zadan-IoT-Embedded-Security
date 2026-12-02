@@ -58,7 +58,7 @@ guided_S03_R15() {
 report_checks() { # <plik> <litera poziomu H|R>
   local f="$1" L="$2"
   rp() { grep -qE "^\[PASS\] $1" "$f"; }
-  vf_check "S03-${L}1"  "Ethernet 1 Gb/s: link + test sieci"        rp 'eth0'
+  vf_check "S03-${L}1"  "Ethernet 1 Gb/s: link + test sieci"        rp '(Ethernet|eth0)'
   vf_check "S03-${L}2"  "WiFi 2.4 GHz: skan widzi sieci"            rp 'WiFi 2.4'
   vf_check "S03-${L}3"  "WiFi 5 GHz: skan widzi sieci"              rp 'WiFi 5 GHz'
   vf_check "S03-${L}4"  "USB: kontrolery/huby widoczne"             rp 'USB'

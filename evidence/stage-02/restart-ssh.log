@@ -1,0 +1,7 @@
+# 1970-01-01T00:00:39Z  bash -c echo 'znacznik: '$(cat '/home/gentoo/Program-zadan-IoT-Embedded-Security/evidence/stage-02/.restart-marker'); echo 'nowy boot_id: 9e0ad979-1ae9-40a7-9a94-fc8bd53698e2'; uptime -p; who -b; id -un; echo 'SSH po restarcie: OK (ta sesja)'
+znacznik: 2026-12-02T00:39:34Z 33e6d469-2c6f-4fb0-8f9a-c20da0a60ff5
+nowy boot_id: 9e0ad979-1ae9-40a7-9a94-fc8bd53698e2
+up 0 minute
+         start systemu 1970-01-01 01:00
+root
+SSH po restarcie: OK (ta sesja)
