@@ -400,20 +400,15 @@ html { scroll-padding-top: 6rem; scroll-behavior: smooth; }
 .lab-progress__bar { height: 1.15rem; border-radius: 3px; position: relative; box-shadow: inset 0 0 0 1px rgba(133, 139, 149, .2); }
 @keyframes bar-grow { to { width: var(--w); } }
 .lab-progress__bar .s { background: linear-gradient(90deg, #1fae78, #3ddc97); }
-/* wypełnienie stoi na 27%, a w środku płynie niebieski blask (bez ruchu poza wypełnieniem) */
+/* IN PROGRESS: spokojne, ukośne paski przesuwające się w miejscu (bez rozbłysku) */
 .lab-progress__bar .p {
-  position: relative; overflow: hidden;
-  background: linear-gradient(90deg, #12777a, #20c7c9, #7ff3f5, #20c7c9, #12777a);
-  background-size: 300% 100%;
-  animation: bar-reveal 1.4s cubic-bezier(.2, .8, .2, 1) .1s backwards, bar-flow 3.4s linear infinite;
+  background-color: #1a9fa1;
+  background-image: linear-gradient(45deg, rgba(255, 255, 255, .13) 25%, transparent 25%, transparent 50%,
+                    rgba(255, 255, 255, .13) 50%, rgba(255, 255, 255, .13) 75%, transparent 75%, transparent);
+  background-size: 1rem 1rem;
+  animation: bar-reveal 1.2s cubic-bezier(.2, .8, .2, 1) .1s backwards, bar-stripes 1.6s linear infinite;
 }
-.lab-progress__bar .p::after {
-  content: ""; position: absolute; top: 0; bottom: 0; width: 38%; left: -40%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
-  animation: bar-run 2.4s ease-in-out 1.8s infinite;
-}
-@keyframes bar-flow { to { background-position: -300% 0; } }
-@keyframes bar-run { to { left: 105%; } }
+@keyframes bar-stripes { to { background-position: 1rem 0; } }
 
 /* plakietka IN PROGRESS: pulsująca kropka */
 .lab-badge--in-progress::before {
@@ -482,10 +477,6 @@ html { scroll-padding-top: 6rem; scroll-behavior: smooth; }
 .lab-progress__bar i { display: block; height: 100%; }
 @keyframes bar-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 .lab-progress__bar .s { animation: bar-reveal 1.2s cubic-bezier(.2, .8, .2, 1) .1s backwards; }
-@media (prefers-reduced-motion: reduce) {
-  .lab-progress__bar .p { animation: bar-flow 3.4s linear infinite !important; }
-  .lab-progress__bar .p::after { animation: bar-run 2.4s ease-in-out infinite !important; }
-}
 .lab-summary { padding: .7rem 1rem; border: 1px solid rgba(133, 139, 149, .28); border-left: 3px solid var(--lab-cyan); border-radius: 4px; }
 .lab-summary strong { font-family: "Share Tech Mono", monospace; font-size: 1.3rem; color: var(--lab-cyan-light); }
 
