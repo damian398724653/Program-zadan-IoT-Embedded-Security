@@ -543,3 +543,9 @@ html { scroll-padding-top: 6rem; scroll-behavior: smooth; }
 .md-typeset table:not([class]) { border: 0; box-shadow: none; }
 .md-grid { max-width: 96rem; }
 .md-sidebar--primary { width: 13.5rem; }
+
+/* pasek postępu animowany także przy systemowym „ogranicz ruch" (wcześniej zachowanie portalu było takie samo) */
+@media (prefers-reduced-motion: reduce) {
+  .lab-progress__bar .s { animation: bar-reveal 1.2s cubic-bezier(.2, .8, .2, 1) .1s backwards !important; }
+  .lab-progress__bar .p { animation: bar-reveal 1.2s cubic-bezier(.2, .8, .2, 1) .1s backwards, bar-stripes 1.6s linear infinite !important; }
+}
