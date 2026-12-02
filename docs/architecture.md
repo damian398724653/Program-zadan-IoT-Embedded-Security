@@ -6,15 +6,19 @@ Jak etapy 04 i 05 składają się w jedno urządzenie: skąd się bierze zaufani
 
 ```mermaid
 flowchart TD
-    FW["Firmware RPi5 (EEPROM)"] --> K["Kernel + DT + cmdline.txt"]
+    subgraph NM["Bez pomiaru: firmware RPi5 nie rozszerza PCR (baseline = 0, S04-R7)"]
+        FW["Firmware RPi5 (EEPROM)"] --> K["Kernel + DT + cmdline.txt"]
+    end
     K --> SD["systemd"]
-    SD --> MB["measured-boot.service"]
-    MB -- "rozszerza PCR 0,1,4,5,7" --> TPM[("TPM 2.0 SLB9672 (SPI)")]
-    SD --> UL["luks-tpm-unlock"]
-    UL -- "unseal pod polityką PCR" --> TPM
+    SD --> MB["1. measured-boot.service<br/>mierzy pliki z /boot"]
+    MB --> UL["2. luks-tpm-unlock<br/>(After=measured-boot)"]
+    MB -- "PCR0 model · PCR1 config.txt, DT · PCR4 kernel · PCR5 cmdline · PCR7 stan SB" --> TPM[("TPM 2.0 SLB9672 (SPI)")]
+    UL -- "unseal pod polityką PCR 0,1,4,5,7" --> TPM
     UL -->|"PCR zgodne"| DATA["/data (LUKS2) odblokowane"]
-    UL -->|"PCR inne"| LOCK["LOCKED → recovery passphrase"]
+    UL -->|"PCR inne"| LOCK["LOCKED, dane zaszyfrowane<br/>recovery: passphrase"]
 ```
+
+Kolejność jest wymuszona w systemd: odblokowanie startuje dopiero po pomiarze. Zmiana kernela, `cmdline.txt` albo `config.txt` zmienia PCR, więc TPM nie odda klucza.
 
 | Warstwa | Mechanizm | Etap | Stan |
 |---|---|---|---|
