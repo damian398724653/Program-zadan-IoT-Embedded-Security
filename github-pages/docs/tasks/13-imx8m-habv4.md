@@ -6,14 +6,7 @@ state: not-started
 ---
 # 13 · Final hardware: NXP i.MX8M + HABv4
 
-<div class="lab-source-panel">
-  <div class="lab-source-panel__bar"><span class="lab-source-panel__dots"><i></i><i></i><i></i></span><span>REPOSITORY // STAGE 13</span><span class="lab-source-panel__state">SOURCE MAP</span></div>
-  <div class="lab-source-panel__body">
-    <div class="lab-source-panel__prompt">root@iot-lab:~/Program-zadan-IoT-Embedded-Security$ tree --links</div>
-    <ul>
-    </ul>
-  </div>
-</div>
+**Repo:** 
 
 !!! danger "Fusing SRK jest NIEODWRACALNY"
     Pracuj w trybie **open configuration** aż do pełnej pewności. Tryb **closed** (zapalenie `SEC_CONFIG`) wyłącznie na płytce przeznaczonej na stratę i po review. Przed fusingiem sprawdź, że HAB events są puste na obrazie podpisanym tymi samymi kluczami.
@@ -33,4 +26,3 @@ state: not-started
 
 <!-- stage-evidence -->
 
-[Notatka projektowa](../engineering-notes/stage-13.md)

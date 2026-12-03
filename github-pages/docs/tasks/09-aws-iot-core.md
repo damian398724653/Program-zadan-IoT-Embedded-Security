@@ -6,14 +6,7 @@ state: not-started
 ---
 # 09 · AWS IoT Core
 
-<div class="lab-source-panel">
-  <div class="lab-source-panel__bar"><span class="lab-source-panel__dots"><i></i><i></i><i></i></span><span>REPOSITORY // STAGE 09</span><span class="lab-source-panel__state">SOURCE MAP</span></div>
-  <div class="lab-source-panel__body">
-    <div class="lab-source-panel__prompt">root@iot-lab:~/Program-zadan-IoT-Embedded-Security$ tree --links</div>
-    <ul>
-    </ul>
-  </div>
-</div>
+**Repo:** 
 
 ## Objectives
 
@@ -30,4 +23,3 @@ state: not-started
 
 <!-- stage-evidence -->
 
-[Notatka projektowa](../engineering-notes/stage-09.md)
