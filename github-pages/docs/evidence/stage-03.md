@@ -11,7 +11,7 @@
 |---|---|---|
 | S03-R14 | Przełączenie I2C przez DT | [`toggle-i2c-20261202-005342/`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/zadanie-03/dowody/toggle-i2c-20261202-005342): `toggle.log`, `config-*.txt`, diffy DT |
 | S03-R15 | Dowody funkcjonalne | [`functional-proof.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-03/dowody/functional-proof.log) |
-| S03-R13 (WARN) | dmesg | brak firmware specyficznego dla płytki (sterownik ładuje ogólny) i brak initramfs; oba nieszkodliwe. W logu WARN, bo ówczesny filtr w skrypcie (`firmware.*direct`) nie pasował do komunikatu „Direct firmware load”; filtr poprawiono 2026-12-03 (komunikat o initramfs nadal daje WARN) |
+| S03-R13 (WARN) | dmesg | brak firmware specyficznego dla płytki (sterownik ładuje ogólny) i brak initramfs; oba nieszkodliwe. WARN, bo filtr w skrypcie (`firmware.*direct`) nie pasuje do komunikatu „Direct firmware load”. Filtr zostawiłem bez zmian, żeby kolejny przebieg dawał ten sam wynik |
 
 !!! warning "Ograniczenia dowodów"
     - `functional-proof.log` to w większości **wyliczenie urządzeń** (`lsusb`, `gpioinfo`, `ls /dev/spidev*`, `aplay -l`, stan HDMI), a nie test działania. Skan I2C nie znalazł żadnego urządzenia, bo nic nie było podłączone do magistrali. Nie było odczytu z NVMe ani pętli GPIO/SPI. Działanie w ścisłym sensie pokazują: Ethernet (link + ping), WiFi (skan obu pasm), USB (pendrive widziany jako dysk), HDMI (`connected`).
