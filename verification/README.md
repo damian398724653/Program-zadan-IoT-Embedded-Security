@@ -1,6 +1,6 @@
 # Verification toolkit
 
-Wspólna biblioteka weryfikacji etapów 01–07. Skrypty etapów 01–05 leżą w `zadanie-NN/weryfikacja/`, a etapów w toku (06, 07) w `verification/stage-NN/`. Opis, oczekiwane wyniki i procedura demo: `docs/verification/` (strona „Weryfikacja" w serwisie).
+Wspólna biblioteka weryfikacji etapów 01–07. Skrypty etapów 01–05 leżą w `zadanie-NN/weryfikacja/`, a etapów w toku (06, 07) w `verification/stage-NN/`. Opis, oczekiwane wyniki i procedura demo: `github-pages/docs/verification/` (strona „Weryfikacja" w serwisie).
 
 - `lib.sh`, `lib-tpm.sh` — wspólny framework (ID `S<etap>-<H|V|R><n>`; H=host, V=VM/QEMU, R=RPi5).
 - `run-all.sh`, `status.sh` — przebieg wszystkich etapów i zestawienie kryteriów.

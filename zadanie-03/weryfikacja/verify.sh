@@ -54,7 +54,7 @@ guided_S03_R15() {
 }
 
 # Każde peryferium ma osobne ID. Raport peripherals-test.sh daje PASS/FAIL tylko dla OBECNOŚCI/podstawowego testu;
-# dowód FUNKCJONALNY (np. dysk na PCIe, pętla GPIO) dodajesz ręcznie - patrz docs/verification/stage-03.md.
+# dowód FUNKCJONALNY (np. dysk na PCIe, pętla GPIO) dodajesz ręcznie - patrz github-pages/docs/verification/stage-03.md.
 report_checks() { # <plik> <litera poziomu H|R>
   local f="$1" L="$2"
   rp() { grep -qE "^\[PASS\] $1" "$f"; }
@@ -84,7 +84,7 @@ rpi5)
   vf_warn S03-R13 "dmesg bez undervoltage/timeout/fail" bash -c "! dmesg 2>/dev/null | grep -Ei 'under.?voltage|timeout|probe.*failed|fail' | grep -v -i 'direct firmware load'"
   vf_section "Przełączenie peryferium przez Device Tree (bez raspi-config)"
   vf_manual S03-R14 "sudo bash zadanie-03/weryfikacja/toggle-test.sh start i2c  (3 fazy: off -> reboot -> on -> reboot)" "zadanie-03/dowody/toggle-i2c-*.log (zawiera diff DT przed/po)"
-  vf_manual S03-R15 "dowód funkcjonalny wzmocniony: dysk NVMe na PCIe, pętla GPIO, loopback SPI, pendrive USB, audio/HDMI (docs/verification/stage-03.md)" "zadanie-03/dowody/"
+  vf_manual S03-R15 "dowód funkcjonalny wzmocniony: dysk NVMe na PCIe, pętla GPIO, loopback SPI, pendrive USB, audio/HDMI (github-pages/docs/verification/stage-03.md)" "zadanie-03/dowody/"
   ;;
 host)
   vf_section "HOST: analiza raportu z płytki"

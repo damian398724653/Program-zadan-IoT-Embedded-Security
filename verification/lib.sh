@@ -10,7 +10,7 @@
 #   SKIP    kontrola nie dotyczy tego poziomu / brak narzędzia
 #
 # ID kontroli mają postać S<etap>-<poziom><nr> (np. S05-H3), poziomy: H = HOST, V = VM/QEMU, R = RPi5.
-# Te same ID występują na stronach docs/verification/stage-NN.md.
+# Te same ID występują na stronach github-pages/docs/verification/stage-NN.md.
 #
 # Użycie w skrypcie etapu:
 #   source "$(dirname "$0")/../../verification/lib.sh"   (skrypt etapu leży w zadanie-NN/weryfikacja/)
@@ -226,7 +226,7 @@ vf_prefill() {
 vf_export() {
   local only="${1:-}" what dest dir
   [[ -t 0 ]] || return 0
-  have scp || { vf_info "brak scp w systemie - zgraj ręcznie (patrz docs/verification)"; return 0; }
+  have scp || { vf_info "brak scp w systemie - zgraj ręcznie (patrz github-pages/docs/verification)"; return 0; }
   if [[ -n $only ]]; then what="$(vf_evdir "$only")"; else what="${VF_EVIDENCE_DIR:-$VF_ROOT}"; fi
   [[ -d $what ]] || { vf_info "brak katalogu dowodów: $what"; return 0; }
   printf '\n%s(Dla Developerów)%s Zgrać dowody z %s na PC przez scp?\n' "$_c_b" "$_c_off" "$what"

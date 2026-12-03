@@ -1,5 +1,5 @@
 # Etap 06 — weryfikacja
 
-Opis kroków, oczekiwane wyniki i demo: `docs/verification/stage-06.md` (strona „Weryfikacja → 06" w serwisie).
+Opis kroków, oczekiwane wyniki i demo: `github-pages/docs/verification/stage-06.md` (strona „Weryfikacja → 06" w serwisie).
 
 Uruchomienie: `bash verification/stage-06/verify.sh [host|vm|rpi5]`.

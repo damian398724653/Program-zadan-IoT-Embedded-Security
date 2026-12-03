@@ -5,7 +5,7 @@ Autor: **Damian Reclaf**
 [![CI](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/actions/workflows/ci.yml/badge.svg)](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/actions/workflows/ci.yml)
 [![Docs](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/actions/workflows/documentation.yml/badge.svg)](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/)
 
-Laboratorium Linux / IoT / Embedded Security na Raspberry Pi 5 z TPM 2.0: Gentoo (VM i RPi5), peryferia, Yocto z pomiarem rozruchu do TPM, OP-TEE i PKCS#11, szyfrowanie LUKS z kluczem w TPM. Każdy wynik ma log w `evidence/`.
+Laboratorium Linux / IoT / Embedded Security na Raspberry Pi 5 z TPM 2.0: Gentoo (VM i RPi5), peryferia, Yocto z pomiarem rozruchu do TPM, OP-TEE i PKCS#11, szyfrowanie LUKS z kluczem w TPM. Każdy wynik ma log w folderze zadania (`zadanie-NN/dowody/`).
 
 **Dla weryfikującego:** każde zadanie ma własny folder z artefaktami, procedurą weryfikacji, dowodami i notatką, a jego `README.md` mapuje kryteria programu na dowody: [`zadanie-01`](zadanie-01/) · [`zadanie-02`](zadanie-02/) · [`zadanie-03`](zadanie-03/) · [`zadanie-04`](zadanie-04/) · [`zadanie-05`](zadanie-05/). Etapy 06 i 07 są w toku i zostają w dotychczasowym układzie (`implementation/`, `verification/stage-06…07/`, `evidence/stage-06…07/`).
 
@@ -40,9 +40,8 @@ verification/        wspólna biblioteka weryfikacji (lib.sh, lib-tpm.sh, run-al
                      oraz stage-06/, stage-07/ (etapy w toku)
 evidence/            stage-06/, stage-07/: dowody etapów w toku
 implementation/      kod etapów w toku: task6-ota (OTA, SWUpdate), task7-pki (PKI, mTLS)
-scripts/             kontrole repo (sekrety, spójność ID, identyczność kopii)
-docs/                portal MkDocs (strony etapów, procedury weryfikacji, dowody)
-hooks/stages.py      statusy, pasek postępu i tabele dowodów generowane przy buildzie
+scripts/             kontrole repo (sekrety, spójność ID, identyczność kopii), uruchamiane przez make i CI
+github-pages/        portal MkDocs: strony etapów i procedur weryfikacji, konfiguracja, hook statusów
 ```
 
 Skrypty wspólne dla dwóch zadań leżą w obu folderach jako identyczne kopie: `gentoo-rpi5-flash.sh` w `zadanie-02` i `zadanie-03`, `Yocto.sh` w `zadanie-04` i `zadanie-05`. `make verify-lint` (także w CI) sprawdza, że kopie są identyczne.
@@ -59,19 +58,6 @@ Skrypty wspólne dla dwóch zadań leżą w obu folderach jako identyczne kopie:
 - Z logów usunięto kody kolorów ANSI. Nazwę użytkownika komputera docelowego `scp` zastąpiono `<user>`.
 - Logi zapisano przed przeniesieniem plików do folderów `zadanie-NN/`, więc ścieżki w ich treści (`evidence/stage-NN/…`, `verification/stage-NN/…`) to dawny układ repo.
 - Przed commitem nowego logu przejrzyj go: PIN-y, hasła, klucze, publiczne IP, MAC, numery seryjne. `make secrets` sprawdza klucze i tokeny.
-
-## Szybki start
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-python3 -m pip install -r requirements.txt
-python3 -m mkdocs serve        # podgląd portalu
-make all                       # lint, sekrety, testy, build --strict (to samo robi CI)
-```
-
-Do `make test` potrzebne są (Ubuntu 24.04): `softhsm2 opensc libengine-pkcs11-openssl mosquitto mosquitto-clients shellcheck`.
-
-Instrukcje etapów są na stronach w portalu: [01](docs/tasks/01-gentoo-vm.md) · [02](docs/tasks/02-gentoo-raspberry-pi.md) · [03](docs/tasks/03-peripherals.md) · [04](docs/tasks/04-yocto-secure-boot.md) · [05](docs/tasks/05-luks-tpm.md).
 
 ## Bezpieczeństwo repo
 

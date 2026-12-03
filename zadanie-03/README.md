@@ -97,7 +97,7 @@ present(i2c)=yes
 | [`weryfikacja/toggle-test.sh`](weryfikacja/toggle-test.sh) | wyłączenie i włączenie peryferium przez DT (3 fazy, 2 restarty) |
 | [`artefakty/gentoo-rpi5-flash.sh`](artefakty/gentoo-rpi5-flash.sh) | kopia skryptu z zadania 02; instaluje na płytce `peripherals-test.sh` i `periph-toggle.sh` |
 | [`dowody/`](dowody/) | dowody |
-| [`docs/verification/stage-03.md`](../docs/verification/stage-03.md) | opis każdej kontroli i oczekiwanego wyniku |
+| [`github-pages/docs/verification/stage-03.md`](../github-pages/docs/verification/stage-03.md) | opis każdej kontroli i oczekiwanego wyniku |
 
 ## Jak sprawdzić samodzielnie
 

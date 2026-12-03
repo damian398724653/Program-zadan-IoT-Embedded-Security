@@ -2,9 +2,9 @@
 all: lint verify-lint secrets test docs
 
 docs:      ## zbuduj dokumentację (strict)
-	python3 -m mkdocs build --strict
+	python3 -m mkdocs build --strict -f github-pages/mkdocs.yml
 serve:     ## podgląd lokalny
-	python3 -m mkdocs serve
+	python3 -m mkdocs serve -f github-pages/mkdocs.yml
 lint:      ## shellcheck wszystkich skryptów
 	shellcheck -S warning scripts/*.sh zadanie-0*/artefakty/*.sh implementation/task6-ota/tools/*.sh \
 	  implementation/task7-pki/ca/*.sh implementation/task7-pki/device/*.sh implementation/task7-pki/test/*.sh \

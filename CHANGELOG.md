@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03 (3): folder `github-pages/`
+
+- Źródła portalu (`docs/`, `hooks/`, `mkdocs.yml`, `requirements.txt`) przeniesione do `github-pages/` z krótkim README. Build: `mkdocs build --strict -f github-pages/mkdocs.yml` (CI, workflow Pages, `make docs`); strona nadal trafia do `site/`.
+- README: usunięty „Szybki start” (podgląd portalu jest w `github-pages/README.md`, `make all` i zależności testów w `scripts/README.md`).
+- W skryptach i README zmienione tylko ścieżki do `github-pages/docs/`.
+
 ## 2026-12-03 (2): układ `zadanie-NN/` dla zadań 01–05
 
 - Każde zakończone zadanie (01–05) ma folder `zadanie-NN/` z `artefakty/` (skrypty zadania), `weryfikacja/` (`verify.sh` i skrypty pomocnicze), `dowody/` (logi, `CRITERIA-*.md`), `notatka.md` i `README.md` (kryteria → dowody). Pliki przeniesione przez `git mv`, historia zachowana.

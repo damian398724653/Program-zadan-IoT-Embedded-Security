@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Sprawdza, czy ID kontroli z docs/verification/stage-NN.md istnieją w skryptach etapu (i odwrotnie):
+# Sprawdza, czy ID kontroli z github-pages/docs/verification/stage-NN.md istnieją w skryptach etapu (i odwrotnie):
 # zadanie-NN/weryfikacja/*.sh, a dla etapów jeszcze nieprzeniesionych verification/stage-NN/*.sh.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 rc=0
 for n in 01 02 03 04 05 06 07; do
-  doc=docs/verification/stage-$n.md
+  doc=github-pages/docs/verification/stage-$n.md
   [ -f "$doc" ] || { echo "BRAK $doc"; rc=1; continue; }
   s=${n#0}
   # ID w dokumencie: S07-H1, S07-x4 (x = V lub R), z zakresami "H2 … H5" ignorujemy
