@@ -1,22 +1,19 @@
 # Dowody · zadanie 03 · Peryferia
 
-| Plik | Co to jest |
-|---|---|
-| `verify-rpi5-20261202-004807.log` | pierwszy przebieg: PASS 13, FAIL I2C (S03-R7), bo moduł `i2c-dev` nie był jeszcze załadowany |
-| `verify-rpi5-20261202-005311.log` | przebieg po załadowaniu `i2c-dev`: PASS 14 / FAIL 0 |
-| `verify-rpi5-20261202-005556.log` | przebieg z rozpoczęciem przełączania I2C w trybie prowadzonym: PASS 14 / FAIL 0 |
-| `verify-rpi5-20261202-005825.log` | jak wyżej, kolejna próba przełączania I2C: PASS 14 / FAIL 0 |
-| `verify-rpi5-20261202-010210.log` | przebieg po ponownym włączeniu I2C: FAIL WiFi 5 GHz (S03-R3), bo pojedynczy skan nie złapał sieci 5 GHz |
-| `verify-rpi5-20261202-010453.log` | **główny dowód:** końcowy przebieg RPi5, PASS 14 / FAIL 0 (10 peryferiów, sterowniki i węzły DT) |
-| `toggle-i2c-20261202-005342/toggle.log` | przebieg wyłączenia i włączenia I2C przez Device Tree (3 fazy, 2 restarty) |
-| `toggle-i2c-20261202-005342/config-before.txt, config-off.txt, config-on.txt` | `config.txt` przed zmianą, z `dtparam=i2c_arm=off` i po ponownym włączeniu |
-| `toggle-i2c-20261202-005342/dt-before.dts, dt-off.dts, dt-on.dts` | Device Tree odczytany z działającego systemu w każdej fazie |
-| `toggle-i2c-20261202-005342/dt-before-vs-off.diff, dt-off-vs-on.diff` | różnice DT: `status = "okay"` ↔ `"disabled"` |
-| `toggle-i2c-20261202-005342/report-after.txt` | raport peryferiów tuż po ponownym włączeniu I2C (FAIL 5 GHz z pojedynczego skanu) |
-| `functional-proof.log` | wyliczenie urządzeń: USB, GPIO, I2C (skan bez podłączonych układów), SPI, audio, HDMI |
-| `wifi-scan-bands.log` | liczba trafień skanu WiFi na częstotliwość: 2437 MHz (2.4 GHz) i 5180 MHz (5 GHz) |
-| `CRITERIA-rpi5.md` | kryteria C1–C3 → kontrole → pliki; C3 = RĘCZNE, bo przełączenie zrobiono osobnym `toggle-test.sh` |
+Kryteria: **C1** lista peryferiów z dowodem działania · **C2** sterownik i DT dla dwóch · **C3** wyłączenie i włączenie przez DT
 
-Przebiegi z FAIL są zostawione celowo, żeby było widać, co i dlaczego poprawiłem. MAC i numer seryjny płytki są zamaskowane.
+| Plik | Kryt. | Co to jest |
+|---|---|---|
+| `verify-rpi5-20261202-010453.log` | C1 C2 | **główny dowód:** PASS 14 / FAIL 0, 10 peryferiów, sterowniki i węzły DT |
+| `functional-proof.log` | C1 | USB, GPIO, I2C (bez podłączonych układów), SPI, audio, HDMI |
+| `wifi-scan-bands.log` | C1 | trafienia skanu: 2437 MHz (2.4 GHz) i 5180 MHz (5 GHz) |
+| `toggle-i2c-20261202-005342/` | C3 | `toggle.log` (3 fazy), `config-*.txt`, `dt-*.dts`, diffy DT `okay` ↔ `disabled`, `report-after.txt` |
+| `verify-rpi5-20261202-004807.log` | C1 | FAIL I2C: moduł `i2c-dev` jeszcze niezaładowany |
+| `verify-rpi5-20261202-005311.log` | C1 | po załadowaniu `i2c-dev`: PASS 14 |
+| `verify-rpi5-20261202-005556.log`, `verify-rpi5-20261202-005825.log` | C1 C3 | przebiegi z próbami przełączania I2C: PASS 14 |
+| `verify-rpi5-20261202-010210.log` | C1 | po włączeniu I2C: FAIL 5 GHz z pojedynczego skanu |
+| `CRITERIA-rpi5.md` | C1–C3 | C3 = RĘCZNE, bo przełączenie robi osobny `toggle-test.sh` |
+
+Przebiegi z FAIL zostawiłem celowo. MAC i numer seryjny są zamaskowane.
 
 Portal: [Dowody · etap 03](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/evidence/stage-03/)

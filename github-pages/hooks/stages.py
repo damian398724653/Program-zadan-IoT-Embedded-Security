@@ -122,6 +122,22 @@ def _describe(name):
     return ""
 
 
+def _readme_criteria(ev_dir):
+    """Z dowody/README.md: linia 'Kryteria: ...' i mapa plik -> (kryteria, opis)."""
+    path = os.path.join(ev_dir, "README.md")
+    if not os.path.exists(path):
+        return "", {}
+    legend, rows = "", {}
+    for line in open(path, encoding="utf-8"):
+        if line.startswith("Kryteria:"):
+            legend = line.strip()
+        cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.startswith("| `") else []
+        if len(cells) == 3:
+            for name in re.findall(r"`([^`]+)`", cells[0]):
+                rows[name.rstrip("/")] = (cells[1], cells[2])
+    return legend, rows
+
+
 def evidence_md(n, state, config):
     nn = f"{n:02d}"
     # mkdocs.yml leży w github-pages/, foldery zadań w katalogu głównym repo
@@ -144,9 +160,19 @@ def evidence_md(n, state, config):
         if page:
             link = f" · folder w repo: [`zadanie-{nn}/`]({tree}zadanie-{nn}/)" if task else ""
             out += [f"Logi: **[Dowody · etap {nn}](../evidence/stage-{nn}.md)**{link}.", ""]
-        out += ["| Plik | Co dowodzi |", "|---|---|"]
-        out += [f"| [`{f}`]({tree if os.path.isdir(os.path.join(ev_dir, f)) else blob}{ev_rel}/{f}) | {_describe(f)} |"
-                for f in files]
+        legend, crit = _readme_criteria(ev_dir)
+        if legend:
+            out += [legend.replace("](../notatka.md)", f"]({blob}zadanie-{nn}/notatka.md)"), ""]
+            out += ["| Plik | Kryt. | Co dowodzi |", "|---|---|---|"]
+        else:
+            out += ["| Plik | Co dowodzi |", "|---|---|"]
+        for f in files:
+            link = f"[`{f}`]({tree if os.path.isdir(os.path.join(ev_dir, f)) else blob}{ev_rel}/{f})"
+            if legend:
+                c, d = crit.get(f, ("", _describe(f)))
+                out.append(f"| {link} | {c} | {d} |")
+            else:
+                out.append(f"| {link} | {_describe(f)} |")
         out.append("")
     else:
         out += [f"Brak zapisanych dowodów (`{ev_rel}/`).", ""]

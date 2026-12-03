@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-03 (6): kryteria przy dowodach
+
+- `dowody/README.md`: zwięzła tabela z kryterium (C1…) przy każdym pliku i listą kryteriów etapu na górze. Nazwy plików bez zmian.
+- Portal: tabela dowodów na stronach zadań 01–05 ma kolumnę kryterium (z `dowody/README.md`).
+
 ## 2026-12-03 (5): opisane pliki dowodów
 
 - `zadanie-NN/dowody/README.md`: każdy plik dowodu opisany osobno (co to za przebieg, wynik, który jest głównym dowodem).
