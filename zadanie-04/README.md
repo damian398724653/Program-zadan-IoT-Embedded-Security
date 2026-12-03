@@ -133,7 +133,7 @@ Verified OK
 | [`weryfikacja/pcr-snapshot.sh`](weryfikacja/pcr-snapshot.sh) | zapis PCR bieżącego rozruchu i porównanie z poprzednimi |
 | [`artefakty/Yocto.sh`](artefakty/Yocto.sh) | generuje warstwy, `measured-boot.service`, `pcr-map`, `tpm-pkcs11-demo`, buduje obraz i uruchamia QEMU |
 | [`dowody/`](dowody/) | dowody |
-| [`docs/verification/stage-04.md`](../docs/verification/stage-04.md) | opis każdej kontroli i oczekiwanego wyniku |
+| [`github-pages/docs/verification/stage-04.md`](../github-pages/docs/verification/stage-04.md) | opis każdej kontroli i oczekiwanego wyniku |
 
 ## Jak sprawdzić samodzielnie
 

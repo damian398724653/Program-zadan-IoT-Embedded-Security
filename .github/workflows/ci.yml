@@ -40,8 +40,8 @@ jobs:
         with:
           python-version: "3.x"
           cache: pip
-      - run: pip install -r requirements.txt
-      - run: mkdocs build --strict
+      - run: pip install -r github-pages/requirements.txt
+      - run: mkdocs build --strict -f github-pages/mkdocs.yml
 
   tests:
     name: Testy lokalne (SoftHSM, mTLS, podpis OTA, model rollbacku)

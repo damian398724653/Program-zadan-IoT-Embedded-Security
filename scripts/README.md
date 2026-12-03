@@ -13,5 +13,7 @@ Kontrole repozytorium (uruchamia je `make` i CI). Skrypty zadań leżą w folder
 | Skrypt | Gdzie | Opis |
 |---|---|---|
 | `check-secrets.sh` | host / CI | blokuje klucze prywatne, tokeny i zaszyte PIN-y |
-| `check-verification-ids.sh` | host / CI | ID kontroli w `docs/verification/` ⇔ `zadanie-NN/weryfikacja/` (etapy w toku: `verification/stage-NN/`) |
+| `check-verification-ids.sh` | host / CI | ID kontroli w `github-pages/docs/verification/` ⇔ `zadanie-NN/weryfikacja/` (etapy w toku: `verification/stage-NN/`) |
 | `check-copies.sh` | host / CI | kopie skryptów wspólnych dla dwóch zadań są identyczne |
+
+`make all` uruchamia to samo co CI: shellcheck, kontrole powyżej, testy etapów 06–07 i build portalu (`--strict`). Do `make test` potrzebne są (Ubuntu 24.04): `softhsm2 opensc libengine-pkcs11-openssl mosquitto mosquitto-clients shellcheck`.

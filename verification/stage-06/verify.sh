@@ -18,7 +18,7 @@ vf_criterion C4 'Dane provisioningu przeżywają upgrade' 'S06-H6 S06-V15 S06-R1
 OTA_SC="$HERE/ota-scenarios.sh"
 guided_negatives() {
   vf_info "Negatywy OTA: każdy zły artefakt ma być ODRZUCONY, a zmienne U-Boot i nieaktywny slot nietknięte."
-  vf_info "Potrzebne pliki .swu: good, unsigned, tampered, wrongkey (przygotowanie: docs/verification/stage-06)."
+  vf_info "Potrzebne pliki .swu: good, unsigned, tampered, wrongkey (przygotowanie: github-pages/docs/verification/stage-06)."
   vf_confirm "Mam pliki i chcę uruchomić test (nic nie jest instalowane, slot się nie zmienia)?" || return 2
   local g u t w; vf_ask g "Ścieżka good.swu"; vf_ask u "Ścieżka unsigned.swu"; vf_ask t "Ścieżka tampered.swu"; vf_ask w "Ścieżka wrongkey.swu"
   local x; for x in "$g" "$u" "$t" "$w"; do [[ -r $x ]] || { vf_info "brak pliku: $x"; return 2; }; done
@@ -57,7 +57,7 @@ guided_provisioning() {
 guided_S06_x15() { guided_provisioning; }
 T6="$VF_ROOT/implementation/task6-ota"
 OTA="$T6/meta-rpi5-ota"
-NOTE="$VF_ROOT/docs/engineering-notes/stage-06.md"
+NOTE="$VF_ROOT/github-pages/docs/engineering-notes/stage-06.md"
 FILES="$OTA/recipes-core/ota-tools/files"
 
 antirollback_case() { # <licznik w TPM> <licznik artefaktu> <oczekiwany rc>

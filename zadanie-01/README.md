@@ -65,11 +65,11 @@ UEFI=tak
 | [`artefakty/gentoo-vm.sh`](artefakty/gentoo-vm.sh) | tworzenie VM (KVM/libvirt) |
 | [`artefakty/gentoo-install.sh`](artefakty/gentoo-install.sh) | instalacja Gentoo i własnego kernela (weryfikuje podpis GPG Stage 3) |
 | [`dowody/`](dowody/) | dowody |
-| [`docs/verification/stage-01.md`](../docs/verification/stage-01.md) | opis każdej kontroli i oczekiwanego wyniku |
+| [`github-pages/docs/verification/stage-01.md`](../github-pages/docs/verification/stage-01.md) | opis każdej kontroli i oczekiwanego wyniku |
 
 ## Jak sprawdzić samodzielnie
 
-Na GitHubie: otwórz log z tabeli i porównaj linie `PASS` z opisem kontroli w [`docs/verification/stage-01.md`](../docs/verification/stage-01.md). Kod każdej kontroli jest w [`weryfikacja/verify.sh`](weryfikacja/verify.sh) (szukaj ID, np. `S01-V5`).
+Na GitHubie: otwórz log z tabeli i porównaj linie `PASS` z opisem kontroli w [`docs/verification/stage-01.md`](../github-pages/docs/verification/stage-01.md). Kod każdej kontroli jest w [`weryfikacja/verify.sh`](weryfikacja/verify.sh) (szukaj ID, np. `S01-V5`).
 
 Na żywo (wewnątrz gościa Gentoo, w katalogu repo):
 

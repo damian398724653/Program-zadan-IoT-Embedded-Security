@@ -1,4 +1,4 @@
-"""Status etapów -> plakietki, tabele i pasek postępu (jedno źródło prawdy: front matter w docs/tasks/*.md).
+"""Status etapów -> plakietki, tabele i pasek postępu (jedno źródło prawdy: front matter w github-pages/docs/tasks/*.md).
 
 state: success | in-progress | not-started
 Postęp % = (SUCCESS + 0.5 * IN PROGRESS) / liczba etapów.
@@ -124,7 +124,8 @@ def _describe(name):
 
 def evidence_md(n, state, config):
     nn = f"{n:02d}"
-    root = os.path.dirname(config.config_file_path)
+    # mkdocs.yml leży w github-pages/, foldery zadań w katalogu głównym repo
+    root = os.path.dirname(os.path.dirname(os.path.abspath(config.config_file_path)))
     blob = config["repo_url"].rstrip("/") + "/blob/main/"
     tree = blob.replace("/blob/", "/tree/")
     # etapy 01-05: zadanie-NN/dowody; etapy jeszcze nieprzeniesione: evidence/stage-NN

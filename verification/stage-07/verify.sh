@@ -12,7 +12,7 @@ vf_criterion C1 'Klucz prywatny nigdy nie opuszcza TPM (umie to udowodnić, nie 
 vf_criterion C2 'mTLS do brokera MQTT (mosquitto) i do przykładowego REST API, z kluczem klienta przez tpm2-pkcs11' 'S07-H6 S07-H7 S07-H8 S07-H9 S07-H10 S07-V10 S07-V11 S07-R10 S07-R11' 'mqtt-mtls.log rest-mtls.log'
 vf_criterion C3 'Rotacja certyfikatu urządzenia bez przestoju; rewokacja po stronie CA przetestowana' 'S07-H11 S07-H12 S07-H13 S07-H14 S07-V12 S07-V13 S07-R12 S07-R13' 'rotation.log revocation.log'
 T7="$VF_ROOT/implementation/task7-pki"
-NOTE="$VF_ROOT/docs/engineering-notes/stage-07.md"
+NOTE="$VF_ROOT/github-pages/docs/engineering-notes/stage-07.md"
 PKI_DIR="${PKI_DIR:-/data/pki}"
 
 case "$VF_LEVEL" in
