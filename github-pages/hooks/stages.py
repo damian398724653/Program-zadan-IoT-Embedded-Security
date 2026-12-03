@@ -128,9 +128,9 @@ def evidence_md(n, state, config):
     root = os.path.dirname(os.path.dirname(os.path.abspath(config.config_file_path)))
     blob = config["repo_url"].rstrip("/") + "/blob/main/"
     tree = blob.replace("/blob/", "/tree/")
-    # etapy 01-05: zadanie-NN/dowody; etapy jeszcze nieprzeniesione: evidence/stage-NN
+    # etapy 01-05: zadanie-NN/dowody; etapy jeszcze nieprzeniesione: github-pages/evidence/stage-NN
     task = os.path.isdir(os.path.join(root, f"zadanie-{nn}"))
-    ev_rel = f"zadanie-{nn}/dowody" if task else f"evidence/stage-{nn}"
+    ev_rel = f"zadanie-{nn}/dowody" if task else f"github-pages/evidence/stage-{nn}"
     ev_dir = os.path.join(root, *ev_rel.split("/"))
     files = sorted(f for f in os.listdir(ev_dir) if f != "README.md" and not f.startswith(".")) \
         if os.path.isdir(ev_dir) else []

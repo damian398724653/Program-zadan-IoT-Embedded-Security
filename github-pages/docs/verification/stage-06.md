@@ -9,8 +9,8 @@ Duże ryzyko (zepsute sloty, power-loss) — podpisy i rollback na hoście, scen
 
 | Poziom | Po co | Polecenie |
 |---|---|---|
-| HOST | **podpisy CMS, anti-rollback** w jednym przebiegu | `bash verification/stage-06/verify.sh host` |
-| VM | A/B, trzy odmowy, power-loss przez `kill` | `bash verification/stage-06/verify.sh vm` |
+| HOST | **podpisy CMS, anti-rollback** w jednym przebiegu | `bash github-pages/verification/stage-06/verify.sh host` |
+| VM | A/B, trzy odmowy, power-loss przez `kill` | `bash github-pages/verification/stage-06/verify.sh vm` |
 | RPi5 | watchdog, fizyczne odcięcie zasilania, **TPM NV** | `lab-verify 6`<br>`/usr/share/embedded-lab/verification/stage-06/verify.sh` |
 
 ## Kryteria i dowody
@@ -38,7 +38,7 @@ Duże ryzyko (zepsute sloty, power-loss) — podpisy i rollback na hoście, scen
     | S06-H11 | Demo | demo na żywo | — |
 
 ??? abstract "Poziom 2 — VM (QEMU)"
-    Uruchom: `bash verification/stage-06/verify.sh vm`
+    Uruchom: `bash github-pages/verification/stage-06/verify.sh vm`
 
     Automat `verify.sh vm|rpi5` czyta stan (bez zmian): narzędzia, układ dysku, zmienne U-Boot, klucz publiczny, watchdog, `ota-confirm`, partycja `/data`, licznik NV (RPi5). Scenariusze robisz skryptem **`ota-scenarios.sh`**.
 

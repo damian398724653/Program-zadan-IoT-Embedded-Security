@@ -53,7 +53,7 @@ Najpierw tam, gdzie tanio (HOST), potem VM/QEMU, na końcu RPi5. Na hoście i w 
 ```bash
 # NA PC albo NA RPI5 z Gentoo (katalog repo): etapy 01–03 i poziom host
 bash zadanie-NN/weryfikacja/verify.sh [host|vm|rpi5] [--guided]
-# etapy w toku (06, 07): bash verification/stage-NN/verify.sh …, dowody w evidence/stage-NN/
+# etapy w toku (06, 07): bash github-pages/verification/stage-NN/verify.sh …, dowody w github-pages/evidence/stage-NN/
 
 # NA RPI5 lub w QEMU z obrazem Yocto: etapy 04–07 (skrypty są w obrazie)
 lab-verify <N> [--guided]

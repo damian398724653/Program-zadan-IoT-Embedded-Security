@@ -9,7 +9,7 @@ Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się spra
 | Folder / plik | Zawartość |
 |---|---|
 | [`artefakty/`](artefakty/) | `Yocto.sh` (warstwy, build, QEMU, flash) |
-| [`weryfikacja/`](weryfikacja/) | `verify.sh` i skrypty pomocnicze (wspólna biblioteka: [`verification/`](../verification/)) |
+| [`weryfikacja/`](weryfikacja/) | `verify.sh` i skrypty pomocnicze (wspólna biblioteka: [`github-pages/verification/`](../github-pages/verification/)) |
 | [`dowody/`](dowody/) | logi przebiegów, `CRITERIA-<poziom>.md`, dowody kroków ręcznych |
 | [`notatka.md`](notatka.md) | notatka projektowa (ta sama treść co na portalu) |
 
@@ -154,7 +154,7 @@ bash zadanie-04/weryfikacja/verify.sh host
 ## Ograniczenia dowodów
 
 - Ścieżki w treści logów (`evidence/stage-NN/…`, `verification/stage-NN/…`) to układ repo sprzed przeniesienia plików do `zadanie-NN/`.
-- **Pomiar z userspace, nie pełny measured boot.** Firmware RPi5 nie zapisuje pomiarów do TPM (baseline PCR = 0, S04-R7). Pliki z `/boot` mierzy `measured-boot.service` po starcie systemu. Root może odtworzyć oczekiwane wartości PCR, co otwarcie przyznaje [notatka 04](notatka.md#pytania-dlaczego-tak).
+- **Pomiar z userspace, nie pełny measured boot.** Firmware RPi5 nie zapisuje pomiarów do TPM (baseline PCR = 0, S04-R7). Pliki z `/boot` mierzy `measured-boot.service` po starcie systemu. Root może odtworzyć oczekiwane wartości PCR, co otwarcie przyznaje [notatka 04](notatka.md#mini-threat-model-3-zdania).
 - Secure boot nie jest włączony: PCR7 zawiera tylko deklarację `secure boot state: disabled` z pliku `/etc/secureboot-state`. Nazwa etapu („secure boot”) pochodzi z programu zadań.
 - Kryterium C1: w repo brak logu powtarzalnego builda (porównanie manifestów) i startu obrazu `qemu-tpm` w QEMU ARM64.
 - `CRITERIA-rpi5.md` pochodzi z przebiegu `085521`, w którym S04-R11 jest `MANUAL`. PASS S04-R11 jest w przebiegu `084559`.

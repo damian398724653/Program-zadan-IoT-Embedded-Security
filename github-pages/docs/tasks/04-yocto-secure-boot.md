@@ -14,7 +14,7 @@ state: success
     <div class="lab-source-panel__prompt">root@iot-lab:~/Program-zadan-IoT-Embedded-Security$ tree --links</div>
     <ul>
       <li><span class="lab-source-panel__path">zadanie-04/artefakty/Yocto.sh</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-04/artefakty/Yocto.sh" target="_blank" rel="noopener">Główny skrypt Yocto ↗</a></li>
-      <li><span class="lab-source-panel__path">implementation/README.md</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/implementation/README.md" target="_blank" rel="noopener">Opis implementacji ↗</a></li>
+      <li><span class="lab-source-panel__path">github-pages/implementation/README.md</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/github-pages/implementation/README.md" target="_blank" rel="noopener">Opis implementacji ↗</a></li>
     </ul>
   </div>
 </div>

@@ -11,15 +11,15 @@ state: in-progress
   <div class="lab-source-panel__body">
     <div class="lab-source-panel__prompt">root@iot-lab:~/Program-zadan-IoT-Embedded-Security$ tree --links</div>
     <ul>
-      <li><span class="lab-source-panel__path">implementation/task7-pki/</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/implementation/task7-pki/" target="_blank" rel="noopener">Mini-CA, enrollment, rotacja i mTLS ↗</a></li>
-      <li><span class="lab-source-panel__path">implementation/task7-pki/test/local-test.sh</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/implementation/task7-pki/test/local-test.sh" target="_blank" rel="noopener">Test lokalny PKI ↗</a></li>
+      <li><span class="lab-source-panel__path">github-pages/implementation/task7-pki/</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/github-pages/implementation/task7-pki/" target="_blank" rel="noopener">Mini-CA, enrollment, rotacja i mTLS ↗</a></li>
+      <li><span class="lab-source-panel__path">github-pages/implementation/task7-pki/test/local-test.sh</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/github-pages/implementation/task7-pki/test/local-test.sh" target="_blank" rel="noopener">Test lokalny PKI ↗</a></li>
     </ul>
   </div>
 </div>
 
 ## Co jest zrobione
 
-Kod: `implementation/task7-pki/`.
+Kod: `github-pages/implementation/task7-pki/`.
 
 - `ca/ca.sh`: mini-CA OpenSSL (certyfikaty 30 dni, CRL).
 - `device/`: enrolment (klucz w tokenie PKCS#11, CSR podpisany tym kluczem), rotacja certyfikatu, dowód nieeksportowalności klucza.
@@ -35,7 +35,7 @@ Przepływ: klucz w TPM → CSR → CA wydaje certyfikat → mTLS do MQTT i REST 
 
 Procedura: [Weryfikacja etapu 07](../verification/stage-07.md).
 
-- [x] Skrypty CA, CSR, mTLS, rotacji i CRL są dostarczone (`implementation/task7-pki/`).
+- [x] Skrypty CA, CSR, mTLS, rotacji i CRL są dostarczone (`github-pages/implementation/task7-pki/`).
 - [x] Przepływ na SoftHSM: PASS 16 / FAIL 0 (enrolment, mTLS REST i MQTT, ACL, rotacja, CRL). Nie dowodzi ochrony klucza przez TPM.
 - [ ] Klucz wygenerowany i utrzymywany w fizycznym TPM; eksport prywatnej części niemożliwy.
 - [ ] mTLS MQTT i REST przetestowane z urządzenia.

@@ -9,7 +9,7 @@ Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się spra
 | Folder / plik | Zawartość |
 |---|---|
 | [`artefakty/`](artefakty/) | `Yocto.sh` (identyczna kopia z zadania 04; receptura `luks-tpm`) |
-| [`weryfikacja/`](weryfikacja/) | `verify.sh` i skrypty pomocnicze (wspólna biblioteka: [`verification/`](../verification/)) |
+| [`weryfikacja/`](weryfikacja/) | `verify.sh` i skrypty pomocnicze (wspólna biblioteka: [`github-pages/verification/`](../github-pages/verification/)) |
 | [`dowody/`](dowody/) | logi przebiegów, `CRITERIA-<poziom>.md`, dowody kroków ręcznych |
 | [`notatka.md`](notatka.md) | notatka projektowa (ta sama treść co na portalu) |
 

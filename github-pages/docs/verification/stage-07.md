@@ -9,7 +9,7 @@ Cały przepływ PKI sprawdzasz na SoftHSM (bez sprzętu), a na RPi5 dowodzisz kl
 
 | Poziom | Po co | Polecenie |
 |---|---|---|
-| HOST | **CA, mTLS REST+MQTT, ACL, rotacja, CRL** na SoftHSM | `bash verification/stage-07/verify.sh host` |
+| HOST | **CA, mTLS REST+MQTT, ACL, rotacja, CRL** na SoftHSM | `bash github-pages/verification/stage-07/verify.sh host` |
 | VM | pominięte — swtpm nie dodaje dowodu ponad HOST i RPi5 | — |
 | RPi5 | **klucz w fizycznym TPM**, transplant, mTLS z TPM | `lab-verify 7`<br>`/usr/share/embedded-lab/verification/stage-07/verify.sh` |
 
@@ -45,7 +45,7 @@ Cały przepływ PKI sprawdzasz na SoftHSM (bez sprzętu), a na RPi5 dowodzisz kl
     | S07-H17 | Demo | demo na żywo |
 
 ??? abstract "Poziom 2 — VM (QEMU)"
-    Uruchom: `bash verification/stage-07/verify.sh vm`
+    Uruchom: `bash github-pages/verification/stage-07/verify.sh vm`
 
     `BACKEND=tpm`. Poziom V używa `swtpm` + `tpm2-pkcs11` (ten sam kod, TPM programowy), poziom R — układu Infineon.
 

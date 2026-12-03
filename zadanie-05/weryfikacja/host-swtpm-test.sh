@@ -8,8 +8,10 @@
 # Czego NIE testuje: dm-crypt/LUKS (slot z passphrase), prawdziwego firmware RPi5, sprzętowego TPM.
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-# shellcheck source=../../verification/lib.sh
-source "$HERE/../../verification/lib.sh"
+# biblioteka: w repo github-pages/verification/, na urządzeniu katalog wyżej (/usr/share/embedded-lab/verification/)
+LIB="$HERE/../../github-pages/verification"; [[ -r $LIB/lib.sh ]] || LIB="$HERE/.."
+# shellcheck source=../../github-pages/verification/lib.sh
+source "$LIB/lib.sh"
 vf_begin 05 host "$@"
 YOCTO="$VF_ROOT/zadanie-05/artefakty/Yocto.sh"
 

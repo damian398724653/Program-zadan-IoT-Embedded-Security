@@ -3,8 +3,10 @@
 #   PI_SSH=gentoo@192.168.x.y bash zadanie-02/weryfikacja/verify.sh host
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-# shellcheck source=../../verification/lib.sh
-source "$HERE/../../verification/lib.sh"
+# biblioteka: w repo github-pages/verification/, na urządzeniu katalog wyżej (/usr/share/embedded-lab/verification/)
+LIB="$HERE/../../github-pages/verification"; [[ -r $LIB/lib.sh ]] || LIB="$HERE/.."
+# shellcheck source=../../github-pages/verification/lib.sh
+source "$LIB/lib.sh"
 vf_begin 02 "$@"
 # kryteria programu -> kontrole i pliki dowodowe (CRITERIA-<poziom>.md)
 vf_criterion C1 'System bootuje na płytce' 'S02-R1 S02-R2 S02-R3 S02-R4 S02-R16' 'restart-ssh.log'

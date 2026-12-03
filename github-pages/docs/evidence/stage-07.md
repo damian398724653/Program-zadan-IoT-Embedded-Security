@@ -7,16 +7,16 @@
 
 ## Kryteria → kontrole (HOST)
 
---8<-- "evidence/stage-07/CRITERIA-host.md:5:9"
+--8<-- "github-pages/evidence/stage-07/CRITERIA-host.md:5:9"
 
 ## Logi
 
 ??? success "verify-host-20261201-234054.log: przebieg HOST"
     ```text
-    --8<-- "evidence/stage-07/verify-host-20261201-234054.log"
+    --8<-- "github-pages/evidence/stage-07/verify-host-20261201-234054.log"
     ```
 
 ??? note "local-test-softhsm-2026-11-25.log: wcześniejszy przebieg end-to-end"
     ```text
-    --8<-- "evidence/stage-07/local-test-softhsm-2026-11-25.log"
+    --8<-- "github-pages/evidence/stage-07/local-test-softhsm-2026-11-25.log"
     ```

@@ -53,5 +53,5 @@ Firmware, DT i kernel są specyficzne dla płytki, więc od razu RPi5. QEMU nie 
     | S02-R14 | **Dowód, że nie kompilowano na płytce** | liczba pakietów z `BINPKGMD5` w `/var/db/pkg` | „z binhosta: N z M", N > 0 |
     | S02-R15 | Brak śladów kompilacji | `ls /var/tmp/portage` | puste (WARN) |
     | S02-R16 | Zimny restart | odetnij zasilanie, włącz | SSH z hosta wraca bez interakcji — zapisz log |
-    | S02-R17 | Wyjaśnienie „dlaczego" | automat: uzasadnienie binhost w notatce; na demo ustnie | [Notatka → Pytania](../engineering-notes/stage-02.md#pytania-dlaczego-tak) |
+    | S02-R17 | Wyjaśnienie „dlaczego" | automat: uzasadnienie binhost w notatce; na demo ustnie | [Notatka → Pytania](../engineering-notes/stage-02.md#dlaczego-binhost-a-nie-kompilacja-na-rpi) |
 

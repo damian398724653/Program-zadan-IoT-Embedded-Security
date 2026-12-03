@@ -13,7 +13,7 @@
 # Te same ID występują na stronach github-pages/docs/verification/stage-NN.md.
 #
 # Użycie w skrypcie etapu:
-#   source "$(dirname "$0")/../../verification/lib.sh"   (skrypt etapu leży w zadanie-NN/weryfikacja/)
+#   source "$(dirname "$0")/../../github-pages/verification/lib.sh"   (skrypt etapu leży w zadanie-NN/weryfikacja/)
 #   vf_begin 05 "$@"            # parsuje: [host|vm|rpi5] [--no-log]
 #   vf_section "..." ; vf_check S05-H1 "opis" cmd args... ; vf_end
 
@@ -23,12 +23,14 @@ VF_MANUAL_LIST=()
 declare -A VF_RES=()
 VF_CRIT=()
 VF_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# w repo lib.sh leży w github-pages/verification/, a foldery zadań w katalogu głównym (na urządzeniu: /usr/share/embedded-lab)
+[[ $(basename "$VF_ROOT") == github-pages ]] && VF_ROOT="$(dirname "$VF_ROOT")"
 # katalog dowodów etapu: na urządzeniu (VF_EVIDENCE_DIR ustawia lab-verify) $VF_EVIDENCE_DIR/stage-NN, w repo zadanie-NN/dowody
-# (etapy jeszcze nieprzeniesione do zadanie-NN/ mają dowody w evidence/stage-NN)
+# (etapy jeszcze nieprzeniesione do zadanie-NN/ mają dowody w github-pages/evidence/stage-NN)
 vf_evdir() {
   if [[ -n ${VF_EVIDENCE_DIR:-} ]]; then echo "$VF_EVIDENCE_DIR/stage-$1"
   elif [[ -d $VF_ROOT/zadanie-$1 ]]; then echo "$VF_ROOT/zadanie-$1/dowody"
-  else echo "$VF_ROOT/evidence/stage-$1"; fi
+  else echo "$VF_ROOT/github-pages/evidence/stage-$1"; fi
 }
 
 if [[ -t 1 ]]; then
@@ -259,7 +261,7 @@ vf_end() {
   sleep 0.2   # pozwól tee dopisać końcówkę logu
   local rc=0; (( VF_FAIL == 0 )) || rc=1
   [[ -n "${VF_LOGFILE:-}" ]] && vf_write_criteria
-  [[ -n "${VF_LOGFILE:-}" ]] && vf_info "stan wszystkich etapów: $(command -v lab-verify >/dev/null 2>&1 && echo 'lab-verify status' || echo 'bash verification/status.sh')"
+  [[ -n "${VF_LOGFILE:-}" ]] && vf_info "stan wszystkich etapów: $(command -v lab-verify >/dev/null 2>&1 && echo 'lab-verify status' || echo 'bash github-pages/verification/status.sh')"
   if [[ -n "${VF_LOGFILE:-}" ]] && (( ! VF_NO_EXPORT )); then vf_export "$VF_STAGE"; fi
   exit $rc
 }

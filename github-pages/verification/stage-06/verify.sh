@@ -55,7 +55,7 @@ guided_provisioning() {
   [[ "$(cat "$m")" == ok ]]
 }
 guided_S06_x15() { guided_provisioning; }
-T6="$VF_ROOT/implementation/task6-ota"
+T6="$VF_ROOT/github-pages/implementation/task6-ota"
 OTA="$T6/meta-rpi5-ota"
 NOTE="$VF_ROOT/github-pages/docs/engineering-notes/stage-06.md"
 FILES="$OTA/recipes-core/ota-tools/files"

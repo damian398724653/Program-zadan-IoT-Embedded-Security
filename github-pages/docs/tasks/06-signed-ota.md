@@ -11,15 +11,15 @@ state: in-progress
   <div class="lab-source-panel__body">
     <div class="lab-source-panel__prompt">root@iot-lab:~/Program-zadan-IoT-Embedded-Security$ tree --links</div>
     <ul>
-      <li><span class="lab-source-panel__path">implementation/task6-ota/</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/implementation/task6-ota/" target="_blank" rel="noopener">Warstwa SWUpdate / A-B / rescue ↗</a></li>
-      <li><span class="lab-source-panel__path">implementation/task6-ota/tools/</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/implementation/task6-ota/tools/" target="_blank" rel="noopener">Narzędzia podpisu i testów ↗</a></li>
+      <li><span class="lab-source-panel__path">github-pages/implementation/task6-ota/</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/github-pages/implementation/task6-ota/" target="_blank" rel="noopener">Warstwa SWUpdate / A-B / rescue ↗</a></li>
+      <li><span class="lab-source-panel__path">github-pages/implementation/task6-ota/tools/</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/github-pages/implementation/task6-ota/tools/" target="_blank" rel="noopener">Narzędzia podpisu i testów ↗</a></li>
     </ul>
   </div>
 </div>
 
 ## Co jest zrobione
 
-Kod: `implementation/task6-ota/`.
+Kod: `github-pages/implementation/task6-ota/`.
 
 - Warstwa `meta-rpi5-ota`: SWUpdate, układ partycji boot / rootA / rootB / rescue / data (WIC), U-Boot z bootcount i watchdogiem, `ota-confirm.service`, licznik anti-rollback w TPM NV.
 - `tools/`: klucz developerski, podpis `sw-description` przez PKCS#11, test podpisów, model logiki A/B w Pythonie.

@@ -7,8 +7,8 @@ Uruchamiaj z katalogu głównego repo. Przed nagraniem obrazu sprawdź urządzen
 Skrypty dzielą się na trzy grupy:
 
 - **Budowa systemu** (`gentoo-*.sh`, `Yocto.sh` w `zadanie-NN/artefakty/`): odtwarzają cały etap od zera, więc wynik jest powtarzalny i nie zależy od ręcznych kroków. Operacje niszczące (nagranie karty, partycjonowanie) wymagają jawnego wskazania urządzenia i potwierdzenia.
-- **Weryfikacja** (`zadanie-NN/weryfikacja/`, wspólna biblioteka w `verification/`): sprawdza kryteria programu i zapisuje dowody. Opis: [Weryfikacja](../verification/index.md).
-- **Kontrola repozytorium** (`scripts/check-*.sh`, `make`): pilnuje jakości i bezpieczeństwa repo. CI uruchamia je przy każdym pushu.
+- **Weryfikacja** (`zadanie-NN/weryfikacja/`, wspólna biblioteka w `github-pages/verification/`): sprawdza kryteria programu i zapisuje dowody. Opis: [Weryfikacja](../verification/index.md).
+- **Kontrola repozytorium** (`github-pages/scripts/check-*.sh`, `make`): pilnuje jakości i bezpieczeństwa repo. CI uruchamia je przy każdym pushu.
 
 Na urządzenie trafiają tylko gotowe artefakty (karta z systemem, obraz Yocto). Kompilacja i budowanie zawsze odbywają się na PC.
 
@@ -20,8 +20,8 @@ Na urządzenie trafiają tylko gotowe artefakty (karta z systemem, obraz Yocto).
       <li><span>gentoo-vm.sh / gentoo-install.sh</span><em>Etap 01 · Gentoo VM</em><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/zadanie-01/artefakty" target="_blank" rel="noopener">VIEW ↗</a></li>
       <li><span>gentoo-rpi5-flash.sh</span><em>Etapy 02–03 · karta microSD + narzędzia peryferiów</em><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-02/artefakty/gentoo-rpi5-flash.sh" target="_blank" rel="noopener">VIEW ↗</a></li>
       <li><span>Yocto.sh</span><em>Etapy 04–05 · Yocto, TPM, OP-TEE, LUKS</em><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-04/artefakty/Yocto.sh" target="_blank" rel="noopener">VIEW ↗</a></li>
-      <li><span>zadanie-NN/weryfikacja/verify.sh</span><em>Etapy 01–05 · weryfikacja (06–07 i biblioteka: verification/)</em><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security" target="_blank" rel="noopener">VIEW ↗</a></li>
-      <li><span>check-secrets.sh</span><em>CI · brak kluczy i tokenów w repo</em><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/scripts/check-secrets.sh" target="_blank" rel="noopener">VIEW ↗</a></li>
+      <li><span>zadanie-NN/weryfikacja/verify.sh</span><em>Etapy 01–05 · weryfikacja (06–07 i biblioteka: github-pages/verification/)</em><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security" target="_blank" rel="noopener">VIEW ↗</a></li>
+      <li><span>check-secrets.sh</span><em>CI · brak kluczy i tokenów w repo</em><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/github-pages/scripts/check-secrets.sh" target="_blank" rel="noopener">VIEW ↗</a></li>
     </ul>
   </div>
 </div>
