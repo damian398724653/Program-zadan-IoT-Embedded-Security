@@ -16,7 +16,8 @@ Weryfikacja odpowiada na jedno pytanie: czy kryterium z programu jest spełnione
 Przepływ dowodów:
 
 ```text
-verify.sh / lab-verify  →  zadanie-NN/dowody/*.log + CRITERIA-<poziom>.md  →  (scp na PC)  →  repozytorium
+repo (PC, Gentoo na RPi5):  verify.sh   →  zadanie-NN/dowody/*.log + CRITERIA-<poziom>.md
+obraz Yocto:                lab-verify  →  /data/evidence/stage-NN/  →  scp na PC  →  zadanie-NN/dowody/
 repozytorium  →  build portalu: tabela „Dowody” na stronie zadania + logi wklejone na stronie Dowody
 ```
 
@@ -49,7 +50,7 @@ lab-verify status          # podsumowanie: co zaliczone, co zostało
 ```
 
 - Każda kontrola ma ID `S<etap>-<H|V|R><nr>` (host / VM / RPi5), np. `S05-H7`. Te same ID są w tabelach na stronach etapów.
-- Wynik: `PASS`, `FAIL`, `WARN`, `MANUAL` (krok dla człowieka) albo `SKIP`. Log trafia do `zadanie-NN/dowody/verify-<poziom>-<czas>.log`, a `CRITERIA-<poziom>.md` mapuje kryteria na kontrole.
+- Wynik: `PASS`, `FAIL`, `WARN`, `MANUAL` (krok dla człowieka) albo `SKIP`. Log trafia do `zadanie-NN/dowody/verify-<poziom>-<czas>.log`, a `CRITERIA-<poziom>.md` mapuje kryteria na kontrole. W obrazie Yocto dowody lądują w `/data/evidence/stage-NN/` (bez `/data`: `/var/tmp/evidence/`), a na PC zgrywa je `lab-verify --export` (scp).
 - `--guided` zamienia kroki ręczne w pytania `t/N` i sam zapisuje dowody. PIN-y nie trafiają do logu.
 - Na RPi5 skrypty niczego nie kasują: tylko czytają stan, a testy negatywne robią bez ruszania `/boot` i partycji.
 
