@@ -13,7 +13,7 @@
 #   qemu-optee  MACHINE=qemuarm64-secureboot (meta-arm: TF-A + OP-TEE):
 #               xtest + PKCS#11 TA + libckteec/libp11/OpenSC
 #
-# UZYCIE:  ./scripts/Yocto.sh [etap] [--profile P] [--disk /dev/sdX]
+# UZYCIE:  ./zadanie-04/artefakty/Yocto.sh [etap] [--profile P] [--disk /dev/sdX]
 #   etapy: all (domyslnie) | check | layers | gen | verify | build | flash
 #          | rebuild | run | notes
 #   gen    = tylko wygeneruj warstwy + NOTATKA.md (offline, bez sieci)
@@ -1140,14 +1140,24 @@ EOF
 # 4. DOKUMENTACJA: NOTATKA.md + MANUAL-IRREVERSIBLE.md
 ###############################################################################
 # ---------------------------------------------------- WERYFIKACJA W OBRAZIE -----
-# Instaluje verification/ z repo na urzadzeniu: `lab-verify <etap> [host|vm|rpi5]`.
+# Instaluje verification/ i zadanie-NN/weryfikacja/ z repo na urzadzeniu: `lab-verify <etap> [host|vm|rpi5]`.
 gen_apps_verification() {
-    local R="$1/recipes-support/lab-verification" SRC f
-    SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/../verification" && pwd)" \
-        || { err "Brak katalogu verification/ obok scripts/ - obraz nie dostanie skryptow weryfikacyjnych"; return 1; }
+    local R="$1/recipes-support/lab-verification" ROOT f n
+    # Yocto.sh lezy w zadanie-NN/artefakty/, wiec katalog glowny repo jest dwa poziomy wyzej
+    ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+    [ -d "$ROOT/verification" ] \
+        || { err "Brak katalogu verification/ w repo ($ROOT) - obraz nie dostanie skryptow weryfikacyjnych"; return 1; }
     mkdir -p "$R/files"
-    for f in "$SRC"/*.sh "$SRC"/stage-*/*.sh; do
-        cp "$f" "$R/files/$(basename "$(dirname "$f")")__$(basename "$f")"
+    # na urzadzeniu uklad bez zmian: /usr/share/embedded-lab/verification/{lib.sh,stage-NN/}
+    for f in "$ROOT"/verification/*.sh; do cp "$f" "$R/files/verification__$(basename "$f")"; done
+    for f in "$ROOT"/zadanie-0[1-7]/weryfikacja/*.sh; do
+        n="$(basename "$(dirname "$(dirname "$f")")")"
+        cp "$f" "$R/files/stage-${n#zadanie-}__$(basename "$f")"
+    done
+    # etapy jeszcze nieprzeniesione do zadanie-NN/ (06, 07)
+    for f in "$ROOT"/verification/stage-0[1-7]/*.sh; do
+        n="$(basename "$(dirname "$f")")"
+        cp "$f" "$R/files/${n}__$(basename "$f")"
     done
     w "$R/lab-verification_1.0.bb" <<'EOF'
 SUMMARY = "Skrypty weryfikacyjne etapow 01-07 (lab-verify) uruchamiane na urzadzeniu"

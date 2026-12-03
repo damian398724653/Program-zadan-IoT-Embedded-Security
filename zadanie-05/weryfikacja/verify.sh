@@ -2,10 +2,10 @@
 # Etap 05 - LUKS + TPM sealing. Poziomy: host (swtpm: logika PCR/seal/update), vm i rpi5 (diagnostyka tylko-odczyt + scenariusze ręczne).
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-# shellcheck source=../lib.sh
-source "$HERE/../lib.sh"
-# shellcheck source=../lib-tpm.sh
-source "$HERE/../lib-tpm.sh"
+# shellcheck source=../../verification/lib.sh
+source "$HERE/../../verification/lib.sh"
+# shellcheck source=../../verification/lib-tpm.sh
+source "$HERE/../../verification/lib-tpm.sh"
 vf_begin 05 "$@"
 # kryteria programu -> kontrole i pliki dowodowe (CRITERIA-<poziom>.md)
 vf_criterion C1 'Partycja otwiera się automatycznie wyłącznie przy nienaruszonym łańcuchu bootowania' 'S05-H4 S05-H5 S05-V12 S05-R12' 'positive.log provision.log'
@@ -74,7 +74,7 @@ vm|rpi5)
     vf_show  "S05-${L}8" "mapowanie i montowanie /data" bash -c "cryptsetup status securedata | head -6; findmnt /data"
     vf_show  "S05-${L}9" "luks-tpm-update status: przewidywane vs żywe PCR" luks-tpm-update status
   else
-    vf_manual "S05-${L}2" "Partycja $DEV nie jest zainicjowana. Inicjalizacja (luks-tpm-provision) KASUJE ją - rób to świadomie, raz, na świeżym obrazie / nośniku testowym, potem powtórz weryfikację" "evidence/stage-05/provision.log"
+    vf_manual "S05-${L}2" "Partycja $DEV nie jest zainicjowana. Inicjalizacja (luks-tpm-provision) KASUJE ją - rób to świadomie, raz, na świeżym obrazie / nośniku testowym, potem powtórz weryfikację" "zadanie-05/dowody/provision.log"
     for k in 3 4 8 9; do vf_skip "S05-${L}$k" "wymaga zainicjowanego LUKS (S05-${L}2)"; done
   fi
   vf_show  "S05-${L}5" "polityka PCR (które PCR są w sealingu)" bash -c "cat $STATE_DIR/current.sel 2>/dev/null; echo; grep -h SEAL_PCRS $CONF 2>/dev/null"
@@ -82,14 +82,14 @@ vm|rpi5)
   vf_warn  "S05-${L}10" "licznik DA (lockout) = 0 - po serii testów odmowy sprawdź" tpm_lockout_zero
   vf_warn  "S05-${L}11" "PCR baseline = 0 (czysty start przed pomiarem; inaczej PCR nie będą powtarzalne)" tpm_baseline_zero
   vf_section "Scenariusze"
-  vf_manual "S05-${L}12" "POZYTYW: po czystym starcie /run/luks-tpm.status = UNLOCKED i /data zamontowane bez pytania o hasło" "evidence/stage-05/positive.log"
+  vf_manual "S05-${L}12" "POZYTYW: po czystym starcie /run/luks-tpm.status = UNLOCKED i /data zamontowane bez pytania o hasło" "zadanie-05/dowody/positive.log"
   if [[ $VF_LEVEL == vm ]]; then
-    vf_manual "S05-V13" "NEGATYW: zmień cmdline.txt (np. dopisz 'init=/bin/sh') -> reboot -> LOCKED, /data niedostępne; backup pliku i przywróć (obraz QEMU - bez ryzyka dla sprzętu)" "evidence/stage-05/negative-cmdline.log"
-    vf_manual "S05-V14" "RECOVERY: w stanie LOCKED luks-tpm-recover (passphrase) -> /data otwarte (re-seal ćwicz na HOST/VM)" "evidence/stage-05/recovery.log"
-    vf_manual "S05-V15" "UPDATE: luks-tpm-update prepare --boot-dir <nowy> -> wgraj nowy kernel -> reboot -> UNLOCKED przez 'next', promocja next->current" "evidence/stage-05/update.log"
+    vf_manual "S05-V13" "NEGATYW: zmień cmdline.txt (np. dopisz 'init=/bin/sh') -> reboot -> LOCKED, /data niedostępne; backup pliku i przywróć (obraz QEMU - bez ryzyka dla sprzętu)" "zadanie-05/dowody/negative-cmdline.log"
+    vf_manual "S05-V14" "RECOVERY: w stanie LOCKED luks-tpm-recover (passphrase) -> /data otwarte (re-seal ćwicz na HOST/VM)" "zadanie-05/dowody/recovery.log"
+    vf_manual "S05-V15" "UPDATE: luks-tpm-update prepare --boot-dir <nowy> -> wgraj nowy kernel -> reboot -> UNLOCKED przez 'next', promocja next->current" "zadanie-05/dowody/update.log"
   else
-    vf_manual "S05-R15" "UPDATE (bez wgrywania kernela): luks-tpm-update prepare --boot-dir /boot, potem luks-tpm-update status = ZGODNE; pełny scenariusz z nowym kernelem jest symulowany na HOST (S05-H11…H15)" "evidence/stage-05/update.log"
-    vf_manual "S05-R14" "RECOVERY: passphrase otwiera slot 1 (cryptsetup open --test-passphrase --key-slot 1); pełne luks-tpm-recover w stanie LOCKED opcjonalnie" "evidence/stage-05/recovery.log"
+    vf_manual "S05-R15" "UPDATE (bez wgrywania kernela): luks-tpm-update prepare --boot-dir /boot, potem luks-tpm-update status = ZGODNE; pełny scenariusz z nowym kernelem jest symulowany na HOST (S05-H11…H15)" "zadanie-05/dowody/update.log"
+    vf_manual "S05-R14" "RECOVERY: passphrase otwiera slot 1 (cryptsetup open --test-passphrase --key-slot 1); pełne luks-tpm-recover w stanie LOCKED opcjonalnie" "zadanie-05/dowody/recovery.log"
     if (( prov )); then
       # Bezpieczny negatyw na RPi5: bez ruszania /boot i partycji - PCR5 zmieniamy w TPM (do reboota)
       vf_check "S05-R13" "NEGATYW (bezpieczny): po 'tpm2_pcrextend' PCR5 unseal odmawia; /boot i dane nietknięte; PCR wracają po reboocie" bash -c "
@@ -102,7 +102,7 @@ vm|rpi5)
       vf_skip "S05-R13" "wymaga zainicjowanego LUKS (S05-R2)"
     fi
   fi
-  vf_manual "S05-${L}16" "po serii negatywów: tpm2_getcap properties-variable | grep LOCKOUT; w razie blokady tpm2_dictionarylockout --clear-lockout" "evidence/stage-05/da-lockout.log"
+  vf_manual "S05-${L}16" "po serii negatywów: tpm2_getcap properties-variable | grep LOCKOUT; w razie blokady tpm2_dictionarylockout --clear-lockout" "zadanie-05/dowody/da-lockout.log"
   ;;
 esac
 vf_end

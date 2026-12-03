@@ -2,16 +2,16 @@
 # Etap 05 / HOST: test LOGIKI polityki PCR na programowym TPM (swtpm) - bez RPi5 i bez dm-crypt.
 #
 # Co jest testowane NAPRAWDĘ: te same skrypty, które trafiają do obrazu (measure-lib.sh, luks-tpm-lib.sh,
-# measured-boot.sh, luks-tpm-update.sh) są WYCIĘTE z scripts/Yocto.sh i uruchomione na swtpm:
+# measured-boot.sh, luks-tpm-update.sh) są WYCIĘTE z zadanie-05/artefakty/Yocto.sh i uruchomione na swtpm:
 #   seal pod PCR -> unseal w stanie zaufanym -> odmowa po zmianie cmdline/kernela/config.txt
 #   -> przewidywanie PCR i re-sealing "next" przed aktualizacją -> rollback kernela.
 # Czego NIE testuje: dm-crypt/LUKS (slot z passphrase), prawdziwego firmware RPi5, sprzętowego TPM.
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-# shellcheck source=../lib.sh
-source "$HERE/../lib.sh"
+# shellcheck source=../../verification/lib.sh
+source "$HERE/../../verification/lib.sh"
 vf_begin 05 host "$@"
-YOCTO="$VF_ROOT/scripts/Yocto.sh"
+YOCTO="$VF_ROOT/zadanie-05/artefakty/Yocto.sh"
 
 for b in swtpm swtpm_setup swtpm_ioctl tpm2_startup tpm2_shutdown tpm2_pcrread tpm2_createprimary openssl awk; do
   have "$b" || { echo "Brak '$b'. Ubuntu: sudo apt install swtpm swtpm-tools tpm2-tools openssl"; exit 2; }

@@ -2,21 +2,28 @@
 
 **Status:** `SUCCESS` · **poziom testów:** RPi5 + fizyczny TPM; HOST (swtpm) dla zmiany kernela i aktualizacji
 
-Portal: [etap](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/tasks/05-luks-tpm/) · [weryfikacja](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/verification/stage-05/) · [dowody](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/evidence/stage-05/) · [notatka](../docs/engineering-notes/stage-05.md)
+Portal: [etap](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/tasks/05-luks-tpm/) · [weryfikacja](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/verification/stage-05/) · [dowody](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/evidence/stage-05/) · [notatka](notatka.md)
 
-Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się sprawdzić na GitHubie: fragmenty logów są skopiowane dosłownie z plików w [`evidence/stage-05/`](../evidence/stage-05/), a każdy link prowadzi do pliku źródłowego.
+Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się sprawdzić na GitHubie: fragmenty logów są skopiowane dosłownie z plików w [`dowody/`](dowody/), a każdy link prowadzi do pliku źródłowego.
+
+| Folder / plik | Zawartość |
+|---|---|
+| [`artefakty/`](artefakty/) | `Yocto.sh` (identyczna kopia z zadania 04; receptura `luks-tpm`) |
+| [`weryfikacja/`](weryfikacja/) | `verify.sh` i skrypty pomocnicze (wspólna biblioteka: [`verification/`](../verification/)) |
+| [`dowody/`](dowody/) | logi przebiegów, `CRITERIA-<poziom>.md`, dowody kroków ręcznych |
+| [`notatka.md`](notatka.md) | notatka projektowa (ta sama treść co na portalu) |
 
 ## Kryteria programu → dowody
 
 | # | Kryterium | Dowód | Gdzie w logu |
 |---|---|---|---|
-| C1 | Partycja otwiera się automatycznie wyłącznie przy nienaruszonym łańcuchu bootowania | [`verify-rpi5-20250626-111638.log`](../evidence/stage-05/verify-rpi5-20250626-111638.log), [`positive.log`](../evidence/stage-05/positive.log) | S05-R2 … R9 PASS (LUKS2, 2 sloty, polityka `sha256:0,1,4,5,7`); `UNLOCKED(current)`, `/data` zamontowane |
-| C2 | Po manipulacji (zmiana kernela/konfiguracji): odmowa + ścieżka recovery z passphrase | ten sam log, [`negative-cmdline.log`](../evidence/stage-05/negative-cmdline.log), [`recovery.log`](../evidence/stage-05/recovery.log), [`verify-host-20261201-234046.log`](../evidence/stage-05/verify-host-20261201-234046.log) | S05-R13 PASS (po `tpm2_pcrextend` PCR5 unseal odmawia); recovery passphrase; zmiana kernela/cmdline na swtpm: S05-H7 … H10 |
-| C3 | Scenariusz aktualizacji: nowe PCR → re-sealing wpisany w procedurę update’u, opisany w notatce | [`update.log`](../evidence/stage-05/update.log), [`update-refused-untrusted.log`](../evidence/stage-05/update-refused-untrusted.log), log HOST | `next.*` pod przewidywane PCR, wszystkie `ZGODNE`; odmowa z niezaufanego stanu; S05-H11 … H15 PASS |
+| C1 | Partycja otwiera się automatycznie wyłącznie przy nienaruszonym łańcuchu bootowania | [`verify-rpi5-20250626-111638.log`](dowody/verify-rpi5-20250626-111638.log), [`positive.log`](dowody/positive.log) | S05-R2 … R9 PASS (LUKS2, 2 sloty, polityka `sha256:0,1,4,5,7`); `UNLOCKED(current)`, `/data` zamontowane |
+| C2 | Po manipulacji (zmiana kernela/konfiguracji): odmowa + ścieżka recovery z passphrase | ten sam log, [`negative-cmdline.log`](dowody/negative-cmdline.log), [`recovery.log`](dowody/recovery.log), [`verify-host-20261201-234046.log`](dowody/verify-host-20261201-234046.log) | S05-R13 PASS (po `tpm2_pcrextend` PCR5 unseal odmawia); recovery passphrase; zmiana kernela/cmdline na swtpm: S05-H7 … H10 |
+| C3 | Scenariusz aktualizacji: nowe PCR → re-sealing wpisany w procedurę update’u, opisany w notatce | [`update.log`](dowody/update.log), [`update-refused-untrusted.log`](dowody/update-refused-untrusted.log), log HOST | `next.*` pod przewidywane PCR, wszystkie `ZGODNE`; odmowa z niezaufanego stanu; S05-H11 … H15 PASS |
 
 ## Fragmenty logów (dosłownie)
 
-**Wynik kontroli na RPi5** · [`verify-rpi5-20250626-111638.log`](../evidence/stage-05/verify-rpi5-20250626-111638.log)
+**Wynik kontroli na RPi5** · [`verify-rpi5-20250626-111638.log`](dowody/verify-rpi5-20250626-111638.log)
 
 ```text
 PASS   S05-R1   cryptsetup i tpm2-tools w obrazie
@@ -38,7 +45,7 @@ MANUAL S05-R16  po serii negatywów: tpm2_getcap properties-variable | grep LOCK
 PASS=12  FAIL=0  WARN=0  MANUAL=4  SKIP=0
 ```
 
-**Pozytyw** · [`positive.log`](../evidence/stage-05/positive.log)
+**Pozytyw** · [`positive.log`](dowody/positive.log)
 
 ```text
 UNLOCKED(current)
@@ -46,7 +53,7 @@ TARGET SOURCE                 FSTYPE OPTIONS
 /data  /dev/mapper/securedata ext4   rw,relatime
 ```
 
-**Odmowa (komunikat luks-tpm-unlock)** · [`negative-cmdline.log`](../evidence/stage-05/negative-cmdline.log)
+**Odmowa (komunikat luks-tpm-unlock)** · [`negative-cmdline.log`](dowody/negative-cmdline.log)
 
 ```text
 luks-tpm: ODMOWA - lancuch bootowania inny niz zapieczetowany (zmiana kernela/konfiguracji?).
@@ -55,14 +62,14 @@ luks-tpm: po weryfikacji, ze zmiana jest zamierzona: luks-tpm-reseal --now
 LOCKED: polityka PCR niespelniona
 ```
 
-**Recovery** · [`recovery.log`](../evidence/stage-05/recovery.log)
+**Recovery** · [`recovery.log`](dowody/recovery.log)
 
 ```text
 luks-tpm: odblokowano passphrase; zamontowano /data
 luks-tpm: Jesli zmiana lancucha bootu jest ZAMIERZONA i zweryfikowana: luks-tpm-reseal --now
 ```
 
-**Aktualizacja: przewidywane vs żywe PCR** · [`update.log`](../evidence/stage-05/update.log)
+**Aktualizacja: przewidywane vs żywe PCR** · [`update.log`](dowody/update.log)
 
 ```text
 current: jest (selekcja: sha256:0,1,4,5,7)
@@ -74,7 +81,7 @@ PCR 5: ZGODNE
 PCR 7: ZGODNE
 ```
 
-**HOST (swtpm): podsumowanie** · [`verify-host-20261201-234046.log`](../evidence/stage-05/verify-host-20261201-234046.log)
+**HOST (swtpm): podsumowanie** · [`verify-host-20261201-234046.log`](dowody/verify-host-20261201-234046.log)
 
 ```text
 PASS   S05-H1   swtpm startuje czysto: PCR 0-7 = 0 (tak wygląda start bez żadnych pomiarów)
@@ -101,20 +108,20 @@ PASS=16  FAIL=0  WARN=1  MANUAL=0  SKIP=0
 
 | Plik | Rola |
 |---|---|
-| [`verification/stage-05/verify.sh`](../verification/stage-05/verify.sh) | procedura weryfikacji (poziomy `host`, `vm`, `rpi5`) |
-| [`verification/stage-05/host-swtpm-test.sh`](../verification/stage-05/host-swtpm-test.sh) | 16 scenariuszy PCR / seal / update na swtpm (bez sprzętu) |
-| [`scripts/Yocto.sh`](../scripts/Yocto.sh) | `luks-tpm-provision`, `-unlock`, `-recover`, `-reseal`, `-update` (receptura `luks-tpm`) |
-| [`evidence/stage-05/`](../evidence/stage-05/) | dowody |
+| [`weryfikacja/verify.sh`](weryfikacja/verify.sh) | procedura weryfikacji (poziomy `host`, `vm`, `rpi5`) |
+| [`weryfikacja/host-swtpm-test.sh`](weryfikacja/host-swtpm-test.sh) | 16 scenariuszy PCR / seal / update na swtpm (bez sprzętu) |
+| [`artefakty/Yocto.sh`](artefakty/Yocto.sh) | kopia skryptu z zadania 04; `luks-tpm-provision`, `-unlock`, `-recover`, `-reseal`, `-update` (receptura `luks-tpm`) |
+| [`dowody/`](dowody/) | dowody |
 | [`docs/verification/stage-05.md`](../docs/verification/stage-05.md) | opis każdej kontroli i oczekiwanego wyniku |
 
 ## Jak sprawdzić samodzielnie
 
-Na GitHubie: logikę seal/unseal (`seal_key`, `unseal_key`) i przewidywania PCR (`predict_pcrs`) znajdziesz w [`scripts/Yocto.sh`](../scripts/Yocto.sh). Scenariusze HOST są w [`verification/stage-05/host-swtpm-test.sh`](../verification/stage-05/host-swtpm-test.sh).
+Na GitHubie: logikę seal/unseal (`seal_key`, `unseal_key`) i przewidywania PCR (`predict_pcrs`) znajdziesz w [`artefakty/Yocto.sh`](artefakty/Yocto.sh). Scenariusze HOST są w [`weryfikacja/host-swtpm-test.sh`](weryfikacja/host-swtpm-test.sh).
 
 Na żywo, bez sprzętu (Ubuntu 24.04, wymaga `swtpm`, `tpm2-tools`, `cryptsetup`):
 
 ```bash
-bash verification/stage-05/verify.sh host
+bash zadanie-05/weryfikacja/verify.sh host
 ```
 
 ```bash
@@ -124,7 +131,8 @@ lab-verify 5
 
 ## Ograniczenia dowodów
 
-- **Granice modelu bezpieczeństwa.** Polityka PCR obejmuje pliki z `/boot` (config, DT, kernel, cmdline). Rootfs nie jest zaszyfrowany ani mierzony, więc zmiana rootfs na nośniku (np. skryptu odblokowania) nie zmienia PCR. Po odblokowaniu PCR nie są dodatkowo rozszerzane, więc proces z uprawnieniami root może ponownie wykonać unseal (S05-R13 sam robi unseal po starcie). Opis: [notatka 05](../docs/engineering-notes/stage-05.md#mini-threat-model-3-zdania).
+- Ścieżki w treści logów (`evidence/stage-NN/…`, `verification/stage-NN/…`) to układ repo sprzed przeniesienia plików do `zadanie-NN/`.
+- **Granice modelu bezpieczeństwa.** Polityka PCR obejmuje pliki z `/boot` (config, DT, kernel, cmdline). Rootfs nie jest zaszyfrowany ani mierzony, więc zmiana rootfs na nośniku (np. skryptu odblokowania) nie zmienia PCR. Po odblokowaniu PCR nie są dodatkowo rozszerzane, więc proces z uprawnieniami root może ponownie wykonać unseal (S05-R13 sam robi unseal po starcie). Opis: [notatka 05](notatka.md#mini-threat-model-3-zdania).
 - `positive.log`, `negative-cmdline.log` i `recovery.log` nie mają nagłówka z datą i poleceniem, więc nie da się z nich odczytać, kiedy i w którym przebiegu powstały.
 - Test S05-R13 na sprzęcie to `tpm2_pcrextend` PCR5 (bez zmiany plików). `negative-cmdline.log` zawiera komunikat `luks-tpm-unlock` w stanie odmowy. Rzeczywistą zmianę kernela i `cmdline.txt` sprawdzono na swtpm (S05-H7 … H10).
 - `recovery.log` to wyjście `luks-tpm-recover`, a nie `cryptsetup --test-passphrase` opisanego w procedurze S05-R14.

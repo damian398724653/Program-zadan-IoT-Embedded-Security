@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # Etap 03 - peryferia RPi5. Poziomy: rpi5 (pełny test), host (analiza raportu pobranego z płytki). VM: N/D.
-#   rpi5:  sudo bash verification/stage-03/verify.sh rpi5
-#   host:  PI_SSH=gentoo@192.168.x.y bash verification/stage-03/verify.sh host     (albo REPORT=plik)
+#   rpi5:  sudo bash zadanie-03/weryfikacja/verify.sh rpi5
+#   host:  PI_SSH=gentoo@192.168.x.y bash zadanie-03/weryfikacja/verify.sh host     (albo REPORT=plik)
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-# shellcheck source=../lib.sh
-source "$HERE/../lib.sh"
+# shellcheck source=../../verification/lib.sh
+source "$HERE/../../verification/lib.sh"
 vf_begin 03 "$@"
 # kryteria programu -> kontrole i pliki dowodowe (CRITERIA-<poziom>.md)
 vf_criterion C1 'Lista peryferiów z dowodem działania każdego (log/test)' 'S03-R1 S03-R2 S03-R3 S03-R4 S03-R5 S03-R6 S03-R7 S03-R8 S03-R9 S03-R10 S03-R15' 'functional-proof.log peripherals-report-*.txt'
 vf_criterion C2 'Dla min. dwóch rozumie sterownik i wpis w Device Tree' 'S03-R11 S03-R12' ''
 vf_criterion C3 'Jedno peryferium celowo wyłączone i włączone z powrotem przez zmianę DT/konfiguracji kernela (nie raspi-config)' 'S03-R14' 'toggle-*'
-NOTE="$VF_ROOT/docs/engineering-notes/stage-03.md"
+NOTE="$VF_ROOT/zadanie-03/notatka.md"
 REPORT_DEV=/var/log/peripherals-report.txt
 
 # ---- tryb prowadzony (--guided) ----
@@ -81,10 +81,10 @@ rpi5)
   /usr/local/sbin/peripherals-test.sh >/dev/null 2>&1
   if [[ -r $REPORT_DEV ]]; then report_checks "$REPORT_DEV" R; else vf_check S03-R0b "raport $REPORT_DEV powstał" false; fi
   vf_section "RPi5: ostrzeżenia kernela"
-  vf_warn S03-R13 "dmesg bez undervoltage/timeout/fail" bash -c "! dmesg 2>/dev/null | grep -Ei 'under.?voltage|timeout|probe.*failed|fail' | grep -v -i 'firmware.*direct'"
+  vf_warn S03-R13 "dmesg bez undervoltage/timeout/fail" bash -c "! dmesg 2>/dev/null | grep -Ei 'under.?voltage|timeout|probe.*failed|fail' | grep -v -i 'direct firmware load'"
   vf_section "Przełączenie peryferium przez Device Tree (bez raspi-config)"
-  vf_manual S03-R14 "sudo bash verification/stage-03/toggle-test.sh start i2c  (3 fazy: off -> reboot -> on -> reboot)" "evidence/stage-03/toggle-i2c-*.log (zawiera diff DT przed/po)"
-  vf_manual S03-R15 "dowód funkcjonalny wzmocniony: dysk NVMe na PCIe, pętla GPIO, loopback SPI, pendrive USB, audio/HDMI (docs/verification/stage-03.md)" "evidence/stage-03/"
+  vf_manual S03-R14 "sudo bash zadanie-03/weryfikacja/toggle-test.sh start i2c  (3 fazy: off -> reboot -> on -> reboot)" "zadanie-03/dowody/toggle-i2c-*.log (zawiera diff DT przed/po)"
+  vf_manual S03-R15 "dowód funkcjonalny wzmocniony: dysk NVMe na PCIe, pętla GPIO, loopback SPI, pendrive USB, audio/HDMI (docs/verification/stage-03.md)" "zadanie-03/dowody/"
   ;;
 host)
   vf_section "HOST: analiza raportu z płytki"
@@ -94,10 +94,10 @@ host)
     R="$(mktemp)"; trap 'rm -f "$R"' EXIT
     vf_check S03-H0 "pobrano raport z płytki po SSH (scp $REPORT_DEV)" scp -q -o BatchMode=yes -o ConnectTimeout=8 "$PI_SSH:$REPORT_DEV" "$R"
   fi
-  if [[ -n "$R" && -s "$R" ]]; then report_checks "$R" H; mkdir -p "$VF_ROOT/evidence/stage-03"; cp "$R" "$VF_ROOT/evidence/stage-03/peripherals-report-$(date -u +%Y%m%d-%H%M%S).txt"
+  if [[ -n "$R" && -s "$R" ]]; then report_checks "$R" H; cp "$R" "$(vf_evfile "peripherals-report-$(date -u +%Y%m%d-%H%M%S).txt")"
   else vf_manual S03-H0 "uruchom na płytce: sudo peripherals-test.sh, potem tu: PI_SSH=user@rpi5 lub REPORT=<plik> (raport powstaje w /var/log/peripherals-report.txt)"; fi
   vf_check S03-H13 "notatka etapu: sterownik + DT dla ≥2 peryferiów, threat model" bash -c "grep -qi 'device tree\\|DT' '$NOTE' && grep -qi 'threat' '$NOTE'"
-  vf_manual S03-H14 "demo 30 min: lista peryferiów z dowodem każdego + przełączenie jednego przez DT + 2-3 pytania 'dlaczego'" "evidence/stage-03/"
+  vf_manual S03-H14 "demo 30 min: lista peryferiów z dowodem każdego + przełączenie jednego przez DT + 2-3 pytania 'dlaczego'" "zadanie-03/dowody/"
   ;;
 vm) vf_na "peryferia fizyczne (WiFi, PCIe, GPIO, I2C, SPI, HDMI) istnieją tylko na płytce; QEMU ich nie odtwarza" ;;
 esac

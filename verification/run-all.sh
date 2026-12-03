@@ -3,7 +3,9 @@
 #   bash verification/run-all.sh [host|vm|rpi5] [--guided] [--no-export] [etapy...]
 #   na urządzeniu: lab-verify all [--guided] [etapy...]
 set -uo pipefail
-HERE="$(cd "$(dirname "$0")" && pwd)"
+HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/.." && pwd)"
+# skrypt etapu: na urządzeniu i dla etapów jeszcze nieprzeniesionych $HERE/stage-NN/verify.sh, w repo zadanie-NN/weryfikacja/verify.sh
+vpath() { if [[ -r $HERE/stage-$1/verify.sh ]]; then echo "$HERE/stage-$1/verify.sh"; else echo "$ROOT/zadanie-$1/weryfikacja/verify.sh"; fi; }
 # shellcheck source=lib.sh
 source "$HERE/lib.sh"
 level=""; guided=(); noexp=0; stages=()
@@ -18,14 +20,14 @@ for a in "$@"; do
 done
 [[ -n $level ]] || level="$(vf_detect_level)"
 if (( ${#stages[@]} == 0 )); then
-  for d in "$HERE"/stage-*/; do stages+=("$(basename "$d" | sed 's/stage-//')"); done
+  for n in 01 02 03 04 05 06 07; do [[ -r $(vpath "$n") ]] && stages+=("$n"); done
 fi
 echo "Poziom: ${level^^} · etapy: ${stages[*]} ${guided[*]}"
 worst=0
 for n in "${stages[@]}"; do
-  [[ -x $HERE/stage-$n/verify.sh || -r $HERE/stage-$n/verify.sh ]] || { echo "brak etapu $n"; continue; }
+  [[ -r $(vpath "$n") ]] || { echo "brak etapu $n"; continue; }
   printf '\n━━━━━━━━━━━━━━━━━━━━ ETAP %s ━━━━━━━━━━━━━━━━━━━━\n' "$n"
-  bash "$HERE/stage-$n/verify.sh" "$level" "${guided[@]}" --no-export || worst=1
+  bash "$(vpath "$n")" "$level" "${guided[@]}" --no-export || worst=1
 done
 echo
 bash "$HERE/status.sh"

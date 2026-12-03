@@ -2,4 +2,4 @@
 
 Opis kroków, oczekiwane wyniki i demo: `docs/verification/stage-05.md` (strona „Weryfikacja → 05" w serwisie).
 
-Uruchomienie: `bash verification/stage-05/verify.sh [host|vm|rpi5]`.
+Uruchomienie: `bash zadanie-05/weryfikacja/verify.sh [host|vm|rpi5]`.

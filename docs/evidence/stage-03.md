@@ -9,9 +9,9 @@
 
 | ID | Krok | Dowód |
 |---|---|---|
-| S03-R14 | Przełączenie I2C przez DT | [`toggle-i2c-20261202-005342/`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/evidence/stage-03/toggle-i2c-20261202-005342): `toggle.log`, `config-*.txt`, diffy DT |
-| S03-R15 | Dowody funkcjonalne | [`functional-proof.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-03/functional-proof.log) |
-| S03-R13 (WARN) | dmesg | brak firmware specyficznego dla płytki (sterownik ładuje ogólny) i brak initramfs; oba nieszkodliwe. WARN zostaje, bo filtr w skrypcie (`firmware.*direct`) nie pasuje do komunikatu „Direct firmware load” |
+| S03-R14 | Przełączenie I2C przez DT | [`toggle-i2c-20261202-005342/`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/zadanie-03/dowody/toggle-i2c-20261202-005342): `toggle.log`, `config-*.txt`, diffy DT |
+| S03-R15 | Dowody funkcjonalne | [`functional-proof.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-03/dowody/functional-proof.log) |
+| S03-R13 (WARN) | dmesg | brak firmware specyficznego dla płytki (sterownik ładuje ogólny) i brak initramfs; oba nieszkodliwe. W logu WARN, bo ówczesny filtr w skrypcie (`firmware.*direct`) nie pasował do komunikatu „Direct firmware load”; filtr poprawiono 2026-12-03 (komunikat o initramfs nadal daje WARN) |
 
 !!! warning "Ograniczenia dowodów"
     - `functional-proof.log` to w większości **wyliczenie urządzeń** (`lsusb`, `gpioinfo`, `ls /dev/spidev*`, `aplay -l`, stan HDMI), a nie test działania. Skan I2C nie znalazł żadnego urządzenia, bo nic nie było podłączone do magistrali. Nie było odczytu z NVMe ani pętli GPIO/SPI. Działanie w ścisłym sensie pokazują: Ethernet (link + ping), WiFi (skan obu pasm), USB (pendrive widziany jako dysk), HDMI (`connected`).
@@ -22,30 +22,30 @@ Pierwsze wpisy FAZA 1 w `toggle.log` (FAIL) wynikały z błędu w teście: liczy
 
 ## Kryteria → kontrole
 
---8<-- "evidence/stage-03/CRITERIA-rpi5.md:5:9"
+--8<-- "zadanie-03/dowody/CRITERIA-rpi5.md:5:9"
 
 ## Logi
 
 ??? success "toggle.log i diff Device Tree"
     ```text
-    --8<-- "evidence/stage-03/toggle-i2c-20261202-005342/toggle.log"
+    --8<-- "zadanie-03/dowody/toggle-i2c-20261202-005342/toggle.log"
     ```
     ```diff
-    --8<-- "evidence/stage-03/toggle-i2c-20261202-005342/dt-before-vs-off.diff"
+    --8<-- "zadanie-03/dowody/toggle-i2c-20261202-005342/dt-before-vs-off.diff"
     ```
     ```diff
-    --8<-- "evidence/stage-03/toggle-i2c-20261202-005342/dt-off-vs-on.diff"
+    --8<-- "zadanie-03/dowody/toggle-i2c-20261202-005342/dt-off-vs-on.diff"
     ```
 
 ??? success "functional-proof.log · wifi-scan-bands.log"
     ```text
-    --8<-- "evidence/stage-03/functional-proof.log"
+    --8<-- "zadanie-03/dowody/functional-proof.log"
     ```
     ```text
-    --8<-- "evidence/stage-03/wifi-scan-bands.log"
+    --8<-- "zadanie-03/dowody/wifi-scan-bands.log"
     ```
 
 ??? success "verify-rpi5-20261202-010453.log: końcowy przebieg"
     ```text
-    --8<-- "evidence/stage-03/verify-rpi5-20261202-010453.log"
+    --8<-- "zadanie-03/dowody/verify-rpi5-20261202-010453.log"
     ```

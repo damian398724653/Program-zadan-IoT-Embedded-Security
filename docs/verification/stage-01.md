@@ -9,8 +9,8 @@ Gentoo to maszyna wirtualna — tu zdajesz na VM. Host sprawdza tylko KVM.
 
 | Poziom | Po co | Polecenie |
 |---|---|---|
-| HOST | preflight: KVM, obraz | `bash verification/stage-01/verify.sh host` |
-| VM | **tu zdajesz**: kernel, profil, USE | `bash verification/stage-01/verify.sh vm`  *(wewnątrz Gentoo)* |
+| HOST | preflight: KVM, obraz | `bash zadanie-01/weryfikacja/verify.sh host` |
+| VM | **tu zdajesz**: kernel, profil, USE | `bash zadanie-01/weryfikacja/verify.sh vm`  *(wewnątrz Gentoo)* |
 | RPi5 | nie dotyczy — fizyczny ARM64 to etap 02 | — |
 
 ## Kryteria i dowody
@@ -53,5 +53,5 @@ Gentoo to maszyna wirtualna — tu zdajesz na VM. Host sprawdza tylko KVM.
     | S01-V12 | Układ dysku | `findmnt / /efi` | root ext4, ESP vfat |
     | S01-V13 | OpenRC | `rc-status` | `sshd`, `dhcpcd` = started |
     | S01-V14 | Sieć | `ping 1.1.1.1` | odpowiedź (WARN, gdy brak) |
-    | S01-V15 | Dowód do repo | zrzut konsoli po starcie + log | `evidence/stage-01/` |
+    | S01-V15 | Dowód do repo | zrzut konsoli po starcie + log | `zadanie-01/dowody/` |
 

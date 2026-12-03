@@ -9,8 +9,8 @@ Symulujemy tylko to, co grozi uszkodzeniem urządzenia (zmiana `cmdline.txt`/ker
 
 | Poziom | Po co | Polecenie |
 |---|---|---|
-| HOST | **logika PCR / seal / update na swtpm** (16 testów, bez sprzętu) | `bash verification/stage-05/verify.sh host` |
-| VM | opcjonalnie: przećwiczenie LUKS bez ryzyka dla karty | `bash verification/stage-05/verify.sh vm` |
+| HOST | **logika PCR / seal / update na swtpm** (16 testów, bez sprzętu) | `bash zadanie-05/weryfikacja/verify.sh host` |
+| VM | opcjonalnie: przećwiczenie LUKS bez ryzyka dla karty | `bash zadanie-05/weryfikacja/verify.sh vm` |
 | RPi5 | **tu zdajesz**: stan, pozytyw, bezpieczny negatyw (zmiana PCR5 w TPM, bez ruszania `/boot`), recovery | `lab-verify 5`<br>`/usr/share/embedded-lab/verification/stage-05/verify.sh` |
 
 ## Kryteria i dowody
@@ -22,7 +22,7 @@ Symulujemy tylko to, co grozi uszkodzeniem urządzenia (zmiana `cmdline.txt`/ker
 | C3 | **Scenariusz aktualizacji**: nowe PCR → re-sealing wpisany w procedurę update'u, opisany w notatce | S05-H11 … H15, V15, R15 |
 
 ??? abstract "Poziom 1 — HOST (swtpm)"
-    Test uruchamia **te same skrypty, które trafiają do obrazu** (`measure-lib.sh`, `luks-tpm-lib.sh`, `measured-boot.sh`, `luks-tpm-update.sh` — wycinane z `scripts/Yocto.sh`) na programowym TPM. „Restart" to `Shutdown(CLEAR)` + reinit + `Startup(CLEAR)`, czyli PCR wracają do zera tak jak po czystym rebocie.
+    Test uruchamia **te same skrypty, które trafiają do obrazu** (`measure-lib.sh`, `luks-tpm-lib.sh`, `measured-boot.sh`, `luks-tpm-update.sh` — wycinane z `zadanie-05/artefakty/Yocto.sh`) na programowym TPM. „Restart" to `Shutdown(CLEAR)` + reinit + `Startup(CLEAR)`, czyli PCR wracają do zera tak jak po czystym rebocie.
 
     | ID | Co dowodzi | Oczekiwany wynik |
     |---|---|---|
@@ -44,7 +44,7 @@ Symulujemy tylko to, co grozi uszkodzeniem urządzenia (zmiana `cmdline.txt`/ker
     | S05-H16 | Znane ograniczenie | **WARN z założenia**: root powtarzający skróty z `events.log` odblokowuje klucz — pomiar userspace nie jest odporny na kod już działający z uprawnieniami roota |
 
 ??? abstract "Poziom 2 — VM (QEMU)"
-    Uruchom: `bash verification/stage-05/verify.sh vm`
+    Uruchom: `bash zadanie-05/weryfikacja/verify.sh vm`
 
     Najpierw automat tylko do odczytu (bezpieczny dla danych), potem scenariusze ręczne. **Rób je na nośniku testowym** (obraz QEMU albo osobna karta), nie na danych, których nie chcesz stracić.
 
@@ -101,4 +101,4 @@ Symulujemy tylko to, co grozi uszkodzeniem urządzenia (zmiana `cmdline.txt`/ker
     sudo cp /root/cmdline.txt.bak /boot/cmdline.txt
     ```
 
-    Zapisz zrzuty kroków 4 i 5 do `evidence/stage-05/`.
+    Zapisz zrzuty kroków 4 i 5 do `zadanie-05/dowody/`.

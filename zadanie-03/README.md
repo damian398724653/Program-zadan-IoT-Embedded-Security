@@ -2,21 +2,28 @@
 
 **Status:** `SUCCESS` · **poziom testów:** RPi5
 
-Portal: [etap](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/tasks/03-peripherals/) · [weryfikacja](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/verification/stage-03/) · [dowody](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/evidence/stage-03/) · [notatka](../docs/engineering-notes/stage-03.md)
+Portal: [etap](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/tasks/03-peripherals/) · [weryfikacja](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/verification/stage-03/) · [dowody](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/evidence/stage-03/) · [notatka](notatka.md)
 
-Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się sprawdzić na GitHubie: fragmenty logów są skopiowane dosłownie z plików w [`evidence/stage-03/`](../evidence/stage-03/), a każdy link prowadzi do pliku źródłowego.
+Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się sprawdzić na GitHubie: fragmenty logów są skopiowane dosłownie z plików w [`dowody/`](dowody/), a każdy link prowadzi do pliku źródłowego.
+
+| Folder / plik | Zawartość |
+|---|---|
+| [`artefakty/`](artefakty/) | `gentoo-rpi5-flash.sh` (identyczna kopia z zadania 02; instaluje narzędzia peryferiów) |
+| [`weryfikacja/`](weryfikacja/) | `verify.sh` i skrypty pomocnicze (wspólna biblioteka: [`verification/`](../verification/)) |
+| [`dowody/`](dowody/) | logi przebiegów, `CRITERIA-<poziom>.md`, dowody kroków ręcznych |
+| [`notatka.md`](notatka.md) | notatka projektowa (ta sama treść co na portalu) |
 
 ## Kryteria programu → dowody
 
 | # | Kryterium | Dowód | Gdzie w logu |
 |---|---|---|---|
-| C1 | Lista peryferiów z dowodem działania każdego (log/test) | [`verify-rpi5-20261202-010453.log`](../evidence/stage-03/verify-rpi5-20261202-010453.log), [`functional-proof.log`](../evidence/stage-03/functional-proof.log), [`wifi-scan-bands.log`](../evidence/stage-03/wifi-scan-bands.log) | S03-R1 … R10 PASS (końcowy przebieg) |
-| C2 | Dla min. dwóch rozumie sterownik i wpis w Device Tree | ten sam log, [notatka 03](../docs/engineering-notes/stage-03.md), sekcja „Sterownik i Device Tree” | S03-R11, R12: `macb` → `/axi/pcie@1000120000/rp1/ethernet@100000`, `brcmfmac` → `/axi/mmc@1100000/wifi@1` |
-| C3 | Jedno peryferium celowo wyłączone i włączone z powrotem przez zmianę DT/konfiguracji kernela (nie raspi-config) | [`toggle-i2c-20261202-005342/`](../evidence/stage-03/toggle-i2c-20261202-005342/) | `toggle.log`: PASS zniknęło / PASS znów widoczne; `config-off.txt` ma `dtparam=i2c_arm=off`; diffy DT: `status = "okay"` ↔ `"disabled"` |
+| C1 | Lista peryferiów z dowodem działania każdego (log/test) | [`verify-rpi5-20261202-010453.log`](dowody/verify-rpi5-20261202-010453.log), [`functional-proof.log`](dowody/functional-proof.log), [`wifi-scan-bands.log`](dowody/wifi-scan-bands.log) | S03-R1 … R10 PASS (końcowy przebieg) |
+| C2 | Dla min. dwóch rozumie sterownik i wpis w Device Tree | ten sam log, [notatka 03](notatka.md), sekcja „Sterownik i Device Tree” | S03-R11, R12: `macb` → `/axi/pcie@1000120000/rp1/ethernet@100000`, `brcmfmac` → `/axi/mmc@1100000/wifi@1` |
+| C3 | Jedno peryferium celowo wyłączone i włączone z powrotem przez zmianę DT/konfiguracji kernela (nie raspi-config) | [`toggle-i2c-20261202-005342/`](dowody/toggle-i2c-20261202-005342/) | `toggle.log`: PASS zniknęło / PASS znów widoczne; `config-off.txt` ma `dtparam=i2c_arm=off`; diffy DT: `status = "okay"` ↔ `"disabled"` |
 
 ## Fragmenty logów (dosłownie)
 
-**Wynik końcowego przebiegu na RPi5** · [`verify-rpi5-20261202-010453.log`](../evidence/stage-03/verify-rpi5-20261202-010453.log)
+**Wynik końcowego przebiegu na RPi5** · [`verify-rpi5-20261202-010453.log`](dowody/verify-rpi5-20261202-010453.log)
 
 ```text
 PASS   S03-R0   narzędzie testowe zainstalowane przez instalator
@@ -37,7 +44,7 @@ PASS   S03-R15  (tryb prowadzony) dowód funkcjonalny wzmocniony: dysk NVMe na P
 PASS=14  FAIL=0  WARN=1  MANUAL=1  SKIP=0
 ```
 
-**Przełączenie I2C przez Device Tree** · [`toggle.log`](../evidence/stage-03/toggle-i2c-20261202-005342/toggle.log)
+**Przełączenie I2C przez Device Tree** · [`toggle.log`](dowody/toggle-i2c-20261202-005342/toggle.log)
 
 ```text
 [00:53:42] FAZA 0: stan wyjściowy
@@ -58,7 +65,7 @@ present(i2c)=yes
 [01:01:29] PASS: 'i2c' znów widoczne - cykl wyłącz/włącz zakończony
 ```
 
-**Diff DT: wyłączenie (przed → po)** · [`dt-before-vs-off.diff`](../evidence/stage-03/toggle-i2c-20261202-005342/dt-before-vs-off.diff)
+**Diff DT: wyłączenie (przed → po)** · [`dt-before-vs-off.diff`](dowody/toggle-i2c-20261202-005342/dt-before-vs-off.diff)
 
 ```text
 1147c1147
@@ -75,7 +82,7 @@ present(i2c)=yes
 > 					status = "disabled";
 ```
 
-**Skan WiFi: liczba trafień na częstotliwość (MHz)** · [`wifi-scan-bands.log`](../evidence/stage-03/wifi-scan-bands.log)
+**Skan WiFi: liczba trafień na częstotliwość (MHz)** · [`wifi-scan-bands.log`](dowody/wifi-scan-bands.log)
 
 ```text
       3 2437
@@ -86,10 +93,10 @@ present(i2c)=yes
 
 | Plik | Rola |
 |---|---|
-| [`verification/stage-03/verify.sh`](../verification/stage-03/verify.sh) | procedura weryfikacji (poziomy `rpi5`, `host`) |
-| [`verification/stage-03/toggle-test.sh`](../verification/stage-03/toggle-test.sh) | wyłączenie i włączenie peryferium przez DT (3 fazy, 2 restarty) |
-| [`scripts/gentoo-rpi5-flash.sh`](../scripts/gentoo-rpi5-flash.sh) | instaluje na płytce `peripherals-test.sh` i `periph-toggle.sh` |
-| [`evidence/stage-03/`](../evidence/stage-03/) | dowody |
+| [`weryfikacja/verify.sh`](weryfikacja/verify.sh) | procedura weryfikacji (poziomy `rpi5`, `host`) |
+| [`weryfikacja/toggle-test.sh`](weryfikacja/toggle-test.sh) | wyłączenie i włączenie peryferium przez DT (3 fazy, 2 restarty) |
+| [`artefakty/gentoo-rpi5-flash.sh`](artefakty/gentoo-rpi5-flash.sh) | kopia skryptu z zadania 02; instaluje na płytce `peripherals-test.sh` i `periph-toggle.sh` |
+| [`dowody/`](dowody/) | dowody |
 | [`docs/verification/stage-03.md`](../docs/verification/stage-03.md) | opis każdej kontroli i oczekiwanego wyniku |
 
 ## Jak sprawdzić samodzielnie
@@ -100,19 +107,20 @@ Na żywo:
 
 ```bash
 # NA RPI5 (katalog repo)
-sudo bash verification/stage-03/verify.sh rpi5
+sudo bash zadanie-03/weryfikacja/verify.sh rpi5
 ```
 
 ```bash
 # NA RPI5: przełączenie I2C (po każdym kroku reboot)
-sudo bash verification/stage-03/toggle-test.sh start i2c
+sudo bash zadanie-03/weryfikacja/toggle-test.sh start i2c
 ```
 
 ## Ograniczenia dowodów
 
+- Ścieżki w treści logów (`evidence/stage-NN/…`, `verification/stage-NN/…`) to układ repo sprzed przeniesienia plików do `zadanie-NN/`.
 - `functional-proof.log` to w większości wyliczenie urządzeń (`lsusb`, `gpioinfo`, `ls /dev/spidev*`, `aplay -l`, stan HDMI), a nie test działania. Skan I2C nie znalazł żadnego układu (nic nie było podłączone). Nie było odczytu z NVMe ani pętli GPIO/SPI. Działanie w ścisłym sensie pokazują Ethernet (link + ping), WiFi (skan obu pasm), USB (pendrive jako dysk) i HDMI (`connected`).
 - `CRITERIA-rpi5.md` pokazuje C3 jako `[RĘCZNE]`, bo przełączenie wykonano osobnym skryptem `toggle-test.sh`. Dowodem jest katalog `toggle-i2c-20261202-005342/`.
-- S03-R13 (dmesg) zostaje WARN: filtr w skrypcie (`grep -v -i 'firmware.*direct'`) nie pasuje do komunikatu „Direct firmware load”, więc nieszkodliwy brak firmware specyficznego dla płytki jest zgłaszany. Drugi komunikat to brak initramfs (`rdinit=/init failed`), też nieszkodliwy.
+- S03-R13 (dmesg) w logu to WARN: ówczesny filtr (`grep -v -i 'firmware.*direct'`) nie pasował do komunikatu „Direct firmware load”, więc nieszkodliwy brak firmware specyficznego dla płytki był zgłaszany. Filtr poprawiono 2026-12-03. Drugi komunikat to brak initramfs (`rdinit=/init failed`), też nieszkodliwy; on nadal daje WARN.
 - W `toggle.log` dwie pierwsze próby fazy 1 dały FAIL. Przyczyną był błąd w teście (liczył też magistrale DDC HDMI `i2c-13/14`), poprawiony przed trzecią próbą.
 - `report-after.txt` (raport tuż po ponownym włączeniu I2C) ma FAIL dla WiFi 5 GHz z pojedynczego skanu. Końcowy przebieg ma PASS, a `wifi-scan-bands.log` pokazuje 5180 MHz w 3 skanach.
 - Raport zawiera prywatny adres IP płytki (`10.42.0.x`). Adresy MAC i numer seryjny są zamaskowane.

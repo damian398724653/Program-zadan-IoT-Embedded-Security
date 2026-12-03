@@ -2,10 +2,10 @@
 # Etap 04 - Yocto + measured boot (TPM) + PKCS#11 + OP-TEE. Poziomy: host (build/warstwy), vm (QEMU ARM64 + swtpm), rpi5.
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-# shellcheck source=../lib.sh
-source "$HERE/../lib.sh"
-# shellcheck source=../lib-tpm.sh
-source "$HERE/../lib-tpm.sh"
+# shellcheck source=../../verification/lib.sh
+source "$HERE/../../verification/lib.sh"
+# shellcheck source=../../verification/lib-tpm.sh
+source "$HERE/../../verification/lib-tpm.sh"
 vf_begin 04 "$@"
 # kryteria programu -> kontrole i pliki dowodowe (CRITERIA-<poziom>.md)
 vf_criterion C1 'Własna warstwa Yocto, czysty podział BSP / distro / aplikacje; obraz buduje się powtarzalnie i odpala też pod QEMU ARM64' 'S04-H3 S04-H4 S04-H5 S04-H6 S04-H7 S04-H8 S04-H9 S04-V*' ''
@@ -14,7 +14,7 @@ vf_criterion C3 'tpm2-tools + tpm2-pkcs11: klucz w TPM, podpis przez PKCS#11' 'S
 vf_criterion C4 'OP-TEE (RPi lub QEMU ARMv8): xtest przechodzi; PKCS#11 TA spięte z libp11/OpenSC' 'S04-V13 S04-V14 S04-V15 S04-R13' ''
 vf_criterion C5 'Notatka: TPM vs TEE — co chroni przed czym, kiedy który' 'S04-H10' ''
 WORKDIR="${WORKDIR:-$HOME/yocto-secure}"
-NOTE="$VF_ROOT/docs/engineering-notes/stage-04.md"
+NOTE="$VF_ROOT/zadanie-04/notatka.md"
 
 # ---- tryb prowadzony (--guided) ----
 guided_pkcs11() {
@@ -57,11 +57,11 @@ device_tpm_checks() { # wspólne dla vm i rpi5; L = V|R
 case "$VF_LEVEL" in
 host)
   vf_section "HOST: warstwy Yocto i powtarzalność"
-  vf_check S04-H1 "Yocto.sh: składnia + shellcheck" bash -c "bash -n '$VF_ROOT/scripts/Yocto.sh' && { ! command -v shellcheck >/dev/null || shellcheck -S warning '$VF_ROOT/scripts/Yocto.sh'; }"
-  vf_warn  S04-H2 "Yocto.sh check --profile qemu-tpm (zależności hosta)" timeout 120 "$VF_ROOT/scripts/Yocto.sh" check --profile qemu-tpm
+  vf_check S04-H1 "Yocto.sh: składnia + shellcheck" bash -c "bash -n '$VF_ROOT/zadanie-04/artefakty/Yocto.sh' && { ! command -v shellcheck >/dev/null || shellcheck -S warning '$VF_ROOT/zadanie-04/artefakty/Yocto.sh'; }"
+  vf_warn  S04-H2 "Yocto.sh check --profile qemu-tpm (zależności hosta)" timeout 120 "$VF_ROOT/zadanie-04/artefakty/Yocto.sh" check --profile qemu-tpm
   if [[ ! -d $WORKDIR/meta-rpi5-bsp ]]; then
     for id in S04-H3a S04-H3b S04-H3c S04-H4 S04-H5 S04-H6; do
-      vf_manual "$id" "warstwy Yocto nie istnieją w $WORKDIR - uruchom ./scripts/Yocto.sh init (WORKDIR=... jeśli inny katalog), potem powtórz" "evidence/stage-04/"
+      vf_manual "$id" "warstwy Yocto nie istnieją w $WORKDIR - uruchom ./zadanie-04/artefakty/Yocto.sh init (WORKDIR=... jeśli inny katalog), potem powtórz" "zadanie-04/dowody/"
     done
   else
     n=0; for l in bsp distro apps; do n=$((n+1)); sfx=$(echo abc | cut -c$n)
@@ -71,9 +71,9 @@ host)
     vf_check S04-H5 "podział odpowiedzialności: IMAGE_INSTALL tylko w warstwie aplikacji (nie w BSP/distro)" bash -c "test -d '$WORKDIR/meta-rpi5-bsp' && test -d '$WORKDIR/meta-rpi5-distro' && ! grep -rl 'IMAGE_INSTALL' '$WORKDIR/meta-rpi5-bsp' '$WORKDIR/meta-rpi5-distro' 2>/dev/null | grep -q ."
     vf_check S04-H6 "DISTRO=secure-rpi5 zdefiniowane w warstwie distro" bash -c "ls '$WORKDIR'/meta-rpi5-distro/conf/distro/*.conf >/dev/null 2>&1"
   fi
-  vf_manual S04-H7 "bitbake-layers show-layers: 3 warstwy rpi5 + upstream z priorytetami" "evidence/stage-04/layers.txt"
-  vf_manual S04-H8 "powtarzalny build: rm -rf build-qemu-tpm/tmp; ponowny bitbake; porównaj *.manifest i sha256 rootfs z poprzednim buildem" "evidence/stage-04/build-1.manifest vs build-2.manifest (diff pusty)"
-  vf_manual S04-H9 "obraz startuje pod QEMU ARM64: ./scripts/Yocto.sh run --profile qemu-tpm (potem poziom VM)" "evidence/stage-04/qemu-boot.log"
+  vf_manual S04-H7 "bitbake-layers show-layers: 3 warstwy rpi5 + upstream z priorytetami" "zadanie-04/dowody/layers.txt"
+  vf_manual S04-H8 "powtarzalny build: rm -rf build-qemu-tpm/tmp; ponowny bitbake; porównaj *.manifest i sha256 rootfs z poprzednim buildem" "zadanie-04/dowody/build-1.manifest vs build-2.manifest (diff pusty)"
+  vf_manual S04-H9 "obraz startuje pod QEMU ARM64: ./zadanie-04/artefakty/Yocto.sh run --profile qemu-tpm (potem poziom VM)" "zadanie-04/dowody/qemu-boot.log"
   vf_check S04-H10 "notatka 04: TPM vs TEE + tabela mapy PCR 0-7 (8 wierszy) + threat model" bash -c "grep -qi 'TPM vs TEE\\|różnica TPM' '$NOTE' && [[ \$(grep -cE '^\| *(PCR ?)?[0-7] *\|' '$NOTE') -ge 8 ]] && grep -qi 'threat' '$NOTE'"
   ;;
 vm)
@@ -87,10 +87,10 @@ vm)
   vf_section "PKCS#11 na TPM i na TEE"
   vf_check S04-V11 "tpm2_ptool DZIAŁA (nie tylko istnieje: wymaga python3-tpm2-pytss; brak = przebuduj obraz nowym Yocto.sh)" bash -c "tpm2_ptool --help >/dev/null 2>&1"
   if [[ -n "${SOPIN:-}" && -n "${USERPIN:-}" ]]; then vf_show S04-V12 "klucz w TPM + podpis przez PKCS#11 (tpm-pkcs11-demo)" tpm-pkcs11-demo
-  else vf_manual S04-V12 "SOPIN=… USERPIN=… tpm-pkcs11-demo (klucz wygenerowany w TPM, podpis przez pkcs11-tool, weryfikacja openssl)" "evidence/stage-04/pkcs11-tpm.log"; fi
+  else vf_manual S04-V12 "SOPIN=… USERPIN=… tpm-pkcs11-demo (klucz wygenerowany w TPM, podpis przez pkcs11-tool, weryfikacja openssl)" "zadanie-04/dowody/pkcs11-tpm.log"; fi
   vf_warn  S04-V13 "OP-TEE: /dev/teepriv0 i /dev/tee0 (profil qemu-optee)" bash -c "test -e /dev/tee0 && test -e /dev/teepriv0"
-  vf_manual S04-V14 "xtest -> 'of which 0 failed' (profil qemu-optee, jako root)" "evidence/stage-04/xtest.log"
-  vf_manual S04-V15 "PKCS#11 TA przez libckteec/OpenSC: pkcs11-tool --module <libckteec.so> -L, potem podpis" "evidence/stage-04/pkcs11-optee.log"
+  vf_manual S04-V14 "xtest -> 'of which 0 failed' (profil qemu-optee, jako root)" "zadanie-04/dowody/xtest.log"
+  vf_manual S04-V15 "PKCS#11 TA przez libckteec/OpenSC: pkcs11-tool --module <libckteec.so> -L, potem podpis" "zadanie-04/dowody/pkcs11-optee.log"
   ;;
 rpi5)
   vf_section "RPi5 + fizyczny TPM (LetsTrust, Infineon SPI)"
@@ -101,8 +101,8 @@ rpi5)
   vf_show  S04-R9 "pcr-map: mapa PCR 0-7 + zdarzenia, które je rozszerzyły" bash -c "command -v pcr-map >/dev/null && pcr-map"
   vf_check S04-R10 "tpm2_ptool DZIAŁA (nie tylko istnieje: wymaga python3-tpm2-pytss; brak = przebuduj obraz nowym Yocto.sh)" bash -c "tpm2_ptool --help >/dev/null 2>&1"
   if [[ -n "${SOPIN:-}" && -n "${USERPIN:-}" ]]; then vf_show S04-R11 "klucz w TPM + podpis przez PKCS#11" tpm-pkcs11-demo
-  else vf_manual S04-R11 "SOPIN=… USERPIN=… tpm-pkcs11-demo na fizycznym TPM" "evidence/stage-04/pkcs11-tpm.log"; fi
-  vf_manual S04-R12 "powtarzalność PCR: 3 starty PO ODCIĘCIU ZASILANIA (poweroff, ~10 s; sam reboot może nie zerować PCR) -> bash /usr/share/embedded-lab/verification/stage-04/pcr-snapshot.sh (porównuje z poprzednimi)" "evidence/stage-04/pcr-snapshots.txt"
+  else vf_manual S04-R11 "SOPIN=… USERPIN=… tpm-pkcs11-demo na fizycznym TPM" "zadanie-04/dowody/pkcs11-tpm.log"; fi
+  vf_manual S04-R12 "powtarzalność PCR: 3 starty PO ODCIĘCIU ZASILANIA (poweroff, ~10 s; sam reboot może nie zerować PCR) -> bash /usr/share/embedded-lab/verification/stage-04/pcr-snapshot.sh (porównuje z poprzednimi)" "zadanie-04/dowody/pcr-snapshots.txt"
   vf_warn  S04-R13 "OP-TEE na RPi5: /dev/tee0 (port niedojrzały; zaliczenie przez QEMU ARMv8 jest dopuszczalne wg programu)" test -e /dev/tee0
   ;;
 esac

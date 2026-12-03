@@ -13,7 +13,7 @@ state: success
   <div class="lab-source-panel__body">
     <div class="lab-source-panel__prompt">root@iot-lab:~/Program-zadan-IoT-Embedded-Security$ tree --links</div>
     <ul>
-      <li><span class="lab-source-panel__path">scripts/Yocto.sh</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/scripts/Yocto.sh" target="_blank" rel="noopener">Główny skrypt Yocto ↗</a></li>
+      <li><span class="lab-source-panel__path">zadanie-04/artefakty/Yocto.sh</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-04/artefakty/Yocto.sh" target="_blank" rel="noopener">Główny skrypt Yocto ↗</a></li>
       <li><span class="lab-source-panel__path">implementation/README.md</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/implementation/README.md" target="_blank" rel="noopener">Opis implementacji ↗</a></li>
     </ul>
   </div>
@@ -22,7 +22,7 @@ state: success
 ## Jak to działa
 
 - Yocto `scarthgap`, kernel `linux-raspberrypi` 6.6, maszyna `raspberrypi5`, host Ubuntu 24.04. TPM: LetsTrust Infineon SLB9672 na SPI.
-- `scripts/Yocto.sh` z profilami `rpi5`, `qemu-tpm` i `qemu-optee` generuje warstwy, buduje obraz, uruchamia QEMU i nagrywa kartę. W obrazie jest polecenie `lab-verify`.
+- `zadanie-04/artefakty/Yocto.sh` z profilami `rpi5`, `qemu-tpm` i `qemu-optee` generuje warstwy, buduje obraz, uruchamia QEMU i nagrywa kartę. W obrazie jest polecenie `lab-verify`.
 - `measured-boot.service` mierzy rozruch do PCR, a `pcr-map` pokazuje, które zdarzenie zmieniło który PCR.
 
 !!! warning "Zakres: pomiar z userspace, bez secure boot"
@@ -46,11 +46,11 @@ Uwagi wdrożeniowe:
 
 Procedura: [Weryfikacja etapu 04](../verification/stage-04.md).
 
-- [x] Warstwy są rozdzielone (`meta-rpi5-bsp` / `-distro` / `-apps`, generuje je `scripts/Yocto.sh`); obraz działa na RPi5 i w QEMU ARMv8 (profil `qemu-optee`).
+- [x] Warstwy są rozdzielone (`meta-rpi5-bsp` / `-distro` / `-apps`, generuje je `zadanie-04/artefakty/Yocto.sh`); obraz działa na RPi5 i w QEMU ARMv8 (profil `qemu-optee`).
 - [ ] Log powtarzalnego builda (porównanie manifestów) i startu obrazu `qemu-tpm` w QEMU ARM64 (`verify.sh host` i `vm` dla etapu 04). **Brak w repo.**
-- [x] Pomiar rozruchu (z userspace) rejestruje PCR 0–7: S04-R6 … R9 PASS, powtarzalność w 3 zimnych startach ([pcr-snapshots.txt](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-04/pcr-snapshots.txt)).
-- [x] tpm2-tools i tpm2-pkcs11 generują klucz i podpisują: S04-R11 PASS ([pkcs11-tpm.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-04/pkcs11-tpm.log)).
-- [x] OP-TEE w QEMU ARMv8: `xtest` 0 błędów ([xtest.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-04/xtest.log)), PKCS#11 TA przez OpenSC ([pkcs11-optee.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-04/pkcs11-optee.log)).
+- [x] Pomiar rozruchu (z userspace) rejestruje PCR 0–7: S04-R6 … R9 PASS, powtarzalność w 3 zimnych startach ([pcr-snapshots.txt](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-04/dowody/pcr-snapshots.txt)).
+- [x] tpm2-tools i tpm2-pkcs11 generują klucz i podpisują: S04-R11 PASS ([pkcs11-tpm.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-04/dowody/pkcs11-tpm.log)).
+- [x] OP-TEE w QEMU ARMv8: `xtest` 0 błędów ([xtest.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-04/dowody/xtest.log)), PKCS#11 TA przez OpenSC ([pkcs11-optee.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-04/dowody/pkcs11-optee.log)).
 - [x] Notatka wyjaśnia różnice i role TPM oraz TEE. Zobacz [notatkę 04](../engineering-notes/stage-04.md).
 
 <!-- stage-evidence -->

@@ -2,23 +2,30 @@
 
 **Status:** `SUCCESS (bez logu powtarzalnego builda)` · **poziom testów:** RPi5 + fizyczny TPM Infineon SLB9672; OP-TEE w QEMU ARMv8
 
-Portal: [etap](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/tasks/04-yocto-secure-boot/) · [weryfikacja](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/verification/stage-04/) · [dowody](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/evidence/stage-04/) · [notatka](../docs/engineering-notes/stage-04.md)
+Portal: [etap](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/tasks/04-yocto-secure-boot/) · [weryfikacja](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/verification/stage-04/) · [dowody](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/evidence/stage-04/) · [notatka](notatka.md)
 
-Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się sprawdzić na GitHubie: fragmenty logów są skopiowane dosłownie z plików w [`evidence/stage-04/`](../evidence/stage-04/), a każdy link prowadzi do pliku źródłowego.
+Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się sprawdzić na GitHubie: fragmenty logów są skopiowane dosłownie z plików w [`dowody/`](dowody/), a każdy link prowadzi do pliku źródłowego.
+
+| Folder / plik | Zawartość |
+|---|---|
+| [`artefakty/`](artefakty/) | `Yocto.sh` (warstwy, build, QEMU, flash) |
+| [`weryfikacja/`](weryfikacja/) | `verify.sh` i skrypty pomocnicze (wspólna biblioteka: [`verification/`](../verification/)) |
+| [`dowody/`](dowody/) | logi przebiegów, `CRITERIA-<poziom>.md`, dowody kroków ręcznych |
+| [`notatka.md`](notatka.md) | notatka projektowa (ta sama treść co na portalu) |
 
 ## Kryteria programu → dowody
 
 | # | Kryterium | Dowód | Gdzie w logu |
 |---|---|---|---|
-| C1 | Własna warstwa Yocto, czysty podział BSP / distro / aplikacje; obraz buduje się powtarzalnie i odpala też pod QEMU ARM64 | kod warstw w [`scripts/Yocto.sh`](../scripts/Yocto.sh) (generuje `meta-rpi5-bsp`, `-distro`, `-apps`) | **brak logu** powtarzalnego builda i startu `qemu-tpm` (kontrole S04-H*, S04-V* nie były uruchomione) |
-| C2 | Measured boot: kolejne etapy rozszerzają PCR-y; umie pokazać i objaśnić mapę PCR 0–7 | [`verify-rpi5-20250626-085521.log`](../evidence/stage-04/verify-rpi5-20250626-085521.log), [`pcr-snapshots.txt`](../evidence/stage-04/pcr-snapshots.txt) | S04-R6 … R9 PASS (mapa PCR z `pcr-map`), S04-R12 PASS (3 rozruchy, identyczne PCR) |
-| C3 | tpm2-tools + tpm2-pkcs11: klucz w TPM, podpis przez PKCS#11 | [`verify-rpi5-20250626-084559.log`](../evidence/stage-04/verify-rpi5-20250626-084559.log), [`pkcs11-tpm.log`](../evidence/stage-04/pkcs11-tpm.log) | S04-R11 PASS; klucz `never extractable`, `Verified OK` |
-| C4 | OP-TEE (RPi lub QEMU ARMv8): xtest przechodzi; PKCS#11 TA spięte z libp11/OpenSC | [`xtest.log`](../evidence/stage-04/xtest.log), [`pkcs11-optee.log`](../evidence/stage-04/pkcs11-optee.log) | `136 test cases of which 0 failed`; podpis kluczem z TEE przez OpenSC i libp11: `Verified OK` |
-| C5 | Notatka: TPM vs TEE — co chroni przed czym, kiedy który | [notatka 04](../docs/engineering-notes/stage-04.md#tpm-vs-tee) | sekcja „TPM vs TEE” |
+| C1 | Własna warstwa Yocto, czysty podział BSP / distro / aplikacje; obraz buduje się powtarzalnie i odpala też pod QEMU ARM64 | kod warstw w [`artefakty/Yocto.sh`](artefakty/Yocto.sh) (generuje `meta-rpi5-bsp`, `-distro`, `-apps`) | **brak logu** powtarzalnego builda i startu `qemu-tpm` (kontrole S04-H*, S04-V* nie były uruchomione) |
+| C2 | Measured boot: kolejne etapy rozszerzają PCR-y; umie pokazać i objaśnić mapę PCR 0–7 | [`verify-rpi5-20250626-085521.log`](dowody/verify-rpi5-20250626-085521.log), [`pcr-snapshots.txt`](dowody/pcr-snapshots.txt) | S04-R6 … R9 PASS (mapa PCR z `pcr-map`), S04-R12 PASS (3 rozruchy, identyczne PCR) |
+| C3 | tpm2-tools + tpm2-pkcs11: klucz w TPM, podpis przez PKCS#11 | [`verify-rpi5-20250626-084559.log`](dowody/verify-rpi5-20250626-084559.log), [`pkcs11-tpm.log`](dowody/pkcs11-tpm.log) | S04-R11 PASS; klucz `never extractable`, `Verified OK` |
+| C4 | OP-TEE (RPi lub QEMU ARMv8): xtest przechodzi; PKCS#11 TA spięte z libp11/OpenSC | [`xtest.log`](dowody/xtest.log), [`pkcs11-optee.log`](dowody/pkcs11-optee.log) | `136 test cases of which 0 failed`; podpis kluczem z TEE przez OpenSC i libp11: `Verified OK` |
+| C5 | Notatka: TPM vs TEE — co chroni przed czym, kiedy który | [notatka 04](notatka.md#tpm-vs-tee) | sekcja „TPM vs TEE” |
 
 ## Fragmenty logów (dosłownie)
 
-**Wynik kontroli na RPi5** · [`verify-rpi5-20250626-085521.log`](../evidence/stage-04/verify-rpi5-20250626-085521.log)
+**Wynik kontroli na RPi5** · [`verify-rpi5-20250626-085521.log`](dowody/verify-rpi5-20250626-085521.log)
 
 ```text
 PASS   S04-R1   węzły TPM: /dev/tpm0 i /dev/tpmrm0 (resource manager)
@@ -36,7 +43,7 @@ WARN   S04-R13  OP-TEE na RPi5: /dev/tee0 (port niedojrzały; zaliczenie przez Q
 PASS=11  FAIL=0  WARN=1  MANUAL=1  SKIP=0
 ```
 
-**Mapa PCR (pcr-map, fragment)** · [`verify-rpi5-20250626-085521.log`](../evidence/stage-04/verify-rpi5-20250626-085521.log)
+**Mapa PCR (pcr-map, fragment)** · [`verify-rpi5-20250626-085521.log`](dowody/verify-rpi5-20250626-085521.log)
 
 ```text
            | Bank: sha256 | polityka LUKS (SEAL_PCRS): 0,1,4,5,7
@@ -74,14 +81,14 @@ PASS=11  FAIL=0  WARN=1  MANUAL=1  SKIP=0
            | PCR 8-15: zarezerwowane dla OS/aplikacji (tu nieuzywane).
 ```
 
-**PKCS#11 na TPM: S04-R11** · [`verify-rpi5-20250626-084559.log`](../evidence/stage-04/verify-rpi5-20250626-084559.log)
+**PKCS#11 na TPM: S04-R11** · [`verify-rpi5-20250626-084559.log`](dowody/verify-rpi5-20250626-084559.log)
 
 ```text
 GUIDED S04-R11  SOPIN=… USERPIN=… tpm-pkcs11-demo na fizycznym TPM
 PASS   S04-R11  (tryb prowadzony) SOPIN=… USERPIN=… tpm-pkcs11-demo na fizycznym TPM
 ```
 
-**Klucz w TPM i podpis** · [`pkcs11-tpm.log`](../evidence/stage-04/pkcs11-tpm.log)
+**Klucz w TPM i podpis** · [`pkcs11-tpm.log`](dowody/pkcs11-tpm.log)
 
 ```text
   token model        : SLB9672
@@ -91,7 +98,7 @@ Verified OK
 OK: podpis wykonany kluczem z TPM przez PKCS#11
 ```
 
-**Powtarzalność PCR: nagłówki zapisów** · [`pcr-snapshots.txt`](../evidence/stage-04/pcr-snapshots.txt)
+**Powtarzalność PCR: nagłówki zapisów** · [`pcr-snapshots.txt`](dowody/pcr-snapshots.txt)
 
 ```text
 ### 2025-06-26T08:47:37Z boot_id=a9f17c0c-c03a-4f00-a532-8789680e4302
@@ -100,7 +107,7 @@ OK: podpis wykonany kluczem z TPM przez PKCS#11
 ### 2025-06-26T08:56:04Z boot_id=51c4871b-119e-4288-9525-5f8da9d2bb99
 ```
 
-**OP-TEE xtest (QEMU ARMv8)** · [`xtest.log`](../evidence/stage-04/xtest.log)
+**OP-TEE xtest (QEMU ARMv8)** · [`xtest.log`](dowody/xtest.log)
 
 ```text
 32263 subtests of which 0 failed
@@ -109,7 +116,7 @@ OK: podpis wykonany kluczem z TPM przez PKCS#11
 TEE test application done!
 ```
 
-**PKCS#11 TA przez OpenSC** · [`pkcs11-optee.log`](../evidence/stage-04/pkcs11-optee.log)
+**PKCS#11 TA przez OpenSC** · [`pkcs11-optee.log`](dowody/pkcs11-optee.log)
 
 ```text
 [    1.167311] optee: revision 4.1 (18b424c2)
@@ -122,15 +129,15 @@ Verified OK
 
 | Plik | Rola |
 |---|---|
-| [`verification/stage-04/verify.sh`](../verification/stage-04/verify.sh) | procedura weryfikacji (poziomy `host`, `vm`, `rpi5`) |
-| [`verification/stage-04/pcr-snapshot.sh`](../verification/stage-04/pcr-snapshot.sh) | zapis PCR bieżącego rozruchu i porównanie z poprzednimi |
-| [`scripts/Yocto.sh`](../scripts/Yocto.sh) | generuje warstwy, `measured-boot.service`, `pcr-map`, `tpm-pkcs11-demo`, buduje obraz i uruchamia QEMU |
-| [`evidence/stage-04/`](../evidence/stage-04/) | dowody |
+| [`weryfikacja/verify.sh`](weryfikacja/verify.sh) | procedura weryfikacji (poziomy `host`, `vm`, `rpi5`) |
+| [`weryfikacja/pcr-snapshot.sh`](weryfikacja/pcr-snapshot.sh) | zapis PCR bieżącego rozruchu i porównanie z poprzednimi |
+| [`artefakty/Yocto.sh`](artefakty/Yocto.sh) | generuje warstwy, `measured-boot.service`, `pcr-map`, `tpm-pkcs11-demo`, buduje obraz i uruchamia QEMU |
+| [`dowody/`](dowody/) | dowody |
 | [`docs/verification/stage-04.md`](../docs/verification/stage-04.md) | opis każdej kontroli i oczekiwanego wyniku |
 
 ## Jak sprawdzić samodzielnie
 
-Na GitHubie: kontrole S04-R* i ich kod znajdziesz w [`verification/stage-04/verify.sh`](../verification/stage-04/verify.sh). Pomiar rozruchu (funkcje `measure_events`, `measured-boot.sh`) jest w [`scripts/Yocto.sh`](../scripts/Yocto.sh): widać, że mierzone są pliki z `/boot`, a nie wykonywany kod.
+Na GitHubie: kontrole S04-R* i ich kod znajdziesz w [`weryfikacja/verify.sh`](weryfikacja/verify.sh). Pomiar rozruchu (funkcje `measure_events`, `measured-boot.sh`) jest w [`artefakty/Yocto.sh`](artefakty/Yocto.sh): widać, że mierzone są pliki z `/boot`, a nie wykonywany kod.
 
 Na żywo:
 
@@ -141,15 +148,16 @@ lab-verify 4
 
 ```bash
 # NA PC: warstwy i build (C1)
-bash verification/stage-04/verify.sh host
+bash zadanie-04/weryfikacja/verify.sh host
 ```
 
 ## Ograniczenia dowodów
 
-- **Pomiar z userspace, nie pełny measured boot.** Firmware RPi5 nie zapisuje pomiarów do TPM (baseline PCR = 0, S04-R7). Pliki z `/boot` mierzy `measured-boot.service` po starcie systemu. Root może odtworzyć oczekiwane wartości PCR, co otwarcie przyznaje [notatka 04](../docs/engineering-notes/stage-04.md#pytania-dlaczego-tak).
+- Ścieżki w treści logów (`evidence/stage-NN/…`, `verification/stage-NN/…`) to układ repo sprzed przeniesienia plików do `zadanie-NN/`.
+- **Pomiar z userspace, nie pełny measured boot.** Firmware RPi5 nie zapisuje pomiarów do TPM (baseline PCR = 0, S04-R7). Pliki z `/boot` mierzy `measured-boot.service` po starcie systemu. Root może odtworzyć oczekiwane wartości PCR, co otwarcie przyznaje [notatka 04](notatka.md#pytania-dlaczego-tak).
 - Secure boot nie jest włączony: PCR7 zawiera tylko deklarację `secure boot state: disabled` z pliku `/etc/secureboot-state`. Nazwa etapu („secure boot”) pochodzi z programu zadań.
 - Kryterium C1: w repo brak logu powtarzalnego builda (porównanie manifestów) i startu obrazu `qemu-tpm` w QEMU ARM64.
 - `CRITERIA-rpi5.md` pochodzi z przebiegu `085521`, w którym S04-R11 jest `MANUAL`. PASS S04-R11 jest w przebiegu `084559`.
-- `pcr-snapshots.txt` ma 4 wpisy, ale 3 rozruchy: czwarty wpis ma ten sam `boot_id` co trzeci (powtórny zapis z tego samego startu).
+- `pcr-snapshots.txt` ma 4 wpisy, ale 3 rozruchy: czwarty wpis ma ten sam `boot_id` co trzeci (powtórny zapis z tego samego startu). Od 2026-12-03 `pcr-snapshot.sh` odmawia drugiego zapisu z tego samego rozruchu.
 - Logi OP-TEE (`xtest.log`, `pkcs11-optee.log`) nie mają nagłówka z datą ani przebiegu `verify.sh vm`. OP-TEE na RPi5 nie działa (S04-R13 WARN), a program dopuszcza QEMU ARMv8.
 - Daty `2025-06-26` pochodzą z niezsynchronizowanego zegara RPi5 (brak RTC z baterią). Faktyczną kolejność prac pokazuje historia commitów.

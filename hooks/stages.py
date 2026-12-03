@@ -126,7 +126,11 @@ def evidence_md(n, state, config):
     nn = f"{n:02d}"
     root = os.path.dirname(config.config_file_path)
     blob = config["repo_url"].rstrip("/") + "/blob/main/"
-    ev_dir = os.path.join(root, "evidence", f"stage-{nn}")
+    tree = blob.replace("/blob/", "/tree/")
+    # etapy 01-05: zadanie-NN/dowody; etapy jeszcze nieprzeniesione: evidence/stage-NN
+    task = os.path.isdir(os.path.join(root, f"zadanie-{nn}"))
+    ev_rel = f"zadanie-{nn}/dowody" if task else f"evidence/stage-{nn}"
+    ev_dir = os.path.join(root, *ev_rel.split("/"))
     files = sorted(f for f in os.listdir(ev_dir) if f != "README.md" and not f.startswith(".")) \
         if os.path.isdir(ev_dir) else []
     shots_dir = os.path.join(config["docs_dir"], "evidence", f"stage-{nn}")
@@ -137,14 +141,14 @@ def evidence_md(n, state, config):
     out = ["## Dowody", ""]
     if files:
         if page:
-            out += [f"Logi: **[Dowody · etap {nn}](../evidence/stage-{nn}.md)**.", ""]
+            link = f" · folder w repo: [`zadanie-{nn}/`]({tree}zadanie-{nn}/)" if task else ""
+            out += [f"Logi: **[Dowody · etap {nn}](../evidence/stage-{nn}.md)**{link}.", ""]
         out += ["| Plik | Co dowodzi |", "|---|---|"]
-        tree = blob.replace("/blob/", "/tree/")
-        out += [f"| [`{f}`]({tree if os.path.isdir(os.path.join(ev_dir, f)) else blob}evidence/stage-{nn}/{f}) | {_describe(f)} |"
+        out += [f"| [`{f}`]({tree if os.path.isdir(os.path.join(ev_dir, f)) else blob}{ev_rel}/{f}) | {_describe(f)} |"
                 for f in files]
         out.append("")
     else:
-        out += [f"Brak zapisanych dowodów (`evidence/stage-{nn}/`).", ""]
+        out += [f"Brak zapisanych dowodów (`{ev_rel}/`).", ""]
     if shots:
         out += [f"![{f}](../evidence/stage-{nn}/{f})" + "{ loading=lazy }" for f in shots] + [""]
     return "\n".join(out)

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Etap 03 - kontrolowane wyłączenie i włączenie peryferium przez Device Tree (periph-toggle.sh -> config.txt/dtparam).
-# Trzy fazy, między nimi restart. Stan: /var/lib/iot-lab/toggle.state. Dowód: evidence/stage-03/toggle-<p>-<czas>.log
-#   sudo bash verification/stage-03/toggle-test.sh start <i2c|bt|spi|audio|wifi>
-#   (po restarcie)  sudo bash verification/stage-03/toggle-test.sh continue
+# Trzy fazy, między nimi restart. Stan: /var/lib/iot-lab/toggle.state. Dowód: zadanie-03/dowody/toggle-<p>-<czas>.log
+#   sudo bash zadanie-03/weryfikacja/toggle-test.sh start <i2c|bt|spi|audio|wifi>
+#   (po restarcie)  sudo bash zadanie-03/weryfikacja/toggle-test.sh continue
 # Bezpieczny wybór: i2c (nie rusza sieci ani TPM). NIE używaj 'wifi' przez SSH po WiFi; NIE używaj 'spi' z TPM na SPI0 (kolizja z overlayem tpm-slb9670).
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
 [[ $EUID -eq 0 ]] || { echo "uruchom przez sudo"; exit 1; }
-STATE=/var/lib/iot-lab/toggle.state; mkdir -p "$(dirname "$STATE")" "$ROOT/evidence/stage-03"
+STATE=/var/lib/iot-lab/toggle.state; mkdir -p "$(dirname "$STATE")" "$ROOT/zadanie-03/dowody"
 TOGGLE=/usr/local/sbin/periph-toggle.sh
 [[ -x $TOGGLE ]] || { echo "brak $TOGGLE (instaluje go gentoo-rpi5-flash.sh)"; exit 1; }
 
@@ -32,7 +32,7 @@ note() { echo "[$(date -u +%T)] $*" | tee -a "$LOG"; }
 cmd="${1:-}"
 if [[ "$cmd" == start ]]; then
   P="${2:-}"; present "$P"; [[ $? -ne 2 ]] || { echo "nieznane peryferium: $P"; exit 1; }
-  DIR="$ROOT/evidence/stage-03/toggle-$P-$(date -u +%Y%m%d-%H%M%S)"; mkdir -p "$DIR"; LOG="$DIR/toggle.log"
+  DIR="$ROOT/zadanie-03/dowody/toggle-$P-$(date -u +%Y%m%d-%H%M%S)"; mkdir -p "$DIR"; LOG="$DIR/toggle.log"
   printf 'P=%s\nDIR=%s\nPHASE=1\n' "$P" "$DIR" > "$STATE"
   note "FAZA 0: stan wyjściowy"; present "$P" && note "peryferium '$P' WIDOCZNE (oczekiwane przed wyłączeniem)" || { note "peryferium '$P' NIEWIDOCZNE na starcie - włącz je najpierw ($TOGGLE $P on) i zrestartuj"; rm -f "$STATE"; exit 1; }
   snap before; "$TOGGLE" "$P" off | tee -a "$LOG"

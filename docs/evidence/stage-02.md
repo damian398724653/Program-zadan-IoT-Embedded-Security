@@ -16,9 +16,9 @@
 
 | ID | Krok | Dowód |
 |---|---|---|
-| S02-R16 | Twardy restart (nowy `boot_id`) | PASS w `verify-rpi5-19700101-000034.log`, [`restart-ssh.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-02/restart-ssh.log) |
+| S02-R16 | Twardy restart (nowy `boot_id`) | PASS w `verify-rpi5-19700101-000034.log`, [`restart-ssh.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-02/dowody/restart-ssh.log) |
 | S02-R17 | Uzasadnienie binhosta | PASS w `verify-rpi5-20261202-004528.log`, [notatka 02](../engineering-notes/stage-02.md#pytania-dlaczego-tak) |
-| S02-R11 (WARN) | Zasilanie bez `vcgencmd` | [`zasilanie.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-02/zasilanie.log): brak undervoltage, alarm hwmon = 0 |
+| S02-R11 (WARN) | Zasilanie bez `vcgencmd` | [`zasilanie.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-02/dowody/zasilanie.log): brak undervoltage, alarm hwmon = 0 |
 
 Data `1970-01-01` w jednym logu pochodzi z pierwszych sekund po zimnym starcie, zanim chronyd zsynchronizował zegar (RPi5 nie ma RTC z baterią). Adres MAC jest zamaskowany.
 
@@ -26,18 +26,18 @@ Data `1970-01-01` w jednym logu pochodzi z pierwszych sekund po zimnym starcie, 
 
 ??? success "verify-rpi5-20261202-004528.log: przebieg z S02-R17 PASS"
     ```text
-    --8<-- "evidence/stage-02/verify-rpi5-20261202-004528.log"
+    --8<-- "zadanie-02/dowody/verify-rpi5-20261202-004528.log"
     ```
 
 ??? success "verify-rpi5-19700101-000034.log: przebieg po twardym restarcie (S02-R16 PASS)"
     ```text
-    --8<-- "evidence/stage-02/verify-rpi5-19700101-000034.log"
+    --8<-- "zadanie-02/dowody/verify-rpi5-19700101-000034.log"
     ```
 
 ??? note "restart-ssh.log · zasilanie.log"
     ```text
-    --8<-- "evidence/stage-02/restart-ssh.log"
+    --8<-- "zadanie-02/dowody/restart-ssh.log"
     ```
     ```text
-    --8<-- "evidence/stage-02/zasilanie.log"
+    --8<-- "zadanie-02/dowody/zasilanie.log"
     ```

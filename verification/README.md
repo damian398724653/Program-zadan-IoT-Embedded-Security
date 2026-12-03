@@ -1,9 +1,12 @@
 # Verification toolkit
 
-Skrypty weryfikacyjne dla etapów 01–07. Opis, oczekiwane wyniki i procedura demo: `docs/verification/` (strona „Weryfikacja" w serwisie).
+Wspólna biblioteka weryfikacji etapów 01–07. Skrypty etapów 01–05 leżą w `zadanie-NN/weryfikacja/`, a etapów w toku (06, 07) w `verification/stage-NN/`. Opis, oczekiwane wyniki i procedura demo: `docs/verification/` (strona „Weryfikacja" w serwisie).
 
 - `lib.sh`, `lib-tpm.sh` — wspólny framework (ID `S<etap>-<H|V|R><n>`; H=host, V=VM/QEMU, R=RPi5).
-- `stage-NN/verify.sh [host|vm|rpi5]` — automatyczne kontrole; kod wyjścia ≠ 0 tylko przy FAIL.
+- `run-all.sh`, `status.sh` — przebieg wszystkich etapów i zestawienie kryteriów.
+- `zadanie-NN/weryfikacja/verify.sh [host|vm|rpi5]` — automatyczne kontrole etapu; kod wyjścia ≠ 0 tylko przy FAIL.
 - `scripts/check-verification-ids.sh` — spójność ID w dokumentacji i skryptach.
 
-Wynik „AUTOMATY OK" z krokami ręcznymi to jeszcze nie zaliczenie. Etap zamyka komplet dowodów do kroków ręcznych w `evidence/stage-NN/` (patrz portal → Dowody) oraz demo na żywo. Zaliczone: 01–05 (ograniczenia dowodów: `zadanie-NN/README.md`).
+Dowody w repo trafiają do `zadanie-NN/dowody/` (etapy 06, 07: `evidence/stage-NN/`). Na obrazie Yocto (`lab-verify`) skrypty leżą w `/usr/share/embedded-lab/verification/{lib.sh,stage-NN/}`, a dowody w `/data/evidence/stage-NN/`.
+
+Wynik „AUTOMATY OK" z krokami ręcznymi to jeszcze nie zaliczenie. Etap zamyka komplet dowodów do kroków ręcznych w `zadanie-NN/dowody/` (patrz portal → Dowody) oraz demo na żywo. Zaliczone: 01–05 (ograniczenia dowodów: `zadanie-NN/README.md`).

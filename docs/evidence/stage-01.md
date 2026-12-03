@@ -16,20 +16,20 @@
 
 | ID | Krok | Dowód |
 |---|---|---|
-| S01-V15 | Snapshot konsoli po starcie (`uname -a`, `eselect profile show`, USE) | [`snapshot-vm.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-01/snapshot-vm.log). Uzasadnienie „dlaczego” jest w [notatce 01](../engineering-notes/stage-01.md) i omawiane na demo. |
+| S01-V15 | Snapshot konsoli po starcie (`uname -a`, `eselect profile show`, USE) | [`snapshot-vm.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-01/dowody/snapshot-vm.log). Uzasadnienie „dlaczego” jest w [notatce 01](../engineering-notes/stage-01.md) i omawiane na demo. |
 
 ## Kryteria → kontrole
 
---8<-- "evidence/stage-01/CRITERIA-vm.md:5:9"
+--8<-- "zadanie-01/dowody/CRITERIA-vm.md:5:9"
 
 ## Logi
 
 ??? success "snapshot-vm.log: stan systemu"
     ```text
-    --8<-- "evidence/stage-01/snapshot-vm.log"
+    --8<-- "zadanie-01/dowody/snapshot-vm.log"
     ```
 
 ??? success "verify-vm-20261201-211734.log: pełny przebieg weryfikacji"
     ```text
-    --8<-- "evidence/stage-01/verify-vm-20261201-211734.log"
+    --8<-- "zadanie-01/dowody/verify-vm-20261201-211734.log"
     ```

@@ -20,47 +20,47 @@
 
 | ID | Krok | Dowód |
 |---|---|---|
-| S05-R12 | Pozytyw: reboot bez zmian, `UNLOCKED` | [`positive.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/positive.log) |
-| S05-R13 | Negatyw (automat PASS) | [`negative-cmdline.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/negative-cmdline.log) |
-| S05-R14 | Recovery passphrase | [`recovery.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/recovery.log) |
-| S05-R15 | Update z re-sealingiem | [`update.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/update.log), [`update-refused-untrusted.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/update-refused-untrusted.log) |
-| S05-R16 | Licznik DA po negatywach | [`da-lockout.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/da-lockout.log) |
+| S05-R12 | Pozytyw: reboot bez zmian, `UNLOCKED` | [`positive.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-05/dowody/positive.log) |
+| S05-R13 | Negatyw (automat PASS) | [`negative-cmdline.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-05/dowody/negative-cmdline.log) |
+| S05-R14 | Recovery passphrase | [`recovery.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-05/dowody/recovery.log) |
+| S05-R15 | Update z re-sealingiem | [`update.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-05/dowody/update.log), [`update-refused-untrusted.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-05/dowody/update-refused-untrusted.log) |
+| S05-R16 | Licznik DA po negatywach | [`da-lockout.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-05/dowody/da-lockout.log) |
 | S05-H16 (WARN) | Ograniczenie modelu: pomiar w userspace | świadomie opisane ryzyko resztkowe, patrz [notatka 05](../engineering-notes/stage-05.md) |
 
 ## Logi RPi5
 
 ??? success "positive.log · negative-cmdline.log · recovery.log"
     ```text
-    --8<-- "evidence/stage-05/positive.log"
+    --8<-- "zadanie-05/dowody/positive.log"
     ```
     ```text
-    --8<-- "evidence/stage-05/negative-cmdline.log"
+    --8<-- "zadanie-05/dowody/negative-cmdline.log"
     ```
     ```text
-    --8<-- "evidence/stage-05/recovery.log"
+    --8<-- "zadanie-05/dowody/recovery.log"
     ```
 
 ??? success "update.log · update-refused-untrusted.log"
     ```text
-    --8<-- "evidence/stage-05/update.log"
+    --8<-- "zadanie-05/dowody/update.log"
     ```
     ```text
-    --8<-- "evidence/stage-05/update-refused-untrusted.log"
+    --8<-- "zadanie-05/dowody/update-refused-untrusted.log"
     ```
 
 ??? success "da-lockout.log"
     ```text
-    --8<-- "evidence/stage-05/da-lockout.log"
+    --8<-- "zadanie-05/dowody/da-lockout.log"
     ```
 
 ??? success "verify-rpi5-20250626-111638.log: pełny przebieg na RPi5"
     ```text
-    --8<-- "evidence/stage-05/verify-rpi5-20250626-111638.log"
+    --8<-- "zadanie-05/dowody/verify-rpi5-20250626-111638.log"
     ```
 
 ## Log HOST (swtpm)
 
 ??? success "verify-host-20261201-234046.log: 16 scenariuszy PCR / seal / update"
     ```text
-    --8<-- "evidence/stage-05/verify-host-20261201-234046.log"
+    --8<-- "zadanie-05/dowody/verify-host-20261201-234046.log"
     ```

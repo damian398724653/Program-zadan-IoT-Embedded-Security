@@ -2,21 +2,28 @@
 
 **Status:** `SUCCESS` · **poziom testów:** VM (KVM, gość Gentoo)
 
-Portal: [etap](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/tasks/01-gentoo-vm/) · [weryfikacja](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/verification/stage-01/) · [dowody](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/evidence/stage-01/) · [notatka](../docs/engineering-notes/stage-01.md)
+Portal: [etap](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/tasks/01-gentoo-vm/) · [weryfikacja](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/verification/stage-01/) · [dowody](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/evidence/stage-01/) · [notatka](notatka.md)
 
-Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się sprawdzić na GitHubie: fragmenty logów są skopiowane dosłownie z plików w [`evidence/stage-01/`](../evidence/stage-01/), a każdy link prowadzi do pliku źródłowego.
+Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się sprawdzić na GitHubie: fragmenty logów są skopiowane dosłownie z plików w [`dowody/`](dowody/), a każdy link prowadzi do pliku źródłowego.
+
+| Folder / plik | Zawartość |
+|---|---|
+| [`artefakty/`](artefakty/) | `gentoo-vm.sh` (host), `gentoo-install.sh` (w VM) |
+| [`weryfikacja/`](weryfikacja/) | `verify.sh` i skrypty pomocnicze (wspólna biblioteka: [`verification/`](../verification/)) |
+| [`dowody/`](dowody/) | logi przebiegów, `CRITERIA-<poziom>.md`, dowody kroków ręcznych |
+| [`notatka.md`](notatka.md) | notatka projektowa (ta sama treść co na portalu) |
 
 ## Kryteria programu → dowody
 
 | # | Kryterium | Dowód | Gdzie w logu |
 |---|---|---|---|
-| C1 | System bootuje się z własnoręcznie skompilowanego kernela | [`verify-vm-20261201-211734.log`](../evidence/stage-01/verify-vm-20261201-211734.log) | S01-V3 … V7 PASS: sufiks `-gentoo-lab`, UEFI, `BOOTX64.EFI == /boot/vmlinuz-$(uname -r)`, opcje kernela |
-| C2 | Świadomy wybór profilu i USE flags (umie uzasadnić) | ten sam log + [`snapshot-vm.log`](../evidence/stage-01/snapshot-vm.log) | S01-V2, V8 … V11 PASS: profil `default/linux/amd64/23.0`, USE z komentarzem, brak `X`, `@world` spójny |
-| C3 | Notatka: source-based vs binarne i co z tego dla embedded | [notatka 01](../docs/engineering-notes/stage-01.md#source-based-vs-binarne) | sekcja „Source-based vs binarne” |
+| C1 | System bootuje się z własnoręcznie skompilowanego kernela | [`verify-vm-20261201-211734.log`](dowody/verify-vm-20261201-211734.log) | S01-V3 … V7 PASS: sufiks `-gentoo-lab`, UEFI, `BOOTX64.EFI == /boot/vmlinuz-$(uname -r)`, opcje kernela |
+| C2 | Świadomy wybór profilu i USE flags (umie uzasadnić) | ten sam log + [`snapshot-vm.log`](dowody/snapshot-vm.log) | S01-V2, V8 … V11 PASS: profil `default/linux/amd64/23.0`, USE z komentarzem, brak `X`, `@world` spójny |
+| C3 | Notatka: source-based vs binarne i co z tego dla embedded | [notatka 01](notatka.md#source-based-vs-binarne) | sekcja „Source-based vs binarne” |
 
 ## Fragmenty logów (dosłownie)
 
-**Wynik kontroli na VM** · [`verify-vm-20261201-211734.log`](../evidence/stage-01/verify-vm-20261201-211734.log)
+**Wynik kontroli na VM** · [`verify-vm-20261201-211734.log`](dowody/verify-vm-20261201-211734.log)
 
 ```text
 PASS   S01-V1   /etc/gentoo-release istnieje
@@ -37,7 +44,7 @@ MANUAL S01-V15  zrzut konsoli po starcie + wynik uname -a/eselect profile show; 
 PASS=14  FAIL=0  WARN=0  MANUAL=1  SKIP=0
 ```
 
-**Snapshot systemu** · [`snapshot-vm.log`](../evidence/stage-01/snapshot-vm.log)
+**Snapshot systemu** · [`snapshot-vm.log`](dowody/snapshot-vm.log)
 
 ```text
 Linux gentoo-vm 6.18.63-gentoo-gentoo-lab #1 SMP PREEMPT_DYNAMIC Fri Nov 13 20:08:22 CET 2026 x86_64 11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz GenuineIntel GNU/Linux
@@ -54,24 +61,25 @@ UEFI=tak
 
 | Plik | Rola |
 |---|---|
-| [`verification/stage-01/verify.sh`](../verification/stage-01/verify.sh) | procedura weryfikacji (poziomy `host`, `vm`) |
-| [`scripts/gentoo-vm.sh`](../scripts/gentoo-vm.sh) | tworzenie VM (KVM/libvirt) |
-| [`scripts/gentoo-install.sh`](../scripts/gentoo-install.sh) | instalacja Gentoo i własnego kernela (weryfikuje podpis GPG Stage 3) |
-| [`evidence/stage-01/`](../evidence/stage-01/) | dowody |
+| [`weryfikacja/verify.sh`](weryfikacja/verify.sh) | procedura weryfikacji (poziomy `host`, `vm`) |
+| [`artefakty/gentoo-vm.sh`](artefakty/gentoo-vm.sh) | tworzenie VM (KVM/libvirt) |
+| [`artefakty/gentoo-install.sh`](artefakty/gentoo-install.sh) | instalacja Gentoo i własnego kernela (weryfikuje podpis GPG Stage 3) |
+| [`dowody/`](dowody/) | dowody |
 | [`docs/verification/stage-01.md`](../docs/verification/stage-01.md) | opis każdej kontroli i oczekiwanego wyniku |
 
 ## Jak sprawdzić samodzielnie
 
-Na GitHubie: otwórz log z tabeli i porównaj linie `PASS` z opisem kontroli w [`docs/verification/stage-01.md`](../docs/verification/stage-01.md). Kod każdej kontroli jest w [`verification/stage-01/verify.sh`](../verification/stage-01/verify.sh) (szukaj ID, np. `S01-V5`).
+Na GitHubie: otwórz log z tabeli i porównaj linie `PASS` z opisem kontroli w [`docs/verification/stage-01.md`](../docs/verification/stage-01.md). Kod każdej kontroli jest w [`weryfikacja/verify.sh`](weryfikacja/verify.sh) (szukaj ID, np. `S01-V5`).
 
 Na żywo (wewnątrz gościa Gentoo, w katalogu repo):
 
 ```bash
-bash verification/stage-01/verify.sh vm
+bash zadanie-01/weryfikacja/verify.sh vm
 ```
 
 ## Ograniczenia dowodów
 
+- Ścieżki w treści logów (`evidence/stage-NN/…`, `verification/stage-NN/…`) to układ repo sprzed przeniesienia plików do `zadanie-NN/`.
 - Na początku logu jest ostrzeżenie `sed: can't read /home/lab/scripts/gentoo-vm.sh` (skrypt uruchomiony w gościu poza katalogiem repo), a na końcu nieudana próba zgrania dowodów przez `scp` (`Permission denied`). Nie wpływa to na wynik kontroli.
 - Poziom HOST (S01-H1 … H9) nie był uruchomiony, więc `CRITERIA-vm.md` pokazuje C3 jako „nie dotyczy tego poziomu”.
 - S01-V15 jest `MANUAL`: uzasadnienie „dlaczego” (profil, USE, kernel) jest w notatce i omawiane ustnie na demo.
