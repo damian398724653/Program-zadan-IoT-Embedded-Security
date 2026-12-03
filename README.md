@@ -41,7 +41,7 @@ github-pages/        portal, wspólna biblioteka weryfikacji, kontrole repo, eta
 
 ## Dowody
 
-Logi przebiegów `verify.sh` mają nazwy `<poziom>-<rola>-<czas>.log` (np. `rpi5-glowny-010453.log`), `CRITERIA-<poziom>.md` mapuje kryteria na kontrole, a pozostałe pliki to dowody kroków ręcznych. `zadanie-NN/dowody/README.md` opisuje każdy plik i podaje, do którego kryterium należy.
+`verify-<poziom>-<data>.log` to pełny przebieg `verify.sh`, `CRITERIA-<poziom>.md` mapuje kryteria na kontrole, a pozostałe logi to dowody kroków ręcznych. `zadanie-NN/dowody/README.md` opisuje każdy plik i podaje, do którego kryterium należy.
 
 - Daty `2025-06-26` i `1970-01-01` pochodzą z zegara RPi5 przed synchronizacją NTP (płytka nie ma RTC z baterią).
 - Z logów usunięto kody kolorów ANSI, a nazwę użytkownika w poleceniu `scp` zastąpiono `<user>`. Ścieżki w treści logów (`evidence/stage-NN/…`, `verification/stage-NN/…`) to układ repo sprzed przeniesienia do `zadanie-NN/`.

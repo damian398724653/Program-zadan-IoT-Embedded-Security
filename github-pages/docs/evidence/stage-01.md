@@ -29,7 +29,7 @@
     --8<-- "zadanie-01/dowody/snapshot-vm.log"
     ```
 
-??? success "vm-glowny-211734.log: pełny przebieg weryfikacji"
+??? success "verify-vm-20261201-211734.log: pełny przebieg weryfikacji"
     ```text
-    --8<-- "zadanie-01/dowody/vm-glowny-211734.log"
+    --8<-- "zadanie-01/dowody/verify-vm-20261201-211734.log"
     ```

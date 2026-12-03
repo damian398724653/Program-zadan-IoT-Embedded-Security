@@ -17,13 +17,13 @@ Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się spra
 
 | # | Kryterium | Dowód | Gdzie w logu |
 |---|---|---|---|
-| C1 | System bootuje się z własnoręcznie skompilowanego kernela | [`vm-glowny-211734.log`](dowody/vm-glowny-211734.log) | S01-V3 … V7 PASS: sufiks `-gentoo-lab`, UEFI, `BOOTX64.EFI == /boot/vmlinuz-$(uname -r)`, opcje kernela |
+| C1 | System bootuje się z własnoręcznie skompilowanego kernela | [`verify-vm-20261201-211734.log`](dowody/verify-vm-20261201-211734.log) | S01-V3 … V7 PASS: sufiks `-gentoo-lab`, UEFI, `BOOTX64.EFI == /boot/vmlinuz-$(uname -r)`, opcje kernela |
 | C2 | Świadomy wybór profilu i USE flags (umie uzasadnić) | ten sam log + [`snapshot-vm.log`](dowody/snapshot-vm.log) | S01-V2, V8 … V11 PASS: profil `default/linux/amd64/23.0`, USE z komentarzem, brak `X`, `@world` spójny |
 | C3 | Notatka: source-based vs binarne i co z tego dla embedded | [notatka 01](notatka.md#source-based-vs-binarne) | sekcja „Source-based vs binarne” |
 
 ## Fragmenty logów (dosłownie)
 
-**Wynik kontroli na VM** · [`vm-glowny-211734.log`](dowody/vm-glowny-211734.log)
+**Wynik kontroli na VM** · [`verify-vm-20261201-211734.log`](dowody/verify-vm-20261201-211734.log)
 
 ```text
 PASS   S01-V1   /etc/gentoo-release istnieje

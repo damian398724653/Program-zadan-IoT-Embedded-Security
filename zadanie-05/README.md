@@ -17,13 +17,13 @@ Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się spra
 
 | # | Kryterium | Dowód | Gdzie w logu |
 |---|---|---|---|
-| C1 | Partycja otwiera się automatycznie wyłącznie przy nienaruszonym łańcuchu bootowania | [`rpi5-glowny-111638.log`](dowody/rpi5-glowny-111638.log), [`positive.log`](dowody/positive.log) | S05-R2 … R9 PASS (LUKS2, 2 sloty, polityka `sha256:0,1,4,5,7`); `UNLOCKED(current)`, `/data` zamontowane |
-| C2 | Po manipulacji (zmiana kernela/konfiguracji): odmowa + ścieżka recovery z passphrase | ten sam log, [`negative-cmdline.log`](dowody/negative-cmdline.log), [`recovery.log`](dowody/recovery.log), [`host-swtpm-234046.log`](dowody/host-swtpm-234046.log) | S05-R13 PASS (po `tpm2_pcrextend` PCR5 unseal odmawia); recovery passphrase; zmiana kernela/cmdline na swtpm: S05-H7 … H10 |
+| C1 | Partycja otwiera się automatycznie wyłącznie przy nienaruszonym łańcuchu bootowania | [`verify-rpi5-20250626-111638.log`](dowody/verify-rpi5-20250626-111638.log), [`positive.log`](dowody/positive.log) | S05-R2 … R9 PASS (LUKS2, 2 sloty, polityka `sha256:0,1,4,5,7`); `UNLOCKED(current)`, `/data` zamontowane |
+| C2 | Po manipulacji (zmiana kernela/konfiguracji): odmowa + ścieżka recovery z passphrase | ten sam log, [`negative-cmdline.log`](dowody/negative-cmdline.log), [`recovery.log`](dowody/recovery.log), [`verify-host-20261201-234046.log`](dowody/verify-host-20261201-234046.log) | S05-R13 PASS (po `tpm2_pcrextend` PCR5 unseal odmawia); recovery passphrase; zmiana kernela/cmdline na swtpm: S05-H7 … H10 |
 | C3 | Scenariusz aktualizacji: nowe PCR → re-sealing wpisany w procedurę update’u, opisany w notatce | [`update.log`](dowody/update.log), [`update-refused-untrusted.log`](dowody/update-refused-untrusted.log), log HOST | `next.*` pod przewidywane PCR, wszystkie `ZGODNE`; odmowa z niezaufanego stanu; S05-H11 … H15 PASS |
 
 ## Fragmenty logów (dosłownie)
 
-**Wynik kontroli na RPi5** · [`rpi5-glowny-111638.log`](dowody/rpi5-glowny-111638.log)
+**Wynik kontroli na RPi5** · [`verify-rpi5-20250626-111638.log`](dowody/verify-rpi5-20250626-111638.log)
 
 ```text
 PASS   S05-R1   cryptsetup i tpm2-tools w obrazie
@@ -81,7 +81,7 @@ PCR 5: ZGODNE
 PCR 7: ZGODNE
 ```
 
-**HOST (swtpm): podsumowanie** · [`host-swtpm-234046.log`](dowody/host-swtpm-234046.log)
+**HOST (swtpm): podsumowanie** · [`verify-host-20261201-234046.log`](dowody/verify-host-20261201-234046.log)
 
 ```text
 PASS   S05-H1   swtpm startuje czysto: PCR 0-7 = 0 (tak wygląda start bez żadnych pomiarów)

@@ -18,7 +18,7 @@
     - `CRITERIA-rpi5.md` pokazuje C3 jako `[RĘCZNE]`, bo przełączenie I2C wykonano osobnym skryptem `toggle-test.sh`. Dowód to katalog `toggle-i2c-20261202-005342/`.
     - `report-after.txt` w tym katalogu (raport tuż po ponownym włączeniu I2C) ma FAIL dla WiFi 5 GHz z pojedynczego skanu. Końcowy przebieg `010453` ma PASS, a `wifi-scan-bands.log` pokazuje obie częstotliwości w 3 skanach.
 
-Pierwsze wpisy FAZA 1 w `toggle.log` (FAIL) wynikały z błędu w teście: liczył on każdą magistralę `/dev/i2c-*`, w tym DDC HDMI (`i2c-13`, `i2c-14`). Po poprawce test sprawdza `/dev/i2c-1`. Przebiegi z FAIL S03-R7 (I2C przed włączeniem modułu `i2c-dev`) i S03-R3 (pojedynczy skan bez sieci 5 GHz) są zostawione w `zadanie-03/dowody/`. Końcowy przebieg to `rpi5-glowny-010453.log`.
+Pierwsze wpisy FAZA 1 w `toggle.log` (FAIL) wynikały z błędu w teście: liczył on każdą magistralę `/dev/i2c-*`, w tym DDC HDMI (`i2c-13`, `i2c-14`). Po poprawce test sprawdza `/dev/i2c-1`. Przebiegi z FAIL S03-R7 (I2C przed włączeniem modułu `i2c-dev`) i S03-R3 (pojedynczy skan bez sieci 5 GHz) są zostawione w `zadanie-03/dowody/`. Końcowy przebieg to `verify-rpi5-20261202-010453.log`.
 
 ## Kryteria → kontrole
 
@@ -45,7 +45,7 @@ Pierwsze wpisy FAZA 1 w `toggle.log` (FAIL) wynikały z błędu w teście: liczy
     --8<-- "zadanie-03/dowody/wifi-scan-bands.log"
     ```
 
-??? success "rpi5-glowny-010453.log: końcowy przebieg"
+??? success "verify-rpi5-20261202-010453.log: końcowy przebieg"
     ```text
-    --8<-- "zadanie-03/dowody/rpi5-glowny-010453.log"
+    --8<-- "zadanie-03/dowody/verify-rpi5-20261202-010453.log"
     ```

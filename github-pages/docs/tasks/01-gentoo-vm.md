@@ -46,7 +46,7 @@ zadanie-01/artefakty/gentoo-vm.sh finish                    # start VM z dysku
 Procedura: [Weryfikacja etapu 01](../verification/stage-01.md).
 
 - [x] Skrypty przygotowują VM i instalują własny kernel: `gentoo-vm.sh` + `gentoo-install.sh`, instalacja wykonana.
-- [x] System uruchamia się z własnego kernela: S01-V3 … V7 PASS, `BOOTX64.EFI == /boot/vmlinuz-$(uname -r)` ([log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-01/dowody/vm-glowny-211734.log)).
+- [x] System uruchamia się z własnego kernela: S01-V3 … V7 PASS, `BOOTX64.EFI == /boot/vmlinuz-$(uname -r)` ([log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-01/dowody/verify-vm-20261201-211734.log)).
 - [x] Świadomy wybór profilu i USE flags: S01-V2, V8 … V11 PASS, uzasadnienie w [notatce](../engineering-notes/stage-01.md#decyzje).
 - [x] Notatka etapu: Gentoo (source-based) vs dystrybucje binarne. Zobacz [notatkę 01](../engineering-notes/stage-01.md).
 

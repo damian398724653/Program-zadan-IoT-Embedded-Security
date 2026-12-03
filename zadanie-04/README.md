@@ -18,14 +18,14 @@ Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się spra
 | # | Kryterium | Dowód | Gdzie w logu |
 |---|---|---|---|
 | C1 | Własna warstwa Yocto, czysty podział BSP / distro / aplikacje; obraz buduje się powtarzalnie i odpala też pod QEMU ARM64 | kod warstw w [`artefakty/Yocto.sh`](artefakty/Yocto.sh) (generuje `meta-rpi5-bsp`, `-distro`, `-apps`) | **brak logu** powtarzalnego builda i startu `qemu-tpm` (kontrole S04-H*, S04-V* nie były uruchomione) |
-| C2 | Measured boot: kolejne etapy rozszerzają PCR-y; umie pokazać i objaśnić mapę PCR 0–7 | [`rpi5-glowny-085521.log`](dowody/rpi5-glowny-085521.log), [`pcr-snapshots.txt`](dowody/pcr-snapshots.txt) | S04-R6 … R9 PASS (mapa PCR z `pcr-map`), S04-R12 PASS (3 rozruchy, identyczne PCR) |
-| C3 | tpm2-tools + tpm2-pkcs11: klucz w TPM, podpis przez PKCS#11 | [`rpi5-pkcs11-084559.log`](dowody/rpi5-pkcs11-084559.log), [`pkcs11-tpm.log`](dowody/pkcs11-tpm.log) | S04-R11 PASS; klucz `never extractable`, `Verified OK` |
+| C2 | Measured boot: kolejne etapy rozszerzają PCR-y; umie pokazać i objaśnić mapę PCR 0–7 | [`verify-rpi5-20250626-085521.log`](dowody/verify-rpi5-20250626-085521.log), [`pcr-snapshots.txt`](dowody/pcr-snapshots.txt) | S04-R6 … R9 PASS (mapa PCR z `pcr-map`), S04-R12 PASS (3 rozruchy, identyczne PCR) |
+| C3 | tpm2-tools + tpm2-pkcs11: klucz w TPM, podpis przez PKCS#11 | [`verify-rpi5-20250626-084559.log`](dowody/verify-rpi5-20250626-084559.log), [`pkcs11-tpm.log`](dowody/pkcs11-tpm.log) | S04-R11 PASS; klucz `never extractable`, `Verified OK` |
 | C4 | OP-TEE (RPi lub QEMU ARMv8): xtest przechodzi; PKCS#11 TA spięte z libp11/OpenSC | [`xtest.log`](dowody/xtest.log), [`pkcs11-optee.log`](dowody/pkcs11-optee.log) | `136 test cases of which 0 failed`; podpis kluczem z TEE przez OpenSC i libp11: `Verified OK` |
 | C5 | Notatka: TPM vs TEE — co chroni przed czym, kiedy który | [notatka 04](notatka.md#tpm-vs-tee) | sekcja „TPM vs TEE” |
 
 ## Fragmenty logów (dosłownie)
 
-**Wynik kontroli na RPi5** · [`rpi5-glowny-085521.log`](dowody/rpi5-glowny-085521.log)
+**Wynik kontroli na RPi5** · [`verify-rpi5-20250626-085521.log`](dowody/verify-rpi5-20250626-085521.log)
 
 ```text
 PASS   S04-R1   węzły TPM: /dev/tpm0 i /dev/tpmrm0 (resource manager)
@@ -43,7 +43,7 @@ WARN   S04-R13  OP-TEE na RPi5: /dev/tee0 (port niedojrzały; zaliczenie przez Q
 PASS=11  FAIL=0  WARN=1  MANUAL=1  SKIP=0
 ```
 
-**Mapa PCR (pcr-map, fragment)** · [`rpi5-glowny-085521.log`](dowody/rpi5-glowny-085521.log)
+**Mapa PCR (pcr-map, fragment)** · [`verify-rpi5-20250626-085521.log`](dowody/verify-rpi5-20250626-085521.log)
 
 ```text
            | Bank: sha256 | polityka LUKS (SEAL_PCRS): 0,1,4,5,7
@@ -81,7 +81,7 @@ PASS=11  FAIL=0  WARN=1  MANUAL=1  SKIP=0
            | PCR 8-15: zarezerwowane dla OS/aplikacji (tu nieuzywane).
 ```
 
-**PKCS#11 na TPM: S04-R11** · [`rpi5-pkcs11-084559.log`](dowody/rpi5-pkcs11-084559.log)
+**PKCS#11 na TPM: S04-R11** · [`verify-rpi5-20250626-084559.log`](dowody/verify-rpi5-20250626-084559.log)
 
 ```text
 GUIDED S04-R11  SOPIN=… USERPIN=… tpm-pkcs11-demo na fizycznym TPM

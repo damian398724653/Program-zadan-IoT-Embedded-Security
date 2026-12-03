@@ -87,11 +87,9 @@ def roadmap_html():
 
 # Opisy plików dowodowych (dopasowanie po wzorcu nazwy).
 EVIDENCE_DESC = [
-    (r"^verify-host-|^host-swtpm-", "Przebieg weryfikacji · poziom HOST (symulacja: swtpm / SoftHSM)"),
-    (r"^(verify-)?vm-glowny-", "Główny przebieg weryfikacji · poziom VM"),
-    (r"^(verify-)?rpi5-glowny-", "Główny przebieg weryfikacji · poziom RPi5"),
+    (r"^verify-host-", "Przebieg weryfikacji · poziom HOST (symulacja: swtpm / SoftHSM)"),
     (r"^verify-vm-", "Przebieg weryfikacji · poziom VM"),
-    (r"^verify-rpi5-|^rpi5-", "Przebieg weryfikacji · poziom RPi5 (pomocniczy)"),
+    (r"^verify-rpi5-", "Przebieg weryfikacji · poziom RPi5"),
     (r"^CRITERIA-", "Mapowanie: kryteria programu → kontrole → pliki"),
     (r"^snapshot-", "Snapshot stanu systemu (uname, profil, USE, montowania)"),
     (r"^pcr-snapshots", "PCR 0–7 z kolejnych startów po odcięciu zasilania (powtarzalność)"),

@@ -17,13 +17,13 @@ Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się spra
 
 | # | Kryterium | Dowód | Gdzie w logu |
 |---|---|---|---|
-| C1 | Lista peryferiów z dowodem działania każdego (log/test) | [`rpi5-glowny-010453.log`](dowody/rpi5-glowny-010453.log), [`functional-proof.log`](dowody/functional-proof.log), [`wifi-scan-bands.log`](dowody/wifi-scan-bands.log) | S03-R1 … R10 PASS (końcowy przebieg) |
+| C1 | Lista peryferiów z dowodem działania każdego (log/test) | [`verify-rpi5-20261202-010453.log`](dowody/verify-rpi5-20261202-010453.log), [`functional-proof.log`](dowody/functional-proof.log), [`wifi-scan-bands.log`](dowody/wifi-scan-bands.log) | S03-R1 … R10 PASS (końcowy przebieg) |
 | C2 | Dla min. dwóch rozumie sterownik i wpis w Device Tree | ten sam log, [notatka 03](notatka.md), sekcja „Sterownik i Device Tree” | S03-R11, R12: `macb` → `/axi/pcie@1000120000/rp1/ethernet@100000`, `brcmfmac` → `/axi/mmc@1100000/wifi@1` |
 | C3 | Jedno peryferium celowo wyłączone i włączone z powrotem przez zmianę DT/konfiguracji kernela (nie raspi-config) | [`toggle-i2c-20261202-005342/`](dowody/toggle-i2c-20261202-005342/) | `toggle.log`: PASS zniknęło / PASS znów widoczne; `config-off.txt` ma `dtparam=i2c_arm=off`; diffy DT: `status = "okay"` ↔ `"disabled"` |
 
 ## Fragmenty logów (dosłownie)
 
-**Wynik końcowego przebiegu na RPi5** · [`rpi5-glowny-010453.log`](dowody/rpi5-glowny-010453.log)
+**Wynik końcowego przebiegu na RPi5** · [`verify-rpi5-20261202-010453.log`](dowody/verify-rpi5-20261202-010453.log)
 
 ```text
 PASS   S03-R0   narzędzie testowe zainstalowane przez instalator
@@ -100,7 +100,7 @@ present(i2c)=yes
 
 ## Jak sprawdzić samodzielnie
 
-Na GitHubie: końcowy przebieg to `rpi5-glowny-010453.log`. Wcześniejsze przebiegi z FAIL (I2C przed `i2c-dev`, pojedynczy skan bez 5 GHz) są zostawione celowo. Przełączenie I2C sprawdzisz w `toggle.log` i plikach `config-*.txt` w katalogu `toggle-i2c-…`.
+Na GitHubie: końcowy przebieg to `verify-rpi5-20261202-010453.log`. Wcześniejsze przebiegi z FAIL (I2C przed `i2c-dev`, pojedynczy skan bez 5 GHz) są zostawione celowo. Przełączenie I2C sprawdzisz w `toggle.log` i plikach `config-*.txt` w katalogu `toggle-i2c-…`.
 
 Na żywo:
 

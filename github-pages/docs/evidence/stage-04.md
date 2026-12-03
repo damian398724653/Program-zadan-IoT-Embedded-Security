@@ -13,10 +13,10 @@
 
 | Log | PASS | FAIL | WARN | MANUAL | Uwagi |
 |---|:---:|:---:|:---:|:---:|---|
-| `rpi5-przerwany-084453.log` | 10 | 0 | — | — | pierwszy przebieg, przerwany przed krokami ręcznymi |
-| `rpi5-pkcs11-084559.log` | 11 | 0 | 1 | 1 | **S04-R11 PASS** (tryb `--guided`) |
-| `rpi5-bez-prowadzenia-085443.log` | 10 | 0 | 1 | 2 | przebieg kontrolny po starcie |
-| `rpi5-glowny-085521.log` | 11 | 0 | 1 | 1 | **S04-R12 PASS** (3. snapshot PCR) |
+| `verify-rpi5-20250626-084453.log` | 10 | 0 | — | — | pierwszy przebieg, przerwany przed krokami ręcznymi |
+| `verify-rpi5-20250626-084559.log` | 11 | 0 | 1 | 1 | **S04-R11 PASS** (tryb `--guided`) |
+| `verify-rpi5-20250626-085443.log` | 10 | 0 | 1 | 2 | przebieg kontrolny po starcie |
+| `verify-rpi5-20250626-085521.log` | 11 | 0 | 1 | 1 | **S04-R12 PASS** (3. snapshot PCR) |
 
 ## Zamknięcie kroków ręcznych i ostrzeżeń
 
@@ -57,20 +57,20 @@
     ```
     Pełny log: [`zadanie-04/dowody/xtest.log`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-04/dowody/xtest.log).
 
-??? success "rpi5-glowny-085521.log: przebieg z mapą PCR (S04-R12 PASS)"
+??? success "verify-rpi5-20250626-085521.log: przebieg z mapą PCR (S04-R12 PASS)"
     ```text
-    --8<-- "zadanie-04/dowody/rpi5-glowny-085521.log"
+    --8<-- "zadanie-04/dowody/verify-rpi5-20250626-085521.log"
     ```
 
-??? note "rpi5-pkcs11-084559.log: przebieg z S04-R11 PASS"
+??? note "verify-rpi5-20250626-084559.log: przebieg z S04-R11 PASS"
     ```text
-    --8<-- "zadanie-04/dowody/rpi5-pkcs11-084559.log"
+    --8<-- "zadanie-04/dowody/verify-rpi5-20250626-084559.log"
     ```
 
-??? note "rpi5-przerwany-084453.log i 085443.log: przebiegi pomocnicze"
+??? note "verify-rpi5-20250626-084453.log i 085443.log: przebiegi pomocnicze"
     ```text
-    --8<-- "zadanie-04/dowody/rpi5-przerwany-084453.log"
+    --8<-- "zadanie-04/dowody/verify-rpi5-20250626-084453.log"
     ```
     ```text
-    --8<-- "zadanie-04/dowody/rpi5-bez-prowadzenia-085443.log"
+    --8<-- "zadanie-04/dowody/verify-rpi5-20250626-085443.log"
     ```

@@ -17,13 +17,13 @@ Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się spra
 
 | # | Kryterium | Dowód | Gdzie w logu |
 |---|---|---|---|
-| C1 | System bootuje na płytce | [`rpi5-glowny-004528.log`](dowody/rpi5-glowny-004528.log), [`restart-ssh.log`](dowody/restart-ssh.log) | S02-R1 … R4 PASS; S02-R16 PASS w [`rpi5-po-restarcie-000034.log`](dowody/rpi5-po-restarcie-000034.log) |
+| C1 | System bootuje na płytce | [`verify-rpi5-20261202-004528.log`](dowody/verify-rpi5-20261202-004528.log), [`restart-ssh.log`](dowody/restart-ssh.log) | S02-R1 … R4 PASS; S02-R16 PASS w [`verify-rpi5-19700101-000034.log`](dowody/verify-rpi5-19700101-000034.log) |
 | C2 | Cross-kompilacja (crossdev lub binhost) zamiast kompilowania wszystkiego na RPi — umie wyjaśnić dlaczego | ten sam log, [notatka 02](notatka.md#dlaczego-binhost-a-nie-kompilacja-na-rpi) | S02-R12 … R15 PASS: binhost, `getbinpkg`, „z binhosta: 332 z 341”; S02-R17 PASS |
 | C3 | Dostęp po SSH, konto nie-root, porządek w systemie | ten sam log | S02-R5 … R10 PASS (konto nie-root w `wheel`, root zablokowany, `sshd -T`); S02-R11 WARN, patrz [`zasilanie.log`](dowody/zasilanie.log) |
 
 ## Fragmenty logów (dosłownie)
 
-**Wynik kontroli na RPi5 (przebieg z S02-R17 PASS)** · [`rpi5-glowny-004528.log`](dowody/rpi5-glowny-004528.log)
+**Wynik kontroli na RPi5 (przebieg z S02-R17 PASS)** · [`verify-rpi5-20261202-004528.log`](dowody/verify-rpi5-20261202-004528.log)
 
 ```text
 PASS   S02-R1   model z Device Tree: Raspberry Pi 5
@@ -48,7 +48,7 @@ PASS   S02-R15  brak świeżych katalogów kompilacji w /var/tmp/portage (nic ni
 PASS=15  FAIL=0  WARN=1  MANUAL=1  SKIP=0
 ```
 
-**Twardy restart (przebieg po odcięciu zasilania)** · [`rpi5-po-restarcie-000034.log`](dowody/rpi5-po-restarcie-000034.log)
+**Twardy restart (przebieg po odcięciu zasilania)** · [`verify-rpi5-19700101-000034.log`](dowody/verify-rpi5-19700101-000034.log)
 
 ```text
 GUIDED S02-R16  twardy restart (odetnij zasilanie) -> płytka wraca i SSH z hosta działa bez interakcji
