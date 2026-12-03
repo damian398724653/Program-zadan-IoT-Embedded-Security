@@ -3,7 +3,8 @@
 ## 2026-12-03 (5): opisane pliki dowodów
 
 - `zadanie-NN/dowody/README.md`: każdy plik dowodu opisany osobno (co to za przebieg, wynik, który jest głównym dowodem).
-- README: usunięte uwagi o przeglądaniu logów przed commitem i sekcja „Bezpieczeństwo repo”.
+- README: usunięte uwagi o przeglądaniu logów przed commitem i sekcja „Bezpieczeństwo repo”; krótsze sekcje Struktura i Dowody.
+- README zadań: bez wiersza tabeli plików, który dublował tabelę folderów.
 
 ## 2026-12-03 (4): wszystko poza zadaniami w `github-pages/`, krótsze notatki
 

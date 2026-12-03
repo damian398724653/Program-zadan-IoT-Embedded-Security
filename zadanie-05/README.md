@@ -111,7 +111,6 @@ PASS=16  FAIL=0  WARN=1  MANUAL=0  SKIP=0
 | [`weryfikacja/verify.sh`](weryfikacja/verify.sh) | procedura weryfikacji (poziomy `host`, `vm`, `rpi5`) |
 | [`weryfikacja/host-swtpm-test.sh`](weryfikacja/host-swtpm-test.sh) | 16 scenariuszy PCR / seal / update na swtpm (bez sprzętu) |
 | [`artefakty/Yocto.sh`](artefakty/Yocto.sh) | kopia skryptu z zadania 04; `luks-tpm-provision`, `-unlock`, `-recover`, `-reseal`, `-update` (receptura `luks-tpm`) |
-| [`dowody/`](dowody/) | dowody |
 | [`github-pages/docs/verification/stage-05.md`](../github-pages/docs/verification/stage-05.md) | opis każdej kontroli i oczekiwanego wyniku |
 
 ## Jak sprawdzić samodzielnie
