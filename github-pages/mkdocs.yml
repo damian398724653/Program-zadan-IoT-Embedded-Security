@@ -31,12 +31,18 @@ theme:
     - search.highlight
     - toc.follow
   palette:
-    scheme: slate
-    primary: custom
-    accent: custom
-  font:
-    text: Rajdhani
-    code: Share Tech Mono
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-night, name: Tryb ciemny}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-sunny, name: Tryb jasny}
+  # fonty systemowe, jak na GitHubie
+  font: false
   icon:
     repo: fontawesome/brands/github
 
@@ -81,65 +87,53 @@ validation:
 extra_css:
   - stylesheets/extra.css
 
-extra_javascript:
-  - javascripts/lab.js
-
 nav:
   - "Start":
       - "Dashboard": index.md
-      - "Mapa ścieżki": roadmap/index.md
       - "O projekcie": about.md
-  - "Etapy":
-      - "Fundament · 01–03":
-          - "01 · Gentoo VM": tasks/01-gentoo-vm.md
-          - "02 · Gentoo RPi": tasks/02-gentoo-raspberry-pi.md
-          - "03 · Peripherals": tasks/03-peripherals.md
-      - "Rdzeń · 04–08":
-          - "04 · Yocto & Secure Boot": tasks/04-yocto-secure-boot.md
-          - "05 · LUKS & TPM": tasks/05-luks-tpm.md
-          - "06 · Signed OTA": tasks/06-signed-ota.md
-          - "07 · Device Identity & PKI": tasks/07-device-identity-pki.md
-          - "08 · OP-TEE & TA": tasks/08-optee-trusted-app.md
-      - "Produkcja · 09–12":
-          - "09 · AWS IoT Core": tasks/09-aws-iot-core.md
-          - "10 · Network Hardening": tasks/10-network-hardening.md
-          - "11 · SBOM & CVE": tasks/11-sbom-vulnerability.md
-          - "12 · CI/CD": tasks/12-cicd.md
-      - "Sprzęt · 13":
-          - "13 · NXP i.MX8M & HABv4": tasks/13-imx8m-habv4.md
-  - "Weryfikacja":
-      - "Przegląd i zasady": verification/index.md
-      - "Fundament · 01–03":
-          - "01 · Gentoo VM": verification/stage-01.md
-          - "02 · Gentoo RPi": verification/stage-02.md
-          - "03 · Peripherals": verification/stage-03.md
-      - "Rdzeń · 04–07":
-          - "04 · Yocto & Secure Boot": verification/stage-04.md
-          - "05 · LUKS & TPM": verification/stage-05.md
-          - "06 · Signed OTA": verification/stage-06.md
-          - "07 · Device Identity & PKI": verification/stage-07.md
-  - "Dowody":
-      - evidence/index.md
-      - "01 · Gentoo VM": evidence/stage-01.md
-      - "02 · Gentoo RPi": evidence/stage-02.md
-      - "03 · Peripherals": evidence/stage-03.md
-      - "04 · Yocto & Secure Boot": evidence/stage-04.md
-      - "05 · LUKS & TPM": evidence/stage-05.md
-      - "06 · Signed OTA": evidence/stage-06.md
-      - "07 · Device Identity & PKI": evidence/stage-07.md
-  - "Notatki":
-      - engineering-notes/index.md
-      - "01 · Gentoo VM": engineering-notes/stage-01.md
-      - "02 · Gentoo RPi": engineering-notes/stage-02.md
-      - "03 · Peripherals": engineering-notes/stage-03.md
-      - "04 · Yocto & Secure Boot": engineering-notes/stage-04.md
-      - "05 · LUKS & TPM": engineering-notes/stage-05.md
-      - "06 · Signed OTA": engineering-notes/stage-06.md
-      - "07 · Device Identity & PKI": engineering-notes/stage-07.md
-      - "08 · OP-TEE & TA": engineering-notes/stage-08.md
-      - "09 · AWS IoT Core": engineering-notes/stage-09.md
-      - "10 · Network Hardening": engineering-notes/stage-10.md
-      - "11 · SBOM & CVE": engineering-notes/stage-11.md
-      - "12 · CI/CD": engineering-notes/stage-12.md
-      - "13 · NXP i.MX8M & HABv4": engineering-notes/stage-13.md
+  - "Zadania 01–05":
+      - "01 · Gentoo VM":
+          - "Zadanie": tasks/01-gentoo-vm.md
+          - "Weryfikacja": verification/stage-01.md
+          - "Dowody": evidence/stage-01.md
+          - "Notatka": engineering-notes/stage-01.md
+      - "02 · Gentoo RPi":
+          - "Zadanie": tasks/02-gentoo-raspberry-pi.md
+          - "Weryfikacja": verification/stage-02.md
+          - "Dowody": evidence/stage-02.md
+          - "Notatka": engineering-notes/stage-02.md
+      - "03 · Peryferia":
+          - "Zadanie": tasks/03-peripherals.md
+          - "Weryfikacja": verification/stage-03.md
+          - "Dowody": evidence/stage-03.md
+          - "Notatka": engineering-notes/stage-03.md
+      - "04 · Yocto, TPM, TEE":
+          - "Zadanie": tasks/04-yocto-secure-boot.md
+          - "Weryfikacja": verification/stage-04.md
+          - "Dowody": evidence/stage-04.md
+          - "Notatka": engineering-notes/stage-04.md
+      - "05 · LUKS + TPM":
+          - "Zadanie": tasks/05-luks-tpm.md
+          - "Weryfikacja": verification/stage-05.md
+          - "Dowody": evidence/stage-05.md
+          - "Notatka": engineering-notes/stage-05.md
+  - "W toku 06–07":
+      - "06 · Signed OTA":
+          - "Zadanie": tasks/06-signed-ota.md
+          - "Weryfikacja": verification/stage-06.md
+          - "Dowody": evidence/stage-06.md
+          - "Notatka": engineering-notes/stage-06.md
+      - "07 · Tożsamość i PKI":
+          - "Zadanie": tasks/07-device-identity-pki.md
+          - "Weryfikacja": verification/stage-07.md
+          - "Dowody": evidence/stage-07.md
+          - "Notatka": engineering-notes/stage-07.md
+  - "Plan 08–13":
+      - "08 · OP-TEE & TA": tasks/08-optee-trusted-app.md
+      - "09 · AWS IoT Core": tasks/09-aws-iot-core.md
+      - "10 · Network Hardening": tasks/10-network-hardening.md
+      - "11 · SBOM & CVE": tasks/11-sbom-vulnerability.md
+      - "12 · CI/CD": tasks/12-cicd.md
+      - "13 · NXP i.MX8M & HABv4": tasks/13-imx8m-habv4.md
+  - "Weryfikacja": verification/index.md
   - "Skrypty": scripts/index.md

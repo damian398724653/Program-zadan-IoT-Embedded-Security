@@ -5,7 +5,7 @@ Autor: **Damian Reclaf**
 [![CI](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/actions/workflows/ci.yml/badge.svg)](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/actions/workflows/ci.yml)
 [![Docs](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/actions/workflows/documentation.yml/badge.svg)](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/)
 
-Laboratorium Linux / IoT / Embedded Security na Raspberry Pi 5 z TPM 2.0: Gentoo (VM i RPi5), peryferia, Yocto z pomiarem rozruchu do TPM, OP-TEE i PKCS#11, LUKS z kluczem w TPM.
+Host: Ubuntu 24.04.4 LTS.
 
 **Dla weryfikującego:** każde zadanie ma własny folder, a jego `README.md` mapuje kryteria programu na dowody: [`zadanie-01`](zadanie-01/) · [`zadanie-02`](zadanie-02/) · [`zadanie-03`](zadanie-03/) · [`zadanie-04`](zadanie-04/) · [`zadanie-05`](zadanie-05/). Wszystko inne (portal, wspólna biblioteka weryfikacji, kontrole repo, etapy 06–07 w toku) jest w [`github-pages/`](github-pages/).
 

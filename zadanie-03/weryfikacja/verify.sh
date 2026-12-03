@@ -83,7 +83,7 @@ rpi5)
   /usr/local/sbin/peripherals-test.sh >/dev/null 2>&1
   if [[ -r $REPORT_DEV ]]; then report_checks "$REPORT_DEV" R; else vf_check S03-R0b "raport $REPORT_DEV powstał" false; fi
   vf_section "RPi5: ostrzeżenia kernela"
-  vf_warn S03-R13 "dmesg bez undervoltage/timeout/fail" bash -c "! dmesg 2>/dev/null | grep -Ei 'under.?voltage|timeout|probe.*failed|fail' | grep -v -i 'direct firmware load'"
+  vf_warn S03-R13 "dmesg bez undervoltage/timeout/fail" bash -c "! dmesg 2>/dev/null | grep -Ei 'under.?voltage|timeout|probe.*failed|fail' | grep -v -i 'firmware.*direct'"
   vf_section "Przełączenie peryferium przez Device Tree (bez raspi-config)"
   vf_manual S03-R14 "sudo bash zadanie-03/weryfikacja/toggle-test.sh start i2c  (3 fazy: off -> reboot -> on -> reboot)" "zadanie-03/dowody/toggle-i2c-*.log (zawiera diff DT przed/po)"
   vf_manual S03-R15 "dowód funkcjonalny wzmocniony: dysk NVMe na PCIe, pętla GPIO, loopback SPI, pendrive USB, audio/HDMI (github-pages/docs/verification/stage-03.md)" "zadanie-03/dowody/"
