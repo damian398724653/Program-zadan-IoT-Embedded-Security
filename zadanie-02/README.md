@@ -72,7 +72,6 @@ SSH po restarcie: OK (ta sesja)
 |---|---|
 | [`weryfikacja/verify.sh`](weryfikacja/verify.sh) | procedura weryfikacji (poziomy `host`, `rpi5`) |
 | [`artefakty/gentoo-rpi5-flash.sh`](artefakty/gentoo-rpi5-flash.sh) | przygotowanie karty: Stage 3 ARM64, binhost, konto nie-root, SSH kluczem |
-| [`dowody/`](dowody/) | dowody |
 | [`github-pages/docs/verification/stage-02.md`](../github-pages/docs/verification/stage-02.md) | opis każdej kontroli i oczekiwanego wyniku |
 
 ## Jak sprawdzić samodzielnie

@@ -5,9 +5,9 @@ Autor: **Damian Reclaf**
 [![CI](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/actions/workflows/ci.yml/badge.svg)](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/actions/workflows/ci.yml)
 [![Docs](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/actions/workflows/documentation.yml/badge.svg)](https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/)
 
-Laboratorium Linux / IoT / Embedded Security na Raspberry Pi 5 z TPM 2.0: Gentoo (VM i RPi5), peryferia, Yocto z pomiarem rozruchu do TPM, OP-TEE i PKCS#11, szyfrowanie LUKS z kluczem w TPM. Każdy wynik ma log w folderze zadania (`zadanie-NN/dowody/`).
+Laboratorium Linux / IoT / Embedded Security na Raspberry Pi 5 z TPM 2.0: Gentoo (VM i RPi5), peryferia, Yocto z pomiarem rozruchu do TPM, OP-TEE i PKCS#11, LUKS z kluczem w TPM.
 
-**Dla weryfikującego:** każde zadanie ma własny folder z artefaktami, procedurą weryfikacji, dowodami i notatką, a jego `README.md` mapuje kryteria programu na dowody: [`zadanie-01`](zadanie-01/) · [`zadanie-02`](zadanie-02/) · [`zadanie-03`](zadanie-03/) · [`zadanie-04`](zadanie-04/) · [`zadanie-05`](zadanie-05/). Wszystko poza zadaniami (portal, wspólna biblioteka weryfikacji, kontrole repo, etapy 06–07 w toku) jest w folderze [`github-pages/`](github-pages/).
+**Dla weryfikującego:** każde zadanie ma własny folder, a jego `README.md` mapuje kryteria programu na dowody: [`zadanie-01`](zadanie-01/) · [`zadanie-02`](zadanie-02/) · [`zadanie-03`](zadanie-03/) · [`zadanie-04`](zadanie-04/) · [`zadanie-05`](zadanie-05/). Wszystko inne (portal, wspólna biblioteka weryfikacji, kontrole repo, etapy 06–07 w toku) jest w [`github-pages/`](github-pages/).
 
 **Portal:** <https://damian398724653.github.io/Program-zadan-IoT-Embedded-Security/>
 
@@ -26,8 +26,6 @@ Laboratorium Linux / IoT / Embedded Security na Raspberry Pi 5 z TPM 2.0: Gentoo
 
 ## Struktura
 
-Każde zakończone zadanie (01–05) ma własny folder z kompletem plików:
-
 ```text
 zadanie-NN/
 ├── README.md        kryteria programu → dowody, fragmenty logów, polecenia, ograniczenia dowodów
@@ -36,30 +34,14 @@ zadanie-NN/
 ├── dowody/          logi z VM, RPi5, QEMU i hosta, CRITERIA-<poziom>.md
 └── notatka.md       notatka projektowa (decyzje, alternatywy, threat model)
 
-github-pages/
-├── docs/, hooks/, mkdocs.yml   portal MkDocs (strony etapów, procedury weryfikacji, statusy)
-├── verification/    wspólna biblioteka weryfikacji (lib.sh, lib-tpm.sh, run-all.sh, status.sh)
-│                    oraz stage-06/, stage-07/ (etapy w toku)
-├── evidence/        stage-06/, stage-07/: dowody etapów w toku
-├── implementation/  kod etapów w toku: task6-ota (OTA, SWUpdate), task7-pki (PKI, mTLS)
-└── scripts/         kontrole repo (sekrety, spójność ID, identyczność kopii), uruchamiane przez make i CI
+github-pages/        portal, wspólna biblioteka weryfikacji, kontrole repo, etapy 06–07 (opis w github-pages/README.md)
 ```
 
-Skrypty wspólne dla dwóch zadań leżą w obu folderach jako identyczne kopie: `gentoo-rpi5-flash.sh` w `zadanie-02` i `zadanie-03`, `Yocto.sh` w `zadanie-04` i `zadanie-05`. `make verify-lint` (także w CI) sprawdza, że kopie są identyczne.
+`gentoo-rpi5-flash.sh` (zadania 02 i 03) i `Yocto.sh` (04 i 05) leżą w obu folderach jako identyczne kopie; CI sprawdza, że się nie różnią.
 
-## Dowody: nazewnictwo i zasady
+## Dowody
 
-| Wzorzec w `zadanie-NN/dowody/` | Zawartość |
-|---|---|
-| `verify-<poziom>-<YYYYMMDD-HHMMSS>.log` | pełny przebieg `verify.sh` (poziom: `host`, `vm`, `rpi5`) |
-| `CRITERIA-<poziom>.md` | kryteria programu → kontrole → pliki (generowane z jednego przebiegu) |
-| `<scenariusz>.log` | dowód kroku ręcznego, np. `positive.log`, `recovery.log`, `pkcs11-tpm.log` |
+`verify-<poziom>-<data>.log` to pełny przebieg `verify.sh`, `CRITERIA-<poziom>.md` mapuje kryteria na kontrole, a pozostałe logi to dowody kroków ręcznych. Każdy plik jest opisany w `zadanie-NN/dowody/README.md`.
 
-- Daty `2025-06-26` i `1970-01-01` w logach z RPi5 pochodzą z niezsynchronizowanego zegara urządzenia (RPi5 bez RTC z baterią, przed synchronizacją NTP).
-- Z logów usunięto kody kolorów ANSI. Nazwę użytkownika komputera docelowego `scp` zastąpiono `<user>`.
-- Logi zapisano przed przeniesieniem plików do folderów `zadanie-NN/`, więc ścieżki w ich treści (`evidence/stage-NN/…`, `verification/stage-NN/…`) to dawny układ repo.
-- Przed commitem nowego logu przejrzyj go: PIN-y, hasła, klucze, publiczne IP, MAC, numery seryjne. `make secrets` sprawdza klucze i tokeny.
-
-## Bezpieczeństwo repo
-
-Nie commituj kluczy prywatnych, tokenów SoftHSM, plików `user-pin`, obrazów (`*.wic`, `*.img`) ani logów z danymi identyfikującymi. `.gitignore` i `make secrets` (także w CI) to pilnują.
+- Daty `2025-06-26` i `1970-01-01` pochodzą z zegara RPi5 przed synchronizacją NTP (płytka nie ma RTC z baterią).
+- Z logów usunięto kody kolorów ANSI, a nazwę użytkownika w poleceniu `scp` zastąpiono `<user>`. Ścieżki w treści logów (`evidence/stage-NN/…`, `verification/stage-NN/…`) to układ repo sprzed przeniesienia do `zadanie-NN/`.

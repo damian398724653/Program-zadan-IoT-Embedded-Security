@@ -132,7 +132,6 @@ Verified OK
 | [`weryfikacja/verify.sh`](weryfikacja/verify.sh) | procedura weryfikacji (poziomy `host`, `vm`, `rpi5`) |
 | [`weryfikacja/pcr-snapshot.sh`](weryfikacja/pcr-snapshot.sh) | zapis PCR bieżącego rozruchu i porównanie z poprzednimi |
 | [`artefakty/Yocto.sh`](artefakty/Yocto.sh) | generuje warstwy, `measured-boot.service`, `pcr-map`, `tpm-pkcs11-demo`, buduje obraz i uruchamia QEMU |
-| [`dowody/`](dowody/) | dowody |
 | [`github-pages/docs/verification/stage-04.md`](../github-pages/docs/verification/stage-04.md) | opis każdej kontroli i oczekiwanego wyniku |
 
 ## Jak sprawdzić samodzielnie

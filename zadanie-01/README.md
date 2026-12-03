@@ -64,7 +64,6 @@ UEFI=tak
 | [`weryfikacja/verify.sh`](weryfikacja/verify.sh) | procedura weryfikacji (poziomy `host`, `vm`) |
 | [`artefakty/gentoo-vm.sh`](artefakty/gentoo-vm.sh) | tworzenie VM (KVM/libvirt) |
 | [`artefakty/gentoo-install.sh`](artefakty/gentoo-install.sh) | instalacja Gentoo i własnego kernela (weryfikuje podpis GPG Stage 3) |
-| [`dowody/`](dowody/) | dowody |
 | [`github-pages/docs/verification/stage-01.md`](../github-pages/docs/verification/stage-01.md) | opis każdej kontroli i oczekiwanego wyniku |
 
 ## Jak sprawdzić samodzielnie
