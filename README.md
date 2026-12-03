@@ -47,7 +47,7 @@ github-pages/
 
 Skrypty wspólne dla dwóch zadań leżą w obu folderach jako identyczne kopie: `gentoo-rpi5-flash.sh` w `zadanie-02` i `zadanie-03`, `Yocto.sh` w `zadanie-04` i `zadanie-05`. `make verify-lint` (także w CI) sprawdza, że kopie są identyczne.
 
-## Dowody: nazewnictwo i zasady
+## Dowody
 
 | Wzorzec w `zadanie-NN/dowody/` | Zawartość |
 |---|---|
@@ -55,11 +55,8 @@ Skrypty wspólne dla dwóch zadań leżą w obu folderach jako identyczne kopie:
 | `CRITERIA-<poziom>.md` | kryteria programu → kontrole → pliki (generowane z jednego przebiegu) |
 | `<scenariusz>.log` | dowód kroku ręcznego, np. `positive.log`, `recovery.log`, `pkcs11-tpm.log` |
 
+Każdy plik jest opisany w `zadanie-NN/dowody/README.md` (GitHub pokazuje ten opis pod listą plików).
+
 - Daty `2025-06-26` i `1970-01-01` w logach z RPi5 pochodzą z niezsynchronizowanego zegara urządzenia (RPi5 bez RTC z baterią, przed synchronizacją NTP).
 - Z logów usunięto kody kolorów ANSI. Nazwę użytkownika komputera docelowego `scp` zastąpiono `<user>`.
 - Logi zapisano przed przeniesieniem plików do folderów `zadanie-NN/`, więc ścieżki w ich treści (`evidence/stage-NN/…`, `verification/stage-NN/…`) to dawny układ repo.
-- Przed commitem nowego logu przejrzyj go: PIN-y, hasła, klucze, publiczne IP, MAC, numery seryjne. `make secrets` sprawdza klucze i tokeny.
-
-## Bezpieczeństwo repo
-
-Nie commituj kluczy prywatnych, tokenów SoftHSM, plików `user-pin`, obrazów (`*.wic`, `*.img`) ani logów z danymi identyfikującymi. `.gitignore` i `make secrets` (także w CI) to pilnują.

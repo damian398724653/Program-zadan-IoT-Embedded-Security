@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-03 (5): opisane pliki dowodów
+
+- `zadanie-NN/dowody/README.md`: każdy plik dowodu opisany osobno (co to za przebieg, wynik, który jest głównym dowodem).
+- README: usunięte uwagi o przeglądaniu logów przed commitem i sekcja „Bezpieczeństwo repo”.
+
 ## 2026-12-03 (4): wszystko poza zadaniami w `github-pages/`, krótsze notatki
 
 - `verification/`, `scripts/`, `implementation/` i `evidence/` przeniesione do `github-pages/`. W katalogu głównym zostały foldery `zadanie-01…05`, `github-pages/` i pliki repo (README, CHANGELOG, Makefile, `.github/`).
