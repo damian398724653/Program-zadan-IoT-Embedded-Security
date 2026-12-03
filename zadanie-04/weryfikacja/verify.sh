@@ -2,10 +2,12 @@
 # Etap 04 - Yocto + measured boot (TPM) + PKCS#11 + OP-TEE. Poziomy: host (build/warstwy), vm (QEMU ARM64 + swtpm), rpi5.
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-# shellcheck source=../../verification/lib.sh
-source "$HERE/../../verification/lib.sh"
-# shellcheck source=../../verification/lib-tpm.sh
-source "$HERE/../../verification/lib-tpm.sh"
+# biblioteka: w repo github-pages/verification/, na urządzeniu katalog wyżej (/usr/share/embedded-lab/verification/)
+LIB="$HERE/../../github-pages/verification"; [[ -r $LIB/lib.sh ]] || LIB="$HERE/.."
+# shellcheck source=../../github-pages/verification/lib.sh
+source "$LIB/lib.sh"
+# shellcheck source=../../github-pages/verification/lib-tpm.sh
+source "$LIB/lib-tpm.sh"
 vf_begin 04 "$@"
 # kryteria programu -> kontrole i pliki dowodowe (CRITERIA-<poziom>.md)
 vf_criterion C1 'Własna warstwa Yocto, czysty podział BSP / distro / aplikacje; obraz buduje się powtarzalnie i odpala też pod QEMU ARM64' 'S04-H3 S04-H4 S04-H5 S04-H6 S04-H7 S04-H8 S04-H9 S04-V*' ''

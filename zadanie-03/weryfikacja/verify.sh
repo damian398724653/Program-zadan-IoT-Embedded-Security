@@ -4,8 +4,10 @@
 #   host:  PI_SSH=gentoo@192.168.x.y bash zadanie-03/weryfikacja/verify.sh host     (albo REPORT=plik)
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-# shellcheck source=../../verification/lib.sh
-source "$HERE/../../verification/lib.sh"
+# biblioteka: w repo github-pages/verification/, na urządzeniu katalog wyżej (/usr/share/embedded-lab/verification/)
+LIB="$HERE/../../github-pages/verification"; [[ -r $LIB/lib.sh ]] || LIB="$HERE/.."
+# shellcheck source=../../github-pages/verification/lib.sh
+source "$LIB/lib.sh"
 vf_begin 03 "$@"
 # kryteria programu -> kontrole i pliki dowodowe (CRITERIA-<poziom>.md)
 vf_criterion C1 'Lista peryferiów z dowodem działania każdego (log/test)' 'S03-R1 S03-R2 S03-R3 S03-R4 S03-R5 S03-R6 S03-R7 S03-R8 S03-R9 S03-R10 S03-R15' 'functional-proof.log peripherals-report-*.txt'

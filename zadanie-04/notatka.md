@@ -1,60 +1,43 @@
 # Notatka · etap 04 · Yocto, TPM, TEE, PKCS#11
 
-**Podsumowanie:** zbudowano własny obraz Yocto dla RPi 5 z modułem TPM 2.0. TPM rejestruje pomiary plików rozruchowych, przechowuje nieeksportowalny klucz i wykonuje nim podpisy przez PKCS#11. OP-TEE z PKCS#11 TA uruchomiono w QEMU ARMv8 ze względu na brak dojrzałego portu dla RPi 5.
-
-## Pojęcia
-
-- **Yocto Project**: system budowania własnej dystrybucji Linuksa z **warstw** (`meta-*`). Warstwa zawiera **receptury** (`.bb`), które opisują, jak pobrać, skompilować i zainstalować pakiet. Narzędzie budujące to **BitBake**.
-- **BSP (Board Support Package)**: część systemu specyficzna dla płytki: jądro, Device Tree, overlaye, firmware.
-- **TPM 2.0 (Trusted Platform Module)**: dedykowany układ kryptograficzny zgodny ze standardem TCG (Trusted Computing Group). Przechowuje klucze tak, że nie da się ich odczytać, i rejestruje pomiary w PCR. Tu: Infineon OPTIGA SLB9672 na magistrali SPI.
-- **PCR (Platform Configuration Register)**: rejestr TPM, do którego pomiary są dołączane operacją *extend*: `PCR_nowy = SHA-256(PCR_stary || pomiar)`. Wartości nie można ustawić ani cofnąć. Te same pliki dają te same wartości, a każda zmiana daje zupełnie inną. PCR zerują się tylko przy starcie TPM.
-- **Measured boot**: każdy etap rozruchu mierzy (oblicza skrót) następny i zapisuje wynik w PCR. Mechanizm rejestruje, co zostało uruchomione, ale nie blokuje startu. Blokowanie niepodpisanego kodu to **secure boot**.
-- **TEE (Trusted Execution Environment)**: izolowane środowisko wykonawcze procesora. Na ARM realizuje je **TrustZone**, który dzieli procesor na świat normalny (Linux) i bezpieczny.
-- **OP-TEE (Open Portable TEE)**: otwarta implementacja TEE dla ARM TrustZone. Uruchamia **TA (Trusted Application)**, czyli zaufane aplikacje niedostępne dla systemu Linux. **xtest** to oficjalny zestaw testów OP-TEE.
-- **PKCS#11 (Public-Key Cryptography Standard #11)**: standardowy interfejs programistyczny do kluczy w sprzęcie (tokeny, HSM, TPM). Te same narzędzia, np. `pkcs11-tool` z pakietu **OpenSC** i biblioteka **libp11** dla OpenSSL, działają z TPM (`tpm2-pkcs11`) i z OP-TEE (PKCS#11 TA).
-- **QEMU**: emulator procesorów i całych płyt, tu ARMv8 (64-bitowy ARM).
+Zbudowałem własny obraz Yocto dla RPi 5 z TPM 2.0 (Infineon SLB9672 na SPI). OP-TEE z PKCS#11 TA uruchomiłem w QEMU ARMv8, bo na RPi 5 nie ma dojrzałego portu.
 
 ## Decyzje
 
-- **Trzy warstwy**: `meta-rpi5-bsp` (sprzęt), `meta-rpi5-distro` (polityki systemu), `meta-rpi5-apps` (oprogramowanie). Zmiana platformy sprzętowej dotyczy wyłącznie warstwy BSP.
-- **Pomiar wykonywany przez `measured-boot.service`**: firmware RPi 5 nie rozszerza PCR, co potwierdza zerowy stan rejestrów przed pomiarem (S04-R7).
-- **OP-TEE w QEMU ARMv8**: brak dojrzałego portu dla RPi 5. Program dopuszcza takie rozwiązanie.
+- **Trzy warstwy**: `meta-rpi5-bsp` (kernel, DT, overlaye), `meta-rpi5-distro` (polityki systemu), `meta-rpi5-apps` (narzędzia, weryfikacja). Zmiana płytki dotyczy tylko BSP. Profil `qemu-tpm` buduje ten sam obraz pod QEMU ARM64 (logu z tego przebiegu i porównania manifestów jeszcze nie ma w repo).
+- **Pomiar przez `measured-boot.service`**: firmware RPi 5 niczego do TPM nie zapisuje (PCR przed pomiarem = 0, S04-R7), więc pliki z `/boot` mierzę po starcie systemu. To pomiar z userspace, a nie pełny measured boot. Secure boot (blokowanie niepodpisanego kodu) nie jest włączony.
+- **Klucz w TPM przez `tpm2-pkcs11`**: klucz ma atrybuty `sensitive` i `never extractable`. Podpis robi TPM, a OpenSSL weryfikuje go kluczem publicznym (`Verified OK`). Te same narzędzia (`pkcs11-tool` z OpenSC, libp11) działają z PKCS#11 TA w OP-TEE.
+- **OP-TEE w QEMU ARMv8**: program to dopuszcza, gdy port na RPi 5 jest niedojrzały.
+
+## Mapa PCR 0–7
+
+Pomiar to *extend*: `PCR = SHA-256(PCR || pomiar)`. Wartości nie da się ustawić ani cofnąć, a te same pliki dają zawsze ten sam wynik. Które zdarzenie zmieniło który PCR, pokazuje `pcr-map`. PCR zerują się dopiero po odcięciu zasilania, nie po `reboot`.
+
+| PCR | Co mierzę | W polityce LUKS (etap 05) |
+|---|---|---|
+| 0 | model płytki | tak |
+| 1 | `config.txt`, DT, overlaye | tak |
+| 2 | nieużywany | nie |
+| 3 | nieużywany | nie |
+| 4 | kernel | tak |
+| 5 | `cmdline.txt` | tak |
+| 6 | nieużywany | nie |
+| 7 | stan secure boot (`disabled`) | tak |
 
 ## TPM vs TEE
 
 | | TPM | TEE (OP-TEE) |
 |---|---|---|
-| Charakter | osobny układ sprzętowy | izolowana część procesora |
-| Własny kod | nie, stały zestaw funkcji | tak, zaufane aplikacje (TA) |
-| Chroni przed | przejęciem systemu: klucz nie opuszcza układu | dostępem systemu Linux do zaufanej logiki |
-| Zastosowanie | pomiary, pieczętowanie kluczy, tożsamość urządzenia | własna logika bezpieczeństwa |
-
-## Mapa PCR 0–7 na RPi 5
-
-| PCR | Mierzony element | W polityce LUKS |
-|---|---|---|
-| 0 | model płytki | tak |
-| 1 | `config.txt`, pliki DT, overlaye | tak |
-| 2 | nieużywany | nie |
-| 3 | nieużywany | nie |
-| 4 | jądro | tak |
-| 5 | `cmdline.txt` | tak |
-| 6 | nieużywany | nie |
-| 7 | stan Secure Boot | tak |
+| Czym jest | osobny układ | izolowana część procesora (TrustZone) |
+| Własny kod | nie, stały zestaw funkcji | tak, Trusted Applications |
+| Chroni przed | wyciągnięciem klucza po przejęciu systemu | dostępem Linuksa do zaufanej logiki |
+| Kiedy wybrać | pomiary, pieczętowanie kluczy, tożsamość urządzenia | własna logika bezpieczeństwa, której nie da się zrobić stałymi funkcjami TPM |
 
 ## Rozważone alternatywy
 
-- **Brak własnej warstwy BSP** (wyłącznie `meta-raspberrypi`): prostsza konfiguracja kosztem powtarzalności.
-- **IMA (PCR 10)**: pomiar plików po starcie systemu. Uzupełnienie, a nie zamiennik pomiaru rozruchu.
+- **Tylko `meta-raspberrypi`, bez własnej warstwy BSP**: prościej, ale bez kontroli nad overlayami i powtarzalności.
+- **IMA (PCR 10)**: mierzy pliki po starcie systemu. To uzupełnienie, a nie zamiennik pomiaru rozruchu.
 
 ## Mini threat model (3 zdania)
 
-Klucz urządzenia potwierdza jego tożsamość, a jego ujawnienie umożliwia podszycie się pod urządzenie. Atakujący z dostępem do nośnika lub uprawnieniami root może próbować odczytać klucz albo zmodyfikować pliki rozruchowe. Nieeksportowalny klucz w TPM uniemożliwia jego skopiowanie, jednak pomiar realizowany w przestrzeni użytkownika nie chroni przed atakującym z uprawnieniami root.
-
-## Pytania „dlaczego tak”
-
-**Dlaczego na RPi 5 nie ma pełnego measured boot?** Firmware nie zapisuje pomiarów do TPM. Pomiar wykonuje usługa po starcie systemu, więc użytkownik root mógłby odtworzyć oczekiwane wartości. Pełny measured boot wymaga mierzącego firmware, np. UEFI lub HABv4 (etap 13).
-
-**Jak wykazać, że klucz znajduje się w TPM?** Klucz ma atrybuty `sensitive` i `never extractable`. Podpis wykonuje TPM, a OpenSSL weryfikuje go kluczem publicznym (`Verified OK`).
-
-**Uwagi wdrożeniowe:** PCR są zerowane dopiero po odcięciu zasilania, a nie po `reboot`. `tpm2_ptool` wymaga w obrazie pakietu `python3-tpm2-pytss`.
+Kto ma klucz urządzenia, ten może się pod nie podszyć. Klucz w TPM jest nieeksportowalny, więc nawet root nie skopiuje go na inne urządzenie. Pomiar robi jednak userspace, więc root może odtworzyć oczekiwane wartości PCR; pełny łańcuch wymaga mierzącego firmware, takiego jak UEFI albo HABv4 (etap 13).

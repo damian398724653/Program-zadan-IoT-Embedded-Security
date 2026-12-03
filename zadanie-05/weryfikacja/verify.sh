@@ -2,10 +2,12 @@
 # Etap 05 - LUKS + TPM sealing. Poziomy: host (swtpm: logika PCR/seal/update), vm i rpi5 (diagnostyka tylko-odczyt + scenariusze ręczne).
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-# shellcheck source=../../verification/lib.sh
-source "$HERE/../../verification/lib.sh"
-# shellcheck source=../../verification/lib-tpm.sh
-source "$HERE/../../verification/lib-tpm.sh"
+# biblioteka: w repo github-pages/verification/, na urządzeniu katalog wyżej (/usr/share/embedded-lab/verification/)
+LIB="$HERE/../../github-pages/verification"; [[ -r $LIB/lib.sh ]] || LIB="$HERE/.."
+# shellcheck source=../../github-pages/verification/lib.sh
+source "$LIB/lib.sh"
+# shellcheck source=../../github-pages/verification/lib-tpm.sh
+source "$LIB/lib-tpm.sh"
 vf_begin 05 "$@"
 # kryteria programu -> kontrole i pliki dowodowe (CRITERIA-<poziom>.md)
 vf_criterion C1 'Partycja otwiera się automatycznie wyłącznie przy nienaruszonym łańcuchu bootowania' 'S05-H4 S05-H5 S05-V12 S05-R12' 'positive.log provision.log'

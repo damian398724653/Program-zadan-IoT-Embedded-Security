@@ -2,8 +2,10 @@
 # Etap 01 - Gentoo na VM (KVM). Poziomy: host (Ubuntu 24.04), vm (wewnątrz gościa). RPi5: N/D.
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-# shellcheck source=../../verification/lib.sh
-source "$HERE/../../verification/lib.sh"
+# biblioteka: w repo github-pages/verification/, na urządzeniu katalog wyżej (/usr/share/embedded-lab/verification/)
+LIB="$HERE/../../github-pages/verification"; [[ -r $LIB/lib.sh ]] || LIB="$HERE/.."
+# shellcheck source=../../github-pages/verification/lib.sh
+source "$LIB/lib.sh"
 vf_begin 01 "$@"
 # kryteria programu -> kontrole i pliki dowodowe (CRITERIA-<poziom>.md)
 vf_criterion C1 'System bootuje się z własnoręcznie skompilowanego kernela' 'S01-V3 S01-V4 S01-V5 S01-V6 S01-V7 S01-H7' 'uname-vm.log snapshot-vm.log'

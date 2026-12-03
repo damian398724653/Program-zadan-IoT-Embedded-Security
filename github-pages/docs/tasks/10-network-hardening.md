@@ -11,7 +11,7 @@ state: not-started
   <div class="lab-source-panel__body">
     <div class="lab-source-panel__prompt">root@iot-lab:~/Program-zadan-IoT-Embedded-Security$ tree --links</div>
     <ul>
-      <li><span class="lab-source-panel__path">scripts/check-secrets.sh</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/scripts/check-secrets.sh" target="_blank" rel="noopener">Kontrola sekretów ↗</a></li>
+      <li><span class="lab-source-panel__path">github-pages/scripts/check-secrets.sh</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/github-pages/scripts/check-secrets.sh" target="_blank" rel="noopener">Kontrola sekretów ↗</a></li>
     </ul>
   </div>
 </div>

@@ -7,19 +7,19 @@
 
 ## Kryteria → kontrole (HOST)
 
---8<-- "evidence/stage-06/CRITERIA-host.md:5:10"
+--8<-- "github-pages/evidence/stage-06/CRITERIA-host.md:5:10"
 
 ## Logi
 
 ??? success "verify-host-20261201-234054.log: przebieg HOST"
     ```text
-    --8<-- "evidence/stage-06/verify-host-20261201-234054.log"
+    --8<-- "github-pages/evidence/stage-06/verify-host-20261201-234054.log"
     ```
 
 ??? note "test-signing-2026-11-25.log · model-bootlogic-2026-11-25.log"
     ```text
-    --8<-- "evidence/stage-06/test-signing-2026-11-25.log"
+    --8<-- "github-pages/evidence/stage-06/test-signing-2026-11-25.log"
     ```
     ```text
-    --8<-- "evidence/stage-06/model-bootlogic-2026-11-25.log"
+    --8<-- "github-pages/evidence/stage-06/model-bootlogic-2026-11-25.log"
     ```

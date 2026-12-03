@@ -33,4 +33,4 @@ build/
 downloads/
 sstate-cache/
 tmp/
-evidence/**/.restart-marker
+**/.restart-marker

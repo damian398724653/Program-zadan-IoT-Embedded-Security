@@ -9,7 +9,7 @@ Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się spra
 | Folder / plik | Zawartość |
 |---|---|
 | [`artefakty/`](artefakty/) | `gentoo-rpi5-flash.sh` (przygotowanie karty microSD) |
-| [`weryfikacja/`](weryfikacja/) | `verify.sh` i skrypty pomocnicze (wspólna biblioteka: [`verification/`](../verification/)) |
+| [`weryfikacja/`](weryfikacja/) | `verify.sh` i skrypty pomocnicze (wspólna biblioteka: [`github-pages/verification/`](../github-pages/verification/)) |
 | [`dowody/`](dowody/) | logi przebiegów, `CRITERIA-<poziom>.md`, dowody kroków ręcznych |
 | [`notatka.md`](notatka.md) | notatka projektowa (ta sama treść co na portalu) |
 
@@ -18,7 +18,7 @@ Ten folder to punkt wejścia dla weryfikującego. Wszystko poniżej da się spra
 | # | Kryterium | Dowód | Gdzie w logu |
 |---|---|---|---|
 | C1 | System bootuje na płytce | [`verify-rpi5-20261202-004528.log`](dowody/verify-rpi5-20261202-004528.log), [`restart-ssh.log`](dowody/restart-ssh.log) | S02-R1 … R4 PASS; S02-R16 PASS w [`verify-rpi5-19700101-000034.log`](dowody/verify-rpi5-19700101-000034.log) |
-| C2 | Cross-kompilacja (crossdev lub binhost) zamiast kompilowania wszystkiego na RPi — umie wyjaśnić dlaczego | ten sam log, [notatka 02](notatka.md#pytania-dlaczego-tak) | S02-R12 … R15 PASS: binhost, `getbinpkg`, „z binhosta: 332 z 341”; S02-R17 PASS |
+| C2 | Cross-kompilacja (crossdev lub binhost) zamiast kompilowania wszystkiego na RPi — umie wyjaśnić dlaczego | ten sam log, [notatka 02](notatka.md#dlaczego-binhost-a-nie-kompilacja-na-rpi) | S02-R12 … R15 PASS: binhost, `getbinpkg`, „z binhosta: 332 z 341”; S02-R17 PASS |
 | C3 | Dostęp po SSH, konto nie-root, porządek w systemie | ten sam log | S02-R5 … R10 PASS (konto nie-root w `wheel`, root zablokowany, `sshd -T`); S02-R11 WARN, patrz [`zasilanie.log`](dowody/zasilanie.log) |
 
 ## Fragmenty logów (dosłownie)

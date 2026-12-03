@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-03 (4): wszystko poza zadaniami w `github-pages/`, krótsze notatki
+
+- `verification/`, `scripts/`, `implementation/` i `evidence/` przeniesione do `github-pages/`. W katalogu głównym zostały foldery `zadanie-01…05`, `github-pages/` i pliki repo (README, CHANGELOG, Makefile, `.github/`).
+- Biblioteka weryfikacji sama rozpoznaje układ: w repo `github-pages/verification/`, na urządzeniu `/usr/share/embedded-lab/verification/` (bez zmian). W skryptach zmienione tylko ścieżki.
+- Notatki 01–05 napisane krócej, w pierwszej osobie i tylko w zakresie kryteriów programu: treść wymagana przez kryteria etapu, decyzje, rozważone alternatywy i mini threat model w 3 zdaniach. Usunięte słowniczki pojęć i pytania „dlaczego tak”.
+- Notatka 05: opis re-sealingu zgodny z kodem (`luks-tpm-unlock` awansuje `next` → `current`, `luks-tpm-reseal --now` po recovery).
+
 ## 2026-12-03 (3): folder `github-pages/`
 
 - Źródła portalu (`docs/`, `hooks/`, `mkdocs.yml`, `requirements.txt`) przeniesione do `github-pages/` z krótkim README. Build: `mkdocs build --strict -f github-pages/mkdocs.yml` (CI, workflow Pages, `make docs`); strona nadal trafia do `site/`.

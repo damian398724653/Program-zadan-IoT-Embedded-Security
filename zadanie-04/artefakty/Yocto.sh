@@ -1140,22 +1140,22 @@ EOF
 # 4. DOKUMENTACJA: NOTATKA.md + MANUAL-IRREVERSIBLE.md
 ###############################################################################
 # ---------------------------------------------------- WERYFIKACJA W OBRAZIE -----
-# Instaluje verification/ i zadanie-NN/weryfikacja/ z repo na urzadzeniu: `lab-verify <etap> [host|vm|rpi5]`.
+# Instaluje github-pages/verification/ i zadanie-NN/weryfikacja/ z repo na urzadzeniu: `lab-verify <etap> [host|vm|rpi5]`.
 gen_apps_verification() {
     local R="$1/recipes-support/lab-verification" ROOT f n
     # Yocto.sh lezy w zadanie-NN/artefakty/, wiec katalog glowny repo jest dwa poziomy wyzej
     ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-    [ -d "$ROOT/verification" ] \
-        || { err "Brak katalogu verification/ w repo ($ROOT) - obraz nie dostanie skryptow weryfikacyjnych"; return 1; }
+    [ -d "$ROOT/github-pages/verification" ] \
+        || { err "Brak katalogu github-pages/verification/ w repo ($ROOT) - obraz nie dostanie skryptow weryfikacyjnych"; return 1; }
     mkdir -p "$R/files"
     # na urzadzeniu uklad bez zmian: /usr/share/embedded-lab/verification/{lib.sh,stage-NN/}
-    for f in "$ROOT"/verification/*.sh; do cp "$f" "$R/files/verification__$(basename "$f")"; done
+    for f in "$ROOT"/github-pages/verification/*.sh; do cp "$f" "$R/files/verification__$(basename "$f")"; done
     for f in "$ROOT"/zadanie-0[1-7]/weryfikacja/*.sh; do
         n="$(basename "$(dirname "$(dirname "$f")")")"
         cp "$f" "$R/files/stage-${n#zadanie-}__$(basename "$f")"
     done
     # etapy jeszcze nieprzeniesione do zadanie-NN/ (06, 07)
-    for f in "$ROOT"/verification/stage-0[1-7]/*.sh; do
+    for f in "$ROOT"/github-pages/verification/stage-0[1-7]/*.sh; do
         n="$(basename "$(dirname "$f")")"
         cp "$f" "$R/files/${n}__$(basename "$f")"
     done

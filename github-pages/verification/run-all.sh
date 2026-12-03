@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Uruchamia kolejne etapy jednym poleceniem, na końcu pokazuje stan i raz proponuje zgranie dowodów.
-#   bash verification/run-all.sh [host|vm|rpi5] [--guided] [--no-export] [etapy...]
+#   bash github-pages/verification/run-all.sh [host|vm|rpi5] [--guided] [--no-export] [etapy...]
 #   na urządzeniu: lab-verify all [--guided] [etapy...]
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/.." && pwd)"
+# w repo: github-pages/verification -> katalog główny repo dwa poziomy wyżej
+[[ $(basename "$ROOT") == github-pages ]] && ROOT="$(dirname "$ROOT")"
 # skrypt etapu: na urządzeniu i dla etapów jeszcze nieprzeniesionych $HERE/stage-NN/verify.sh, w repo zadanie-NN/weryfikacja/verify.sh
 vpath() { if [[ -r $HERE/stage-$1/verify.sh ]]; then echo "$HERE/stage-$1/verify.sh"; else echo "$ROOT/zadanie-$1/weryfikacja/verify.sh"; fi; }
 # shellcheck source=lib.sh
