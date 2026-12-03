@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-03 (6): czytelne nazwy logów i kryteria przy dowodach
+
+- Logi przebiegów w `zadanie-01…05/dowody/` mają nazwy `<poziom>-<rola>-<czas>.log` (np. `rpi5-glowny-010453.log`) zamiast `verify-<poziom>-<data>-<czas>.log`; czas z oryginalnej nazwy zostaje, bo odwołują się do niej `CRITERIA-*.md` i treść logów. Nazwy plików scenariuszy (`positive.log`, `toggle-i2c-…`) bez zmian, bo używają ich skrypty.
+- `dowody/README.md`: przy każdym pliku kryterium (C1…), którego dotyczy.
+
 ## 2026-12-03 (5): opisane pliki dowodów
 
 - `zadanie-NN/dowody/README.md`: każdy plik dowodu opisany osobno (co to za przebieg, wynik, który jest głównym dowodem).

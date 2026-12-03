@@ -5,7 +5,7 @@
 !!! success "Co udowodniono"
     - Partycja `/data` (`/dev/mmcblk0p3`) to **LUKS2**, `aes-xts-plain64`, 512 bit. Ma ≥ 2 sloty: TPM i passphrase recovery.
     - Klucz jest zapieczętowany pod polityką **`sha256:0,1,4,5,7`**. W stanie zaufanym: `UNLOCKED(current)` i `/data` zamontowane bez hasła.
-    - **Negatyw na sprzęcie:** po `tpm2_pcrextend` PCR5 TPM odmawia unseal (S05-R13 PASS w `verify-rpi5-20250626-111638.log`). `/boot` i dane pozostają nietknięte. `negative-cmdline.log` zawiera komunikat `luks-tpm-unlock` w stanie odmowy (`LOCKED: polityka PCR niespelniona`).
+    - **Negatyw na sprzęcie:** po `tpm2_pcrextend` PCR5 TPM odmawia unseal (S05-R13 PASS w `rpi5-glowny-111638.log`). `/boot` i dane pozostają nietknięte. `negative-cmdline.log` zawiera komunikat `luks-tpm-unlock` w stanie odmowy (`LOCKED: polityka PCR niespelniona`).
     - **Recovery:** odblokowanie passphrase przez `luks-tpm-recover` i ponowne zamontowanie `/data`.
     - **Aktualizacja:** `next.*` jest pieczętowane pod przewidywane PCR, wszystkie PCR polityki są `ZGODNE`, a stara polityka nadal działa (rollback). Z niezaufanego stanu aktualizacja jest **odrzucana** (`policy check failed`).
     - Licznik dictionary-attack po testach negatywnych = 0.
@@ -53,14 +53,14 @@
     --8<-- "zadanie-05/dowody/da-lockout.log"
     ```
 
-??? success "verify-rpi5-20250626-111638.log: pełny przebieg na RPi5"
+??? success "rpi5-glowny-111638.log: pełny przebieg na RPi5"
     ```text
-    --8<-- "zadanie-05/dowody/verify-rpi5-20250626-111638.log"
+    --8<-- "zadanie-05/dowody/rpi5-glowny-111638.log"
     ```
 
 ## Log HOST (swtpm)
 
-??? success "verify-host-20261201-234046.log: 16 scenariuszy PCR / seal / update"
+??? success "host-swtpm-234046.log: 16 scenariuszy PCR / seal / update"
     ```text
-    --8<-- "zadanie-05/dowody/verify-host-20261201-234046.log"
+    --8<-- "zadanie-05/dowody/host-swtpm-234046.log"
     ```
