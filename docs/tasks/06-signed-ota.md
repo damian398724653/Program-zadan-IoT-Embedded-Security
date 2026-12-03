@@ -31,7 +31,7 @@ Kod: `implementation/task6-ota/`.
 
 Procedura: [Weryfikacja etapu 06](../verification/stage-06.md).
 
-- [ ] Warstwa SWUpdate, A/B/rescue, narzędzia podpisu i model rollback są obecne; podpis manifestu przetestowany lokalnie (OpenSSL CMS + SoftHSM), model rollback zasymulowany.
+- [x] Warstwa SWUpdate, A/B/rescue, narzędzia podpisu i model rollback są obecne; podpis manifestu przetestowany lokalnie (OpenSSL CMS + SoftHSM), model rollback zasymulowany.
 - [ ] Yocto image zbudowany i uruchomiony na QEMU ARM64 / docelowym sprzęcie.
 - [ ] SWUpdate odrzuca brakujący, nieprawidłowy i zmodyfikowany podpis.
 - [ ] Przerwanie zasilania powoduje powrót do poprzedniego slotu/rescue.

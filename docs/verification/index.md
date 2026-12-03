@@ -1,6 +1,6 @@
 # Weryfikacja etapów 01–07
 
-Etap jest zaliczony, gdy każde kryterium z programu ma dowód (log w `evidence/stage-NN/`) i da się je pokazać na żywo.
+Etap jest zaliczony, gdy każde kryterium z programu ma dowód (log w `zadanie-NN/dowody/`) i da się je pokazać na żywo.
 
 ## Zamysł
 
@@ -16,7 +16,7 @@ Weryfikacja odpowiada na jedno pytanie: czy kryterium z programu jest spełnione
 Przepływ dowodów:
 
 ```text
-verify.sh / lab-verify  →  evidence/stage-NN/*.log + CRITERIA-<poziom>.md  →  (scp na PC)  →  repozytorium
+verify.sh / lab-verify  →  zadanie-NN/dowody/*.log + CRITERIA-<poziom>.md  →  (scp na PC)  →  repozytorium
 repozytorium  →  build portalu: tabela „Dowody” na stronie etapu + logi wklejone w zakładce Dowody
 ```
 
@@ -52,7 +52,8 @@ Najpierw tam, gdzie tanio (HOST), potem VM/QEMU, na końcu RPi5. Na hoście i w 
 
 ```bash
 # NA PC albo NA RPI5 z Gentoo (katalog repo): etapy 01–03 i poziom host
-bash verification/stage-NN/verify.sh [host|vm|rpi5] [--guided]
+bash zadanie-NN/weryfikacja/verify.sh [host|vm|rpi5] [--guided]
+# etapy w toku (06, 07): bash verification/stage-NN/verify.sh …, dowody w evidence/stage-NN/
 
 # NA RPI5 lub w QEMU z obrazem Yocto: etapy 04–07 (skrypty są w obrazie)
 lab-verify <N> [--guided]
@@ -60,7 +61,7 @@ lab-verify status          # podsumowanie: co zaliczone, co zostało
 ```
 
 - Każda kontrola ma ID `S<etap>-<H|V|R><nr>` (host / VM / RPi5), np. `S05-H7`. Te same ID są w tabelach na stronach etapów.
-- Wynik: `PASS`, `FAIL`, `WARN`, `MANUAL` (krok dla człowieka) albo `SKIP`. Log trafia do `evidence/stage-NN/verify-<poziom>-<czas>.log`, a `CRITERIA-<poziom>.md` mapuje kryteria na kontrole.
+- Wynik: `PASS`, `FAIL`, `WARN`, `MANUAL` (krok dla człowieka) albo `SKIP`. Log trafia do `zadanie-NN/dowody/verify-<poziom>-<czas>.log`, a `CRITERIA-<poziom>.md` mapuje kryteria na kontrole.
 - `--guided` zamienia kroki ręczne w pytania `t/N` i sam zapisuje dowody. PIN-y nie trafiają do logu.
 - Na RPi5 skrypty niczego nie kasują: tylko czytają stan, a testy negatywne robią bez ruszania `/boot` i partycji.
 

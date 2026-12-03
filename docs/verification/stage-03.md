@@ -10,8 +10,8 @@ Peryferia istnieją tylko na płytce — od razu RPi5, host tylko analizuje rapo
 | Poziom | Po co | Polecenie |
 |---|---|---|
 | VM | pominięte — brak WiFi/PCIe/GPIO/I2C/SPI | — |
-| RPi5 | **tu zdajesz**: 10 peryferiów + przełączanie DT | `sudo bash verification/stage-03/verify.sh rpi5` |
-| HOST | opcjonalnie: analiza pobranego raportu | `bash verification/stage-03/verify.sh host` |
+| RPi5 | **tu zdajesz**: 10 peryferiów + przełączanie DT | `sudo bash zadanie-03/weryfikacja/verify.sh rpi5` |
+| HOST | opcjonalnie: analiza pobranego raportu | `bash zadanie-03/weryfikacja/verify.sh host` |
 
 ## Kryteria i dowody
 
@@ -38,7 +38,7 @@ Peryferia istnieją tylko na płytce — od razu RPi5, host tylko analizuje rapo
     | S03-R10 | HDMI | wyjścia DRM | `cat /sys/class/drm/*/status` → `connected` z monitorem |
     | S03-R0 | Narzędzie testowe z instalatora | `/usr/local/sbin/peripherals-test.sh` | istnieje |
     | S03-R13 | `dmesg` bez błędów | `dmesg \| grep -Ei "under.?voltage\|timeout\|fail"` | pusto (WARN) |
-    | S03-R15 | Dowód funkcjonalny wzmocniony | NVMe, pętla GPIO, SPI, USB, audio/HDMI | krok ręczny + logi w `evidence/stage-03/` |
+    | S03-R15 | Dowód funkcjonalny wzmocniony | NVMe, pętla GPIO, SPI, USB, audio/HDMI | krok ręczny + logi w `zadanie-03/dowody/` |
 
 ??? abstract "Sterownik i Device Tree (C2)"
     Raport zawiera mapowanie dla wielu peryferiów (S03-R11/R12). Na demo umiej to odtworzyć ręcznie dla co najmniej dwóch:
@@ -63,11 +63,11 @@ Peryferia istnieją tylko na płytce — od razu RPi5, host tylko analizuje rapo
 
     ```bash
     # NA RPI5 (katalog repo na płytce)
-    sudo bash verification/stage-03/toggle-test.sh start i2c     # faza 0: zapis stanu + periph-toggle i2c off
+    sudo bash zadanie-03/weryfikacja/toggle-test.sh start i2c     # faza 0: zapis stanu + periph-toggle i2c off
     sudo reboot
-    sudo bash verification/stage-03/toggle-test.sh continue      # faza 1: i2c ZNIKNĘŁO? → periph-toggle i2c on
+    sudo bash zadanie-03/weryfikacja/toggle-test.sh continue      # faza 1: i2c ZNIKNĘŁO? → periph-toggle i2c on
     sudo reboot
-    sudo bash verification/stage-03/toggle-test.sh continue      # faza 2: i2c WRÓCIŁO? + raport końcowy
+    sudo bash zadanie-03/weryfikacja/toggle-test.sh continue      # faza 2: i2c WRÓCIŁO? + raport końcowy
     ```
 
     | Cel | Czy nadaje się? | Dlaczego |
@@ -78,7 +78,7 @@ Peryferia istnieją tylko na płytce — od razu RPi5, host tylko analizuje rapo
     | `spi` | uwaga | kolizja z TPM na SPI0 |
     | `audio` | niewskazane | RPi 5 nie ma analogowego audio; `dtparam=audio` może nie zmienić niczego widocznego |
 
-    Dowód: `evidence/stage-03/toggle-<peryferium>-<czas>/` (log, `dt-before-vs-off.diff`, `dt-off-vs-on.diff`, raport po zmianie).
+    Dowód: `zadanie-03/dowody/toggle-<peryferium>-<czas>/` (log, `dt-before-vs-off.diff`, `dt-off-vs-on.diff`, raport po zmianie).
 
 ??? abstract "Poziom HOST"
     | ID | Co dowodzi | Jak |
@@ -87,4 +87,4 @@ Peryferia istnieją tylko na płytce — od razu RPi5, host tylko analizuje rapo
     | S03-H13 | Notatka ma sekcję o DT/sterownikach i threat model | automat |
     | S03-H14 | Demo | demo na żywo |
 
-    Host zapisuje kopię raportu w `evidence/stage-03/`. To wygodny sposób na zebranie dowodów, gdy płytka stoi na biurku z podłączonym sprzętem.
+    Host zapisuje kopię raportu w `zadanie-03/dowody/`. To wygodny sposób na zebranie dowodów, gdy płytka stoi na biurku z podłączonym sprzętem.

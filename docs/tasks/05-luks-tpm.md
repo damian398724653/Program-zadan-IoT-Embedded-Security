@@ -13,7 +13,7 @@ state: success
   <div class="lab-source-panel__body">
     <div class="lab-source-panel__prompt">root@iot-lab:~/Program-zadan-IoT-Embedded-Security$ tree --links</div>
     <ul>
-      <li><span class="lab-source-panel__path">scripts/Yocto.sh</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/scripts/Yocto.sh" target="_blank" rel="noopener">Yocto.sh – LUKS/TPM provisioning i resealing ↗</a></li>
+      <li><span class="lab-source-panel__path">zadanie-05/artefakty/Yocto.sh</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-05/artefakty/Yocto.sh" target="_blank" rel="noopener">Yocto.sh – LUKS/TPM provisioning i resealing ↗</a></li>
     </ul>
   </div>
 </div>
@@ -28,15 +28,15 @@ state: success
 | `luks-tpm-update prepare` | przed aktualizacją: re-seal pod przewidywane PCR (slot `next`) |
 | `luks-tpm-reseal --now` | re-seal po zweryfikowanej, zamierzonej zmianie |
 
-Wszystko dostarcza `scripts/Yocto.sh` (profil `rpi5`). Pomiar robi `measured-boot.service` z etapu 04.
+Wszystko dostarcza `zadanie-05/artefakty/Yocto.sh` (profil `rpi5`). Pomiar robi `measured-boot.service` z etapu 04.
 
 ## Kryteria ukończenia
 
 Procedura: [Weryfikacja etapu 05](../verification/stage-05.md).
 
-- [x] Automatyczne odblokowanie działa wyłącznie przy niezmienionym łańcuchu bootowania: S05-R7/R8, [positive.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/positive.log), S05-H4 … H6.
-- [x] Modyfikacja stanu powoduje odmowę; recovery przez passphrase działa: S05-R13 PASS, [negative-cmdline.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/negative-cmdline.log), [recovery.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/recovery.log), S05-H7 … H10.
-- [x] Procedura aktualizacji obejmuje re-sealing pod nowe PCR: [update.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/update.log), odmowa z niezaufanego stanu w [update-refused-untrusted.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/update-refused-untrusted.log), S05-H11 … H15.
+- [x] Automatyczne odblokowanie działa wyłącznie przy niezmienionych plikach rozruchowych z `/boot` (granice modelu: [notatka 05](../engineering-notes/stage-05.md#mini-threat-model-3-zdania)): S05-R7/R8, [positive.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-05/dowody/positive.log), S05-H4 … H6.
+- [x] Modyfikacja stanu powoduje odmowę; recovery przez passphrase działa: S05-R13 PASS, [negative-cmdline.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-05/dowody/negative-cmdline.log), [recovery.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-05/dowody/recovery.log), S05-H7 … H10.
+- [x] Procedura aktualizacji obejmuje re-sealing pod nowe PCR: [update.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-05/dowody/update.log), odmowa z niezaufanego stanu w [update-refused-untrusted.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-05/dowody/update-refused-untrusted.log), S05-H11 … H15.
 
 <!-- stage-evidence -->
 

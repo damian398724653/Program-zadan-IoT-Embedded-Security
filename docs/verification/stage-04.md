@@ -9,8 +9,8 @@ Zasada „QEMU najpierw” — mapę PCR 0–7 i OP-TEE dowodzisz bezpiecznie na
 
 | Poziom | Po co | Polecenie |
 |---|---|---|
-| HOST | warstwy Yocto, powtarzalność builda (szybko) | `bash verification/stage-04/verify.sh host` |
-| VM | **mapa PCR 0–7, event log, OP-TEE `xtest`** (QEMU ARM64 + swtpm) | `bash verification/stage-04/verify.sh vm` |
+| HOST | warstwy Yocto, powtarzalność builda (szybko) | `bash zadanie-04/weryfikacja/verify.sh host` |
+| VM | **mapa PCR 0–7, event log, OP-TEE `xtest`** (QEMU ARM64 + swtpm) | `bash zadanie-04/weryfikacja/verify.sh vm` |
 | RPi5 | fizyczny TPM, PKCS#11, powtarzalność PCR (3 starty po odcięciu zasilania) | `lab-verify 4`<br>`/usr/share/embedded-lab/verification/stage-04/verify.sh` |
 
 ## Kryteria i dowody
@@ -32,9 +32,9 @@ Zasada „QEMU najpierw” — mapę PCR 0–7 i OP-TEE dowodzisz bezpiecznie na
     | S04-H4 | Rewizje upstream przypięte | `layers.lock` | niepusty plik |
     | S04-H5 | **Podział odpowiedzialności** | `IMAGE_INSTALL` tylko w warstwie aplikacji | PASS (BSP i distro go nie zawierają) |
     | S04-H6 | Definicja distro | `conf/distro/*.conf` w warstwie distro | PASS |
-    | S04-H7 | Warstwy widoczne dla bitbake | `bitbake-layers show-layers > evidence/stage-04/layers.txt` | trzy warstwy rpi5 + upstream |
+    | S04-H7 | Warstwy widoczne dla bitbake | `bitbake-layers show-layers > zadanie-04/dowody/layers.txt` | trzy warstwy rpi5 + upstream |
     | S04-H8 | **Powtarzalność buildu** | `rm -rf build-qemu-tpm/tmp`, ponowny `bitbake`; `diff` plików `*.manifest` | diff pusty (te same pakiety i wersje) |
-    | S04-H9 | Obraz startuje pod QEMU | `./scripts/Yocto.sh run --profile qemu-tpm` | login prompt; log do evidence |
+    | S04-H9 | Obraz startuje pod QEMU | `./zadanie-04/artefakty/Yocto.sh run --profile qemu-tpm` | login prompt; log do evidence |
     | S04-H10 | Notatka | automat: TPM vs TEE, **tabela PCR 0–7 (8 wierszy)**, threat model | PASS |
 
 ??? abstract "Poziom 2 — VM (QEMU ARM64 + swtpm)"

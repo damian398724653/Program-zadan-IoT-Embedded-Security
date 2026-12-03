@@ -9,9 +9,9 @@ Firmware, DT i kernel są specyficzne dla płytki, więc od razu RPi5. QEMU nie 
 
 | Poziom | Po co | Polecenie |
 |---|---|---|
-| HOST | zdalny dostęp SSH z PC | `bash verification/stage-02/verify.sh host` |
+| HOST | zdalny dostęp SSH z PC | `bash zadanie-02/weryfikacja/verify.sh host` |
 | VM | pominięte — nie odwzorowuje płytki | — |
-| RPi5 | **tu zdajesz** | `sudo bash verification/stage-02/verify.sh rpi5` |
+| RPi5 | **tu zdajesz** | `sudo bash zadanie-02/weryfikacja/verify.sh rpi5` |
 
 ## Kryteria i dowody
 

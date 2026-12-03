@@ -1,5 +1,0 @@
-# Etap 02 — weryfikacja
-
-Opis kroków, oczekiwane wyniki i demo: `docs/verification/stage-02.md` (strona „Weryfikacja → 02" w serwisie).
-
-Uruchomienie: `bash verification/stage-02/verify.sh [host|vm|rpi5]`.

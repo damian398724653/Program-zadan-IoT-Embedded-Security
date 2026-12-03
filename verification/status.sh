@@ -6,20 +6,21 @@ HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/.." && pwd)"
 EV="${VF_EVIDENCE_DIR:-}"
 if [[ -z $EV ]]; then
   if [[ -d /data/evidence ]]; then EV=/data/evidence
-  elif [[ -d /var/tmp/evidence ]]; then EV=/var/tmp/evidence
-  else EV="$ROOT/evidence"; fi
+  elif [[ -d /var/tmp/evidence ]]; then EV=/var/tmp/evidence; fi
 fi
+# na urządzeniu: $EV/stage-NN, w repo: zadanie-NN/dowody
+evd() { if [[ -n $EV ]]; then echo "$EV/stage-$1"; elif [[ -d $ROOT/zadanie-$1 ]]; then echo "$ROOT/zadanie-$1/dowody"; else echo "$ROOT/evidence/stage-$1"; fi; }
 if [[ -t 1 ]]; then b=$'\e[1m'; d=$'\e[2m'; o=$'\e[0m'; else b=""; d=""; o=""; fi
 if command -v lab-verify >/dev/null 2>&1; then run() { echo "lab-verify $((10#$1)) --guided"; }
-else run() { echo "bash verification/stage-$1/verify.sh $2 --guided"; }; fi
+else run() { if [[ -d $ROOT/zadanie-$1 ]]; then echo "bash zadanie-$1/weryfikacja/verify.sh $2 --guided"; else echo "bash verification/stage-$1/verify.sh $2 --guided"; fi; }; fi
 
-printf '%sStan weryfikacji%s  (dowody: %s)\n\n' "$b" "$o" "$EV"
+printf '%sStan weryfikacji%s  (dowody: %s)\n\n' "$b" "$o" "${EV:-zadanie-NN/dowody, evidence/stage-NN}"
 printf '%-6s %-6s %-8s %-8s %-8s %s\n' ETAP POZIOM "PASS" "RĘCZNE" "FAIL" "OSTATNI PRZEBIEG"
 next=()
 for n in 01 02 03 04 05 06 07; do
   shown=0
   for lv in host vm rpi5; do
-    f="$EV/stage-$n/CRITERIA-$lv.md"; [[ -r $f ]] || continue
+    f="$(evd "$n")/CRITERIA-$lv.md"; [[ -r $f ]] || continue
     ok=0; op=0; bad=0; hint=""
     while IFS='|' read -r _ crit verdict checks _; do
       case "$verdict" in

@@ -13,7 +13,7 @@
 # Te same ID występują na stronach docs/verification/stage-NN.md.
 #
 # Użycie w skrypcie etapu:
-#   source "$(dirname "$0")/../lib.sh"
+#   source "$(dirname "$0")/../../verification/lib.sh"   (skrypt etapu leży w zadanie-NN/weryfikacja/)
 #   vf_begin 05 "$@"            # parsuje: [host|vm|rpi5] [--no-log]
 #   vf_section "..." ; vf_check S05-H1 "opis" cmd args... ; vf_end
 
@@ -23,6 +23,13 @@ VF_MANUAL_LIST=()
 declare -A VF_RES=()
 VF_CRIT=()
 VF_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# katalog dowodów etapu: na urządzeniu (VF_EVIDENCE_DIR ustawia lab-verify) $VF_EVIDENCE_DIR/stage-NN, w repo zadanie-NN/dowody
+# (etapy jeszcze nieprzeniesione do zadanie-NN/ mają dowody w evidence/stage-NN)
+vf_evdir() {
+  if [[ -n ${VF_EVIDENCE_DIR:-} ]]; then echo "$VF_EVIDENCE_DIR/stage-$1"
+  elif [[ -d $VF_ROOT/zadanie-$1 ]]; then echo "$VF_ROOT/zadanie-$1/dowody"
+  else echo "$VF_ROOT/evidence/stage-$1"; fi
+}
 
 if [[ -t 1 ]]; then
   _c_ok=$'\e[32m'; _c_bad=$'\e[31m'; _c_warn=$'\e[33m'; _c_man=$'\e[36m'; _c_dim=$'\e[2m'; _c_off=$'\e[0m'; _c_b=$'\e[1m'
@@ -53,7 +60,7 @@ vf_begin() {
   [[ -n "$VF_LEVEL" ]] || VF_LEVEL="$VF_DETECTED"
   VF_STARTED="$(date -u +%FT%TZ)"
   if [[ "$VF_LOG" == 1 ]]; then
-    local dir="${VF_EVIDENCE_DIR:-$VF_ROOT/evidence}/stage-$VF_STAGE"; mkdir -p "$dir"
+    local dir; dir="$(vf_evdir "$VF_STAGE")"; mkdir -p "$dir"
     VF_LOGFILE="$dir/verify-$VF_LEVEL-$(date -u +%Y%m%d-%H%M%S).log"
     umask 077
     exec > >(tee "$VF_LOGFILE") 2>&1
@@ -76,7 +83,7 @@ Użycie: $0 [host|vm|rpi5] [--guided] [--no-export] [--no-log]
   host   maszyna prowadząca (Ubuntu 24.04): testy statyczne, hostowe, zdalne
   vm     wewnątrz VM / QEMU (Gentoo VM albo obraz Yocto ARM64)
   rpi5   fizyczne Raspberry Pi 5
-Bez argumentu poziom jest wykrywany automatycznie. Log: evidence/stage-NN/verify-<poziom>-<czas>.log
+Bez argumentu poziom jest wykrywany automatycznie. Log: zadanie-NN/dowody/verify-<poziom>-<czas>.log
 U
 }
 
@@ -129,7 +136,7 @@ vf_ask() { # zmienna "pytanie" [domyślna]
   printf -v "$__v" '%s' "${__a:-$__d}"
 }
 vf_ask_secret() { local __a; read -r -s -p "   $2: " __a; echo; printf -v "$1" '%s' "$__a"; }
-vf_evfile() { local f="${VF_EVIDENCE_DIR:-$VF_ROOT/evidence}/stage-$VF_STAGE/$1"; mkdir -p "$(dirname "$f")"; echo "$f"; }
+vf_evfile() { local f; f="$(vf_evdir "$VF_STAGE")/$1"; mkdir -p "$(dirname "$f")"; echo "$f"; }
 # vf_run_log plik-dowodu komenda... — uruchamia, pokazuje wynik i zapisuje go jako dowód; zwraca kod komendy
 vf_run_log() {
   local f; f="$(vf_evfile "$1")"; shift
@@ -174,7 +181,7 @@ vf_need() { local c; for c in "$@"; do have "$c" || return 1; done; }
 vf_criterion() { VF_CRIT+=("$1|$2|$3|$4"); }
 vf_write_criteria() {
   (( ${#VF_CRIT[@]} )) || return 0
-  local dir="${VF_EVIDENCE_DIR:-$VF_ROOT/evidence}/stage-$VF_STAGE"; mkdir -p "$dir"
+  local dir; dir="$(vf_evdir "$VF_STAGE")"; mkdir -p "$dir"
   local out="$dir/CRITERIA-$VF_LEVEL.md" row cid text ids globs pat k st verdict n_fail n_pass n_open det g f
   {
     printf '# Etap %s · poziom %s · dowody wg kryteriów\n\n' "$VF_STAGE" "$(echo "$VF_LEVEL" | tr a-z A-Z)"
@@ -217,10 +224,10 @@ vf_prefill() {
 # ---- (Dla Developerów) zgranie dowodów na PC przez scp ----
 # vf_export [etap]   bez argumentu: cały katalog dowodów; z numerem etapu: tylko stage-NN
 vf_export() {
-  local only="${1:-}" src="${VF_EVIDENCE_DIR:-$VF_ROOT/evidence}" what dest dir
+  local only="${1:-}" what dest dir
   [[ -t 0 ]] || return 0
   have scp || { vf_info "brak scp w systemie - zgraj ręcznie (patrz docs/verification)"; return 0; }
-  what="$src"; [[ -n $only ]] && what="$src/stage-$only"
+  if [[ -n $only ]]; then what="$(vf_evdir "$only")"; else what="${VF_EVIDENCE_DIR:-$VF_ROOT}"; fi
   [[ -d $what ]] || { vf_info "brak katalogu dowodów: $what"; return 0; }
   printf '\n%s(Dla Developerów)%s Zgrać dowody z %s na PC przez scp?\n' "$_c_b" "$_c_off" "$what"
   vf_confirm "Zgrać teraz?" || { echo "   pominięto (zgrasz później: lab-verify --export)"; return 0; }
@@ -232,7 +239,7 @@ vf_export() {
   local o=(-o ControlMaster=auto -o "ControlPath=/tmp/lab-scp-%C" -o ControlPersist=60 -o StrictHostKeyChecking=accept-new)
   if ssh "${o[@]}" "$dest" "mkdir -p '$dir'" && scp "${o[@]}" -r "$what" "$dest:$dir/"; then
     printf '%s   OK: dowody są na PC w ~/%s (plik CRITERIA-*.md opisuje, który dowód należy do którego kryterium; przejrzyj logi pod kątem IP/hostów/PIN-ów)%s\n' "$_c_ok" "$dir" "$_c_off"
-  else printf '%s   BŁĄD zgrywania: PC musi mieć działający serwer SSH i być osiągalny z RPi5. Alternatywa: na PC scp -r <user>@<ip-rpi5>:<katalog-evidence> ./evidence/%s\n' "$_c_bad" "$_c_off"; fi
+  else printf '%s   BŁĄD zgrywania: PC musi mieć działający serwer SSH i być osiągalny z RPi5. Alternatywa: na PC scp -r <user>@<ip-rpi5>:<katalog-evidence> ./zadanie-NN/dowody/%s\n' "$_c_bad" "$_c_off"; fi
 }
 
 vf_end() {
