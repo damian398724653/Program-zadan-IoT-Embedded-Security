@@ -16,4 +16,6 @@ Etapy 08–13 nie mają jeszcze zapisanych logów.
 
 Identyfikatory kontroli `S<etap>-<H|V|R><nr>` (host / VM / RPi5) są opisane w [Weryfikacji](../verification/index.md). Kroki `MANUAL` z przebiegów mają osobne pliki dowodowe, wymienione na stronach etapów.
 
-Daty `2025-06-26` w logach RPi5 pochodzą z niezsynchronizowanego zegara urządzenia. Z logów usunięto kody kolorów ANSI.
+Daty `2025-06-26` (etapy 04 i 05) i `1970-01-01` (jeden log etapu 02) pochodzą z zegara RPi5, który nie był jeszcze zsynchronizowany. RPi5 nie ma zegara RTC z baterią, więc po zimnym starcie do synchronizacji NTP zegar pokazuje datę domyślną lub ostatnio zapisaną. Faktyczną kolejność prac pokazuje historia commitów i `CHANGELOG.md`. Z logów usunięto kody kolorów ANSI.
+
+Pliki `CRITERIA-*.md` są generowane automatycznie z **jednego** przebiegu. Jeśli krok ręczny zamknięto w innym przebiegu lub osobnym skrypcie, plik nadal pokazuje go jako `[RĘCZNE]`. Rozstrzyga tabela „Zamknięcie kroków ręcznych” na stronie etapu.

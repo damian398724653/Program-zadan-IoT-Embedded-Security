@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-03: spójność dowodów i foldery zadań
+
+- Foldery `zadanie-01` … `zadanie-05`: punkt wejścia dla weryfikującego na GitHubie. Kryteria programu → dowody, dosłowne fragmenty logów, pliki, polecenia do samodzielnej weryfikacji, ograniczenia dowodów. Skrypty i logi bez zmian.
+- Strony dowodów i README w `evidence/`: opisane ograniczenia (log restartu jako root, kroki ręczne zamknięte w różnych przebiegach, `CRITERIA-*.md` z pojedynczego przebiegu, logi bez nagłówka, 4 wpisy PCR z 3 rozruchów, wyliczenie urządzeń zamiast testu działania, daty z zegara RPi5).
+- Etap 04: kryterium powtarzalnego builda odznaczone (brak logu), opis „pomiar rozruchu z userspace, bez secure boot”.
+- Notatka 05: model zagrożeń zgodny z implementacją (rootfs poza pomiarem, unseal możliwy po starcie).
+- Notatki 06 i 07 przywrócone (puste szablony powodowały FAIL S06-H10 i S07-H16 przy ponownym uruchomieniu `verify.sh host`).
+- Etapy 06 i 07: odhaczone kryteria już wykonane; zastrzeżenie, że `[PASS]` w `CRITERIA-host.md` dotyczy modelu / SoftHSM.
+- Poprawiona martwa kotwica w stronie etapu 01.
+
 ## 2026-12-02 (2): porządki
 
 - Krótsze strony etapów 01–07, notatki 01–05, Weryfikacja, Skrypty, Architektura i README.

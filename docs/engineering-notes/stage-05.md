@@ -26,7 +26,9 @@
 
 ## Mini threat model (3 zdania)
 
-Partycja `/data` przechowuje klucze, certyfikaty i konfigurację, których kradzież nośnika nie może ujawnić. Atakujący z fizycznym dostępem może skopiować nośnik lub podmienić jądro albo `cmdline.txt`, aby wymusić automatyczne odblokowanie. Polityka PCR uniemożliwia taki atak, a ryzyko resztkowe stanowią słabe hasło awaryjne oraz pomiar w przestrzeni użytkownika.
+Partycja `/data` przechowuje klucze, certyfikaty i konfigurację, których kradzież nośnika nie może ujawnić. Atakujący z fizycznym dostępem może skopiować nośnik lub podmienić jądro, `config.txt` albo `cmdline.txt`, aby wymusić automatyczne odblokowanie. Polityka PCR blokuje podmianę plików z `/boot` i kopię nośnika na innym urządzeniu, ale nie chroni przed zmianą niezaszyfrowanego i niemierzonego rootfs (np. skryptu odblokowania) ani przed procesem z uprawnieniami root po starcie, bo PCR nie są „zamykane” po odblokowaniu i unseal można powtórzyć.
+
+**Ryzyko resztkowe i kierunek:** słabe hasło awaryjne; pomiar w userspace; rootfs poza pomiarem; brak rozszerzenia PCR po odblokowaniu. Kierunek: extend PCR po odblokowaniu, rootfs tylko do odczytu z dm-verity, firmware mierzące rozruch (etap 13).
 
 ## Pytania „dlaczego tak”
 

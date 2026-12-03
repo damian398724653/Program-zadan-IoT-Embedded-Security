@@ -6,4 +6,4 @@ Skrypty weryfikacyjne dla etapów 01–07. Opis, oczekiwane wyniki i procedura d
 - `stage-NN/verify.sh [host|vm|rpi5]` — automatyczne kontrole; kod wyjścia ≠ 0 tylko przy FAIL.
 - `scripts/check-verification-ids.sh` — spójność ID w dokumentacji i skryptach.
 
-Wynik „AUTOMATY OK" z krokami ręcznymi to jeszcze nie zaliczenie. Etap zamyka komplet dowodów do kroków ręcznych w `evidence/stage-NN/` (patrz portal → Dowody) oraz demo na żywo. Zaliczone: 01, 04, 05.
+Wynik „AUTOMATY OK" z krokami ręcznymi to jeszcze nie zaliczenie. Etap zamyka komplet dowodów do kroków ręcznych w `evidence/stage-NN/` (patrz portal → Dowody) oraz demo na żywo. Zaliczone: 01–05 (ograniczenia dowodów: `zadanie-NN/README.md`).

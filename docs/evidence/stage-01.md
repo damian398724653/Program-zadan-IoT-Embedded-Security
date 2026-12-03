@@ -8,6 +8,10 @@
     - Profil to dokładnie `default/linux/amd64/23.0`, USE ma komentarz uzasadniający, a `@world` jest spójny z USE.
     - Działają OpenRC (`sshd`, `dhcpcd`) i sieć.
 
+!!! warning "Ograniczenia dowodów"
+    - Na początku logu jest ostrzeżenie `sed: can't read /home/lab/scripts/gentoo-vm.sh`, bo skrypt uruchomiono w gościu poza katalogiem repo. Na końcu jest nieudana próba zgrania dowodów przez `scp` (`Permission denied`). Żadne z nich nie wpływa na wynik kontroli.
+    - Poziom HOST (S01-H1 … H9, w tym S01-H8 dla notatki, czyli kryterium C3) nie był uruchomiony, dlatego `CRITERIA-vm.md` pokazuje C3 jako „nie dotyczy tego poziomu”. Notatka jest w [notatce 01](../engineering-notes/stage-01.md).
+
 ## Zamknięcie kroków ręcznych
 
 | ID | Krok | Dowód |

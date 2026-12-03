@@ -41,7 +41,7 @@ Nie przełączaj `spi` (siedzi na nim TPM) ani `wifi`, jeśli łączysz się po 
 
 Procedura: [Weryfikacja etapu 03](../verification/stage-03.md).
 
-- [x] Lista peryferiów z dowodem działania: Ethernet 1 Gb/s, WiFi 2.4 i 5 GHz, USB 3.0 (pendrive), PCIe (RP1), GPIO, I2C, SPI, audio HDMI, HDMI (S03-R1 … R10, [functional-proof.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-03/functional-proof.log), [wifi-scan-bands.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-03/wifi-scan-bands.log)).
+- [x] Lista peryferiów z dowodem wykrycia i działania (zakres dowodu dla każdego: [Dowody 03](../evidence/stage-03.md)): Ethernet 1 Gb/s, WiFi 2.4 i 5 GHz, USB 3.0 (pendrive), PCIe (RP1), GPIO, I2C, SPI, audio HDMI, HDMI (S03-R1 … R10, [functional-proof.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-03/functional-proof.log), [wifi-scan-bands.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-03/wifi-scan-bands.log)).
 - [x] Sterownik i węzeł DT dla ≥ 2 peryferiów: Ethernet `macb` → `/axi/pcie@1000120000/rp1/ethernet@100000`, WiFi `brcmfmac` → `/axi/mmc@1100000/wifi@1` (S03-R11, R12).
 - [x] I2C wyłączone i włączone z powrotem przez `dtparam=i2c_arm` w `config.txt`, z diffem DT przed/po ([toggle-i2c](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/evidence/stage-03/toggle-i2c-20261202-005342)).
 

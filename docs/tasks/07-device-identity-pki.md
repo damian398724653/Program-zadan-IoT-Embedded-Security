@@ -35,7 +35,7 @@ Przepływ: klucz w TPM → CSR → CA wydaje certyfikat → mTLS do MQTT i REST 
 
 Procedura: [Weryfikacja etapu 07](../verification/stage-07.md).
 
-- [ ] Skrypty CA, CSR, mTLS, rotacji i CRL są dostarczone.
+- [x] Skrypty CA, CSR, mTLS, rotacji i CRL są dostarczone (`implementation/task7-pki/`).
 - [x] Przepływ na SoftHSM: PASS 16 / FAIL 0 (enrolment, mTLS REST i MQTT, ACL, rotacja, CRL). Nie dowodzi ochrony klucza przez TPM.
 - [ ] Klucz wygenerowany i utrzymywany w fizycznym TPM; eksport prywatnej części niemożliwy.
 - [ ] mTLS MQTT i REST przetestowane z urządzenia.

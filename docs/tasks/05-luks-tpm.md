@@ -34,7 +34,7 @@ Wszystko dostarcza `scripts/Yocto.sh` (profil `rpi5`). Pomiar robi `measured-boo
 
 Procedura: [Weryfikacja etapu 05](../verification/stage-05.md).
 
-- [x] Automatyczne odblokowanie działa wyłącznie przy niezmienionym łańcuchu bootowania: S05-R7/R8, [positive.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/positive.log), S05-H4 … H6.
+- [x] Automatyczne odblokowanie działa wyłącznie przy niezmienionych plikach rozruchowych z `/boot` (granice modelu: [notatka 05](../engineering-notes/stage-05.md#mini-threat-model-3-zdania)): S05-R7/R8, [positive.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/positive.log), S05-H4 … H6.
 - [x] Modyfikacja stanu powoduje odmowę; recovery przez passphrase działa: S05-R13 PASS, [negative-cmdline.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/negative-cmdline.log), [recovery.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/recovery.log), S05-H7 … H10.
 - [x] Procedura aktualizacji obejmuje re-sealing pod nowe PCR: [update.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/update.log), odmowa z niezaufanego stanu w [update-refused-untrusted.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-05/update-refused-untrusted.log), S05-H11 … H15.
 

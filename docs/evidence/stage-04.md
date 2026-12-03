@@ -4,8 +4,8 @@
 
 !!! success "Co udowodniono"
     - **TPM:** `/dev/tpm0` i `/dev/tpmrm0` są dostępne, producent `IFX`, `tpm2_getrandom` działa, licznik DA = 0.
-    - **Measured boot:** baseline PCR = 0, więc firmware RPi5 niczego nie mierzy (S04-R7). `measured-boot.service` rozszerza PCR 0, 1, 4, 5, 7, a `pcr-map` pokazuje, które zdarzenie rozszerzyło który PCR.
-    - **Powtarzalność:** identyczne PCR 0–7 w **3 startach po odcięciu zasilania** (3 różne `boot_id`).
+    - **Pomiar rozruchu (z userspace):** baseline PCR = 0, więc firmware RPi5 niczego nie mierzy (S04-R7). `measured-boot.service` rozszerza PCR 0, 1, 4, 5, 7, a `pcr-map` pokazuje, które zdarzenie rozszerzyło który PCR.
+    - **Powtarzalność:** identyczne PCR 0–7 w **3 startach po odcięciu zasilania** (3 różne `boot_id`). `pcr-snapshots.txt` ma 4 wpisy: czwarty (08:56:04) to drugi zapis z tego samego rozruchu co trzeci (ten sam `boot_id`), więc nie jest osobnym startem.
     - **PKCS#11 na TPM:** klucz RSA-2048 ma atrybuty `sensitive, always sensitive, never extractable, local`, a podpis `SHA256-RSA-PKCS` daje `Verified OK`.
     - **OP-TEE (QEMU ARMv8):** sterownik `optee: revision 4.1`. `xtest` regression+pkcs11 daje **136 przypadków, 32263 podtesty, 0 błędów**. Token PKCS#11 TA (`opteetoken`) generuje nieeksportowalny klucz przez OpenSC.
 
@@ -30,7 +30,7 @@
 
 --8<-- "evidence/stage-04/CRITERIA-rpi5.md:5:11"
 
-Kryteria C1, C4 i C5 nie są sprawdzane na poziomie RPi5. C4 potwierdzają logi OP-TEE z QEMU ARMv8 (poniżej), a C5 [notatka 04](../engineering-notes/stage-04.md). Dla C1 nie ma jeszcze logu powtarzalnego builda ani startu obrazu w QEMU ARM64 (`verify.sh host` / `vm`).
+`CRITERIA-rpi5.md` pochodzi z przebiegu `085521`, w którym S04-R11 jest `MANUAL`. PASS S04-R11 jest w przebiegu `084559`. Kryteria C1, C4 i C5 nie są sprawdzane na poziomie RPi5. C4 potwierdzają logi OP-TEE z QEMU ARMv8 (poniżej), a C5 [notatka 04](../engineering-notes/stage-04.md). Dla C1 nie ma jeszcze logu powtarzalnego builda ani startu obrazu w QEMU ARM64 (`verify.sh host` / `vm`).
 
 ## Logi
 

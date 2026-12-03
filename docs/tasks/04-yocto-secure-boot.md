@@ -25,6 +25,9 @@ state: success
 - `scripts/Yocto.sh` z profilami `rpi5`, `qemu-tpm` i `qemu-optee` generuje warstwy, buduje obraz, uruchamia QEMU i nagrywa kartę. W obrazie jest polecenie `lab-verify`.
 - `measured-boot.service` mierzy rozruch do PCR, a `pcr-map` pokazuje, które zdarzenie zmieniło który PCR.
 
+!!! warning "Zakres: pomiar z userspace, bez secure boot"
+    Firmware RPi5 nie zapisuje pomiarów do TPM (PCR przed pomiarem = 0, S04-R7). Pliki z `/boot` mierzy usługa po starcie systemu, więc to nie jest pełny measured boot z korzeniem zaufania w firmware. Secure boot (blokowanie niepodpisanego kodu) nie jest włączony: PCR7 zawiera deklarację `secure boot state: disabled`. Nazwa etapu pochodzi z programu zadań.
+
 ```text
 # NA PC: build-rpi5/conf/local.conf (konfiguracja builda Yocto)
 RPI_KERNEL_DEVICETREE_OVERLAYS:append = " overlays/bcm2712d0.dtbo overlays/tpm-slb9670.dtbo"
@@ -43,9 +46,9 @@ Uwagi wdrożeniowe:
 
 Procedura: [Weryfikacja etapu 04](../verification/stage-04.md).
 
-- [x] Warstwy są rozdzielone (`meta-rpi5-bsp` / `-distro` / `-apps`); obraz działa na RPi5 i w QEMU ARMv8 (profil `qemu-optee`).
-    Brakuje jeszcze logu powtarzalnego builda (porównanie manifestów) i startu obrazu `qemu-tpm` w QEMU ARM64 (`verify.sh host` i `vm` dla etapu 04).
-- [x] Measured boot rejestruje PCR 0–7: S04-R6 … R9 PASS, powtarzalność w 3 zimnych startach ([pcr-snapshots.txt](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-04/pcr-snapshots.txt)).
+- [x] Warstwy są rozdzielone (`meta-rpi5-bsp` / `-distro` / `-apps`, generuje je `scripts/Yocto.sh`); obraz działa na RPi5 i w QEMU ARMv8 (profil `qemu-optee`).
+- [ ] Log powtarzalnego builda (porównanie manifestów) i startu obrazu `qemu-tpm` w QEMU ARM64 (`verify.sh host` i `vm` dla etapu 04). **Brak w repo.**
+- [x] Pomiar rozruchu (z userspace) rejestruje PCR 0–7: S04-R6 … R9 PASS, powtarzalność w 3 zimnych startach ([pcr-snapshots.txt](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-04/pcr-snapshots.txt)).
 - [x] tpm2-tools i tpm2-pkcs11 generują klucz i podpisują: S04-R11 PASS ([pkcs11-tpm.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-04/pkcs11-tpm.log)).
 - [x] OP-TEE w QEMU ARMv8: `xtest` 0 błędów ([xtest.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-04/xtest.log)), PKCS#11 TA przez OpenSC ([pkcs11-optee.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/evidence/stage-04/pkcs11-optee.log)).
 - [x] Notatka wyjaśnia różnice i role TPM oraz TEE. Zobacz [notatkę 04](../engineering-notes/stage-04.md).
