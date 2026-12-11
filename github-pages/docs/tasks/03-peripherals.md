@@ -8,8 +8,16 @@ state: success
 
 !!! success "SUCCESS · RPi5: 10 peryferiów PASS · I2C wyłączone i włączone przez DT · [dowody](../evidence/stage-03.md)"
 
-**Repo:** [`zadanie-03/`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/zadanie-03) · [`artefakty/gentoo-rpi5-flash.sh`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-03/artefakty/gentoo-rpi5-flash.sh)  
-**Strony:** [Weryfikacja](../verification/stage-03.md) · [Dowody](../evidence/stage-03.md) · [Notatka](../engineering-notes/stage-03.md)
+<div class="lab-source-panel">
+  <div class="lab-source-panel__bar"><span class="lab-source-panel__dots"><i></i><i></i><i></i></span><span>REPOSITORY // STAGE 03</span><span class="lab-source-panel__state">SOURCE MAP</span></div>
+
+  <div class="lab-source-panel__body">
+    <div class="lab-source-panel__prompt">root@iot-lab:~/Program-zadan-IoT-Embedded-Security$ tree --links</div>
+    <ul>
+      <li><span class="lab-source-panel__path">zadanie-03/artefakty/gentoo-rpi5-flash.sh</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-03/artefakty/gentoo-rpi5-flash.sh" target="_blank" rel="noopener">Instalator i narzędzia peryferiów ↗</a></li>
+    </ul>
+  </div>
+</div>
 
 ## Jak to działa
 
@@ -31,9 +39,12 @@ Nie przełączaj `spi` (siedzi na nim TPM) ani `wifi`, jeśli łączysz się po 
 
 ## Kryteria ukończenia
 
+Procedura: [Weryfikacja etapu 03](../verification/stage-03.md).
+
 - [x] Lista peryferiów z dowodem wykrycia i działania (zakres dowodu dla każdego: [Dowody 03](../evidence/stage-03.md)): Ethernet 1 Gb/s, WiFi 2.4 i 5 GHz, USB 3.0 (pendrive), PCIe (RP1), GPIO, I2C, SPI, audio HDMI, HDMI (S03-R1 … R10, [functional-proof.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-03/dowody/functional-proof.log), [wifi-scan-bands.log](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-03/dowody/wifi-scan-bands.log)).
 - [x] Sterownik i węzeł DT dla ≥ 2 peryferiów: Ethernet `macb` → `/axi/pcie@1000120000/rp1/ethernet@100000`, WiFi `brcmfmac` → `/axi/mmc@1100000/wifi@1` (S03-R11, R12).
 - [x] I2C wyłączone i włączone z powrotem przez `dtparam=i2c_arm` w `config.txt`, z diffem DT przed/po ([toggle-i2c](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/zadanie-03/dowody/toggle-i2c-20261202-005342)).
 
 <!-- stage-evidence -->
 
+[Notatka projektowa](../engineering-notes/stage-03.md)

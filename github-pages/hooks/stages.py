@@ -10,6 +10,7 @@ import re
 import yaml
 
 LABEL = {"success": "SUCCESS", "in-progress": "IN PROGRESS", "not-started": "NOT STARTED"}
+GROUP_ORDER = ["Fundament", "Rdzeń", "Produkcja", "Sprzęt przemysłowy"]
 _stages = {}
 
 
@@ -48,26 +49,39 @@ def progress_html():
     w = lambda k: 100 * c[k] / total
     return (
         '<div class="lab-progress">'
-        f'<div class="lab-progress__bar" role="progressbar" aria-valuenow="{pct}" aria-valuemin="0" aria-valuemax="100">'
-        f'<i class="s" style="width:{w("success"):.2f}%"></i><i class="p" style="width:{w("in-progress"):.2f}%"></i></div>'
-        f'<div class="lab-progress__legend"><strong>{pct}%</strong> · '
-        f'{badge("success")} {c["success"]} · {badge("in-progress")} {c["in-progress"]} · '
-        f'{badge("not-started")} {c["not-started"]} <small>(IN PROGRESS liczy się jako 50%)</small></div></div>'
+        f'<div class="lab-progress__head"><strong data-count="{pct}">{pct}%</strong><span>ukończenia programu</span></div>'
+        '<div class="lab-progress__bar" role="progressbar" '
+        f'aria-valuenow="{pct}" aria-valuemin="0" aria-valuemax="100">'
+        f'<i class="s" style="width:{w("success"):.2f}%"></i>'
+        f'<i class="p" style="width:{w("in-progress"):.2f}%"></i></div>'
+        '<div class="lab-progress__legend">'
+        f'<span class="lab-badge lab-badge--success">SUCCESS {c["success"]}</span>'
+        f'<span class="lab-badge lab-badge--in-progress">IN PROGRESS {c["in-progress"]}</span>'
+        f'<span class="lab-badge lab-badge--not-started">NOT STARTED {c["not-started"]}</span>'
+        f'<small>{total} etapów · IN PROGRESS liczy się jako 50%</small></div></div>'
     )
 
 
-def roadmap_html(docs_dir, repo):
-    """Tabela etapów na Dashboardzie: status i odnośniki układane jak folder zadanie-NN/ na GitHubie."""
-    root = os.path.dirname(os.path.dirname(os.path.abspath(docs_dir)))
-    out = ["| Etap | Status | Strony | Repo |", "|---|---|---|---|"]
-    for n, s in sorted(_stages.items()):
-        nn = f"{n:02d}"
-        pages = [(f"verification/stage-{nn}.md", "weryfikacja"), (f"evidence/stage-{nn}.md", "dowody"),
-                 (f"engineering-notes/stage-{nn}.md", "notatka")]
-        links = " · ".join(f"[{t}]({p})" for p, t in pages if os.path.exists(os.path.join(docs_dir, p))) or "—"
-        folder = (f"[zadanie-{nn}]({repo}/tree/main/zadanie-{nn})"
-                  if os.path.isdir(os.path.join(root, f"zadanie-{nn}")) else "—")
-        out.append(f"| [{nn} · {s['title']}](tasks/{s['file']}) | {badge(s['state'])} | {links} | {folder} |")
+def summary_html():
+    c, total, pct = stats()
+    return (f'<p class="lab-summary"><strong>{pct}%</strong> programu · '
+            f'<span class="lab-badge lab-badge--success">SUCCESS {c["success"]}</span> '
+            f'<span class="lab-badge lab-badge--in-progress">IN PROGRESS {c["in-progress"]}</span> '
+            f'<span class="lab-badge lab-badge--not-started">NOT STARTED {c["not-started"]}</span> '
+            f'· <a href="../">Dashboard</a></p>')
+
+
+def roadmap_html():
+    out = []
+    for g in GROUP_ORDER:
+        rows = [(n, s) for n, s in sorted(_stages.items()) if s["group"] == g]
+        if not rows:
+            continue
+        nums = f"{rows[0][0]:02d}–{rows[-1][0]:02d}" if len(rows) > 1 else f"{rows[0][0]:02d}"
+        out.append(f"### {g} · {nums}\n\n| Etap | Zakres | Status |\n|---:|---|---|")
+        for n, s in rows:
+            out.append(f"| {n:02d} | [{s['title']}](../tasks/{s['file']}) | {badge(s['state'])} |")
+        out.append("")
     return "\n".join(out)
 
 
@@ -124,7 +138,7 @@ def _readme_criteria(ev_dir):
     return legend, rows
 
 
-def evidence_md(n, config):
+def evidence_md(n, state, config):
     nn = f"{n:02d}"
     # mkdocs.yml leży w github-pages/, foldery zadań w katalogu głównym repo
     root = os.path.dirname(os.path.dirname(os.path.abspath(config.config_file_path)))
@@ -139,11 +153,13 @@ def evidence_md(n, config):
     shots_dir = os.path.join(config["docs_dir"], "evidence", f"stage-{nn}")
     shots = sorted(f for f in os.listdir(shots_dir) if f.lower().endswith(IMG_EXT)) \
         if os.path.isdir(shots_dir) else []
+    page = os.path.exists(os.path.join(config["docs_dir"], "evidence", f"stage-{nn}.md"))
 
-    if not files and not shots:
-        return ""
     out = ["## Dowody", ""]
     if files:
+        if page:
+            link = f" · folder w repo: [`zadanie-{nn}/`]({tree}zadanie-{nn}/)" if task else ""
+            out += [f"Logi: **[Dowody · etap {nn}](../evidence/stage-{nn}.md)**{link}.", ""]
         legend, crit = _readme_criteria(ev_dir)
         if legend:
             out += [legend.replace("](../notatka.md)", f"]({blob}zadanie-{nn}/notatka.md)"), ""]
@@ -158,6 +174,8 @@ def evidence_md(n, config):
             else:
                 out.append(f"| {link} | {_describe(f)} |")
         out.append("")
+    else:
+        out += [f"Brak zapisanych dowodów (`{ev_rel}/`).", ""]
     if shots:
         out += [f"![{f}](../evidence/stage-{nn}/{f})" + "{ loading=lazy }" for f in shots] + [""]
     return "\n".join(out)
@@ -166,9 +184,12 @@ def evidence_md(n, config):
 def on_page_markdown(markdown, page, config, files):
     src = page.file.src_path.replace("\\", "/")
     if src.startswith("tasks/") and "stage" in page.meta:
-        markdown = markdown.replace("<!-- stage-evidence -->", evidence_md(int(page.meta["stage"]), config))
+        m = page.meta
+        kicker = (f'<div class="lab-kicker">STAGE {int(m["stage"]):02d} // {m["level"]} // '
+                  f'{badge(m["state"])}</div>')
+        markdown = markdown.replace("<!-- stage-kicker -->", kicker)
+        markdown = markdown.replace("<!-- stage-evidence -->", evidence_md(int(m["stage"]), m["state"], config))
     markdown = markdown.replace("<!-- stages:progress -->", progress_html())
-    if "<!-- stages:roadmap -->" in markdown:
-        markdown = markdown.replace("<!-- stages:roadmap -->",
-                                    roadmap_html(config["docs_dir"], config["repo_url"].rstrip("/")))
+    markdown = markdown.replace("<!-- stages:summary -->", summary_html())
+    markdown = markdown.replace("<!-- stages:roadmap -->", roadmap_html())
     return markdown

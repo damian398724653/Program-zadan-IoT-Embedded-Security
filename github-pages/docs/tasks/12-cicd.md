@@ -6,7 +6,16 @@ state: not-started
 ---
 # 12 · CI/CD
 
-**Repo:** [`.github/workflows/ci.yml`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/.github/workflows/ci.yml) · [`.github/workflows/documentation.yml`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/.github/workflows/documentation.yml)
+<div class="lab-source-panel">
+  <div class="lab-source-panel__bar"><span class="lab-source-panel__dots"><i></i><i></i><i></i></span><span>REPOSITORY // STAGE 12</span><span class="lab-source-panel__state">SOURCE MAP</span></div>
+  <div class="lab-source-panel__body">
+    <div class="lab-source-panel__prompt">root@iot-lab:~/Program-zadan-IoT-Embedded-Security$ tree --links</div>
+    <ul>
+      <li><span class="lab-source-panel__path">.github/workflows/ci.yml</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener">Workflow CI ↗</a></li>
+      <li><span class="lab-source-panel__path">.github/workflows/documentation.yml</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/.github/workflows/documentation.yml" target="_blank" rel="noopener">Workflow publikacji dokumentacji ↗</a></li>
+    </ul>
+  </div>
+</div>
 
 ## Objectives
 
@@ -24,3 +33,4 @@ state: not-started
 
 <!-- stage-evidence -->
 
+[Notatka projektowa](../engineering-notes/stage-12.md)
