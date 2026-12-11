@@ -6,8 +6,16 @@ state: in-progress
 ---
 # 06 · Podpisane aktualizacje OTA
 
-**Repo:** [`github-pages/implementation/task6-ota/`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/github-pages/implementation/task6-ota/) · [`github-pages/implementation/task6-ota/tools/`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/github-pages/implementation/task6-ota/tools/)  
-**Strony:** [Weryfikacja](../verification/stage-06.md) · [Dowody](../evidence/stage-06.md) · [Notatka](../engineering-notes/stage-06.md)
+<div class="lab-source-panel">
+  <div class="lab-source-panel__bar"><span class="lab-source-panel__dots"><i></i><i></i><i></i></span><span>REPOSITORY // STAGE 06</span><span class="lab-source-panel__state">SOURCE MAP</span></div>
+  <div class="lab-source-panel__body">
+    <div class="lab-source-panel__prompt">root@iot-lab:~/Program-zadan-IoT-Embedded-Security$ tree --links</div>
+    <ul>
+      <li><span class="lab-source-panel__path">github-pages/implementation/task6-ota/</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/github-pages/implementation/task6-ota/" target="_blank" rel="noopener">Warstwa SWUpdate / A-B / rescue ↗</a></li>
+      <li><span class="lab-source-panel__path">github-pages/implementation/task6-ota/tools/</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/github-pages/implementation/task6-ota/tools/" target="_blank" rel="noopener">Narzędzia podpisu i testów ↗</a></li>
+    </ul>
+  </div>
+</div>
 
 ## Co jest zrobione
 
@@ -21,6 +29,8 @@ Kod: `github-pages/implementation/task6-ota/`.
 
 ## Kryteria ukończenia
 
+Procedura: [Weryfikacja etapu 06](../verification/stage-06.md).
+
 - [x] Warstwa SWUpdate, A/B/rescue, narzędzia podpisu i model rollback są obecne; podpis manifestu przetestowany lokalnie (OpenSSL CMS + SoftHSM), model rollback zasymulowany.
 - [ ] Yocto image zbudowany i uruchomiony na QEMU ARM64 / docelowym sprzęcie.
 - [ ] SWUpdate odrzuca brakujący, nieprawidłowy i zmodyfikowany podpis.
@@ -30,3 +40,4 @@ Kod: `github-pages/implementation/task6-ota/`.
 
 <!-- stage-evidence -->
 
+[Notatka projektowa](../engineering-notes/stage-06.md)

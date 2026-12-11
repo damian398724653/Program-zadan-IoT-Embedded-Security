@@ -17,8 +17,20 @@ Przepływ dowodów:
 
 ```text
 verify.sh / lab-verify  →  zadanie-NN/dowody/*.log + CRITERIA-<poziom>.md  →  (scp na PC)  →  repozytorium
-repozytorium  →  build portalu: tabela „Dowody” na stronie zadania + logi wklejone na stronie Dowody
+repozytorium  →  build portalu: tabela „Dowody” na stronie etapu + logi wklejone w zakładce Dowody
 ```
+
+## Stan weryfikacji
+
+| Etap | Status | Najważniejszy dowód |
+|---|---|---|
+| [01 · Gentoo VM](stage-01.md) | <span class="lab-badge lab-badge--success">SUCCESS</span> | VM: PASS 14 / FAIL 0, własny kernel z EFI stub · [logi](../evidence/stage-01.md) |
+| [02 · Gentoo RPi5](stage-02.md) | <span class="lab-badge lab-badge--success">SUCCESS</span> | RPi5: PASS 15 / FAIL 0, binhost, SSH kluczem · [logi](../evidence/stage-02.md) |
+| [03 · Peryferia](stage-03.md) | <span class="lab-badge lab-badge--success">SUCCESS</span> | RPi5: 10 peryferiów, I2C przełączone przez DT · [logi](../evidence/stage-03.md) |
+| [04 · Yocto + TPM + TEE](stage-04.md) | <span class="lab-badge lab-badge--success">SUCCESS</span> | RPi5: PASS 11 / FAIL 0, PKCS#11 na TPM, xtest 0 błędów · [logi](../evidence/stage-04.md) |
+| [05 · LUKS + TPM](stage-05.md) | <span class="lab-badge lab-badge--success">SUCCESS</span> | RPi5: unlock / odmowa / recovery / re-seal · [logi](../evidence/stage-05.md) |
+| [06 · Signed OTA](stage-06.md) | <span class="lab-badge lab-badge--in-progress">IN PROGRESS</span> | HOST: PASS 10 / FAIL 0 · [logi](../evidence/stage-06.md) |
+| [07 · Tożsamość i PKI](stage-07.md) | <span class="lab-badge lab-badge--in-progress">IN PROGRESS</span> | HOST (SoftHSM): PASS 16 / FAIL 0 · [logi](../evidence/stage-07.md) |
 
 ## Gdzie co testuję
 
@@ -53,9 +65,4 @@ lab-verify status          # podsumowanie: co zaliczone, co zostało
 - `--guided` zamienia kroki ręczne w pytania `t/N` i sam zapisuje dowody. PIN-y nie trafiają do logu.
 - Na RPi5 skrypty niczego nie kasują: tylko czytają stan, a testy negatywne robią bez ruszania `/boot` i partycji.
 
-## Jak czytać dowody
-
-- `verify-<poziom>-<data>.log` to pełny przebieg, a pozostałe logi to dowody kroków `MANUAL`, wymienione na stronach Dowody.
-- `CRITERIA-*.md` powstaje z **jednego** przebiegu. Krok ręczny zamknięty w innym przebiegu albo osobnym skryptem nadal ma tam status `[RĘCZNE]`; rozstrzyga tabela „Zamknięcie kroków ręcznych” na stronie Dowody.
-- Daty `2025-06-26` (etapy 04 i 05) i `1970-01-01` (jeden log etapu 02) pochodzą z zegara RPi5 przed synchronizacją NTP, bo płytka nie ma RTC z baterią. Kolejność prac pokazuje historia commitów.
-- Z logów usunięto kody kolorów ANSI.
+Przed commitem przejrzyj logi (IP, nazwy hostów, PIN-y). `make secrets` sprawdza, czy w repo nie ma kluczy i tokenów.

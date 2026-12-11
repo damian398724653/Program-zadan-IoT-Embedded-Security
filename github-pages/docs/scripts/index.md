@@ -12,13 +12,19 @@ Skrypty dzielą się na trzy grupy:
 
 Na urządzenie trafiają tylko gotowe artefakty (karta z systemem, obraz Yocto). Kompilacja i budowanie zawsze odbywają się na PC.
 
-| Skrypt | Etap |
-|---|---|
-| [`gentoo-vm.sh`, `gentoo-install.sh`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/zadanie-01/artefakty) | 01 · Gentoo VM |
-| [`gentoo-rpi5-flash.sh`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-02/artefakty/gentoo-rpi5-flash.sh) | 02–03 · karta microSD i narzędzia peryferiów |
-| [`Yocto.sh`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-04/artefakty/Yocto.sh) | 04–05 · Yocto, TPM, OP-TEE, LUKS |
-| `zadanie-NN/weryfikacja/verify.sh` | 01–05 · weryfikacja (06–07 i biblioteka: [`github-pages/verification/`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/github-pages/verification)) |
-| [`check-*.sh`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/github-pages/scripts) | CI · kontrole repo |
+<div class="lab-terminal">
+  <div class="lab-terminal__bar"><span class="lab-terminal__dots"><i></i><i></i><i></i></span><span>iot-lab :: scripts</span><span class="lab-terminal__badge">TOOLKIT</span></div>
+  <div class="lab-terminal__body">
+    <div class="lab-terminal__prompt">$ ls zadanie-*/artefakty/ zadanie-*/weryfikacja/</div>
+    <ul class="lab-terminal__files">
+      <li><span>gentoo-vm.sh / gentoo-install.sh</span><em>Etap 01 · Gentoo VM</em><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/zadanie-01/artefakty" target="_blank" rel="noopener">VIEW ↗</a></li>
+      <li><span>gentoo-rpi5-flash.sh</span><em>Etapy 02–03 · karta microSD + narzędzia peryferiów</em><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-02/artefakty/gentoo-rpi5-flash.sh" target="_blank" rel="noopener">VIEW ↗</a></li>
+      <li><span>Yocto.sh</span><em>Etapy 04–05 · Yocto, TPM, OP-TEE, LUKS</em><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-04/artefakty/Yocto.sh" target="_blank" rel="noopener">VIEW ↗</a></li>
+      <li><span>zadanie-NN/weryfikacja/verify.sh</span><em>Etapy 01–05 · weryfikacja (06–07 i biblioteka: github-pages/verification/)</em><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security" target="_blank" rel="noopener">VIEW ↗</a></li>
+      <li><span>check-secrets.sh</span><em>CI · brak kluczy i tokenów w repo</em><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/github-pages/scripts/check-secrets.sh" target="_blank" rel="noopener">VIEW ↗</a></li>
+    </ul>
+  </div>
+</div>
 
 ## Yocto.sh
 

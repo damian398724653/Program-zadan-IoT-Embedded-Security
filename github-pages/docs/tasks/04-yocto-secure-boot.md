@@ -8,8 +8,16 @@ state: success
 
 !!! success "SUCCESS · RPi5 + TPM: PASS 11 / FAIL 0 · OP-TEE xtest (QEMU ARMv8): 0 błędów · [dowody](../evidence/stage-04.md)"
 
-**Repo:** [`zadanie-04/`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/zadanie-04) · [`artefakty/Yocto.sh`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-04/artefakty/Yocto.sh) · [`github-pages/implementation/README.md`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/github-pages/implementation/README.md)  
-**Strony:** [Weryfikacja](../verification/stage-04.md) · [Dowody](../evidence/stage-04.md) · [Notatka](../engineering-notes/stage-04.md)
+<div class="lab-source-panel">
+  <div class="lab-source-panel__bar"><span class="lab-source-panel__dots"><i></i><i></i><i></i></span><span>REPOSITORY // STAGE 04</span><span class="lab-source-panel__state">SOURCE MAP</span></div>
+  <div class="lab-source-panel__body">
+    <div class="lab-source-panel__prompt">root@iot-lab:~/Program-zadan-IoT-Embedded-Security$ tree --links</div>
+    <ul>
+      <li><span class="lab-source-panel__path">zadanie-04/artefakty/Yocto.sh</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-04/artefakty/Yocto.sh" target="_blank" rel="noopener">Główny skrypt Yocto ↗</a></li>
+      <li><span class="lab-source-panel__path">github-pages/implementation/README.md</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/github-pages/implementation/README.md" target="_blank" rel="noopener">Opis implementacji ↗</a></li>
+    </ul>
+  </div>
+</div>
 
 ## Jak to działa
 
@@ -36,6 +44,8 @@ Uwagi wdrożeniowe:
 
 ## Kryteria ukończenia
 
+Procedura: [Weryfikacja etapu 04](../verification/stage-04.md).
+
 - [x] Warstwy są rozdzielone (`meta-rpi5-bsp` / `-distro` / `-apps`, generuje je `zadanie-04/artefakty/Yocto.sh`); obraz działa na RPi5 i w QEMU ARMv8 (profil `qemu-optee`).
 - [ ] Log powtarzalnego builda (porównanie manifestów) i startu obrazu `qemu-tpm` w QEMU ARM64 (`verify.sh host` i `vm` dla etapu 04). **Brak w repo.**
 - [x] Pomiar rozruchu (z userspace) rejestruje PCR 0–7: S04-R6 … R9 PASS, powtarzalność w 3 zimnych startach ([pcr-snapshots.txt](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/zadanie-04/dowody/pcr-snapshots.txt)).
@@ -45,3 +55,4 @@ Uwagi wdrożeniowe:
 
 <!-- stage-evidence -->
 
+[Notatka projektowa](../engineering-notes/stage-04.md)

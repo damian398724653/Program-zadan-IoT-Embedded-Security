@@ -6,8 +6,16 @@ state: in-progress
 ---
 # 07 · Tożsamość urządzenia i PKI
 
-**Repo:** [`github-pages/implementation/task7-pki/`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/github-pages/implementation/task7-pki/) · [`github-pages/implementation/task7-pki/test/local-test.sh`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/github-pages/implementation/task7-pki/test/local-test.sh)  
-**Strony:** [Weryfikacja](../verification/stage-07.md) · [Dowody](../evidence/stage-07.md) · [Notatka](../engineering-notes/stage-07.md)
+<div class="lab-source-panel">
+  <div class="lab-source-panel__bar"><span class="lab-source-panel__dots"><i></i><i></i><i></i></span><span>REPOSITORY // STAGE 07</span><span class="lab-source-panel__state">SOURCE MAP</span></div>
+  <div class="lab-source-panel__body">
+    <div class="lab-source-panel__prompt">root@iot-lab:~/Program-zadan-IoT-Embedded-Security$ tree --links</div>
+    <ul>
+      <li><span class="lab-source-panel__path">github-pages/implementation/task7-pki/</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/tree/main/github-pages/implementation/task7-pki/" target="_blank" rel="noopener">Mini-CA, enrollment, rotacja i mTLS ↗</a></li>
+      <li><span class="lab-source-panel__path">github-pages/implementation/task7-pki/test/local-test.sh</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/github-pages/implementation/task7-pki/test/local-test.sh" target="_blank" rel="noopener">Test lokalny PKI ↗</a></li>
+    </ul>
+  </div>
+</div>
 
 ## Co jest zrobione
 
@@ -25,6 +33,8 @@ Przepływ: klucz w TPM → CSR → CA wydaje certyfikat → mTLS do MQTT i REST 
 
 ## Kryteria ukończenia
 
+Procedura: [Weryfikacja etapu 07](../verification/stage-07.md).
+
 - [x] Skrypty CA, CSR, mTLS, rotacji i CRL są dostarczone (`github-pages/implementation/task7-pki/`).
 - [x] Przepływ na SoftHSM: PASS 16 / FAIL 0 (enrolment, mTLS REST i MQTT, ACL, rotacja, CRL). Nie dowodzi ochrony klucza przez TPM.
 - [ ] Klucz wygenerowany i utrzymywany w fizycznym TPM; eksport prywatnej części niemożliwy.
@@ -34,3 +44,4 @@ Przepływ: klucz w TPM → CSR → CA wydaje certyfikat → mTLS do MQTT i REST 
 
 <!-- stage-evidence -->
 
+[Notatka projektowa](../engineering-notes/stage-07.md)

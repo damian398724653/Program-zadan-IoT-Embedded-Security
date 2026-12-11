@@ -6,7 +6,15 @@ state: not-started
 ---
 # 10 · Network hardening
 
-**Repo:** [`github-pages/scripts/check-secrets.sh`](https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/github-pages/scripts/check-secrets.sh)
+<div class="lab-source-panel">
+  <div class="lab-source-panel__bar"><span class="lab-source-panel__dots"><i></i><i></i><i></i></span><span>REPOSITORY // STAGE 10</span><span class="lab-source-panel__state">SOURCE MAP</span></div>
+  <div class="lab-source-panel__body">
+    <div class="lab-source-panel__prompt">root@iot-lab:~/Program-zadan-IoT-Embedded-Security$ tree --links</div>
+    <ul>
+      <li><span class="lab-source-panel__path">github-pages/scripts/check-secrets.sh</span><a href="https://github.com/damian398724653/Program-zadan-IoT-Embedded-Security/blob/main/github-pages/scripts/check-secrets.sh" target="_blank" rel="noopener">Kontrola sekretów ↗</a></li>
+    </ul>
+  </div>
+</div>
 
 ## Objectives
 
@@ -22,3 +30,4 @@ state: not-started
 
 <!-- stage-evidence -->
 
+[Notatka projektowa](../engineering-notes/stage-10.md)
